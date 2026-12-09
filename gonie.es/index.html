@@ -12,16 +12,17 @@
     <!-- ESCRITORIO -->
     <div class="desktop">
 
-        <!-- Iconos del escritorio (data-window: ventana que abrirán; aún no existen) -->
+        <!-- Iconos del escritorio: doble clic abre la ventana de data-window
+             (pcWindow, internetWindow y trashWindow aún no existen) -->
         <div class="desktop-icons">
             <button class="desktop-icon" data-window="pcWindow">
                 <img src="assets/img/icons/computer.ico" alt="">
                 <span>Mi PC</span>
             </button>
 
-            <button class="desktop-icon" data-window="documentsWindow">
+            <button class="desktop-icon" data-window="projectsWindow">
                 <img src="assets/img/icons/carpeta.ico" alt="">
-                <span>Mis documentos</span>
+                <span>Mis proyectos</span>
             </button>
 
             <button class="desktop-icon" data-window="internetWindow">
@@ -35,8 +36,10 @@
             </button>
         </div>
 
-        <!-- VENTANA PRINCIPAL -->
-        <div class="window" id="mainWindow">
+        <!-- VENTANA: BIENVENIDA -->
+        <div class="window" id="mainWindow"
+             data-task-label="Introducción.GTL"
+             data-icon="assets/img/icons/computer.ico">
 
             <div class="title-bar">
                 <span class="title-bar-text">
@@ -44,9 +47,9 @@
                     Gon Technical Laboratories
                 </span>
                 <div class="window-buttons">
-                    <button id="minimizeBtn" title="Minimizar">_</button>
-                    <button id="maximizeBtn" title="Maximizar">□</button>
-                    <button id="closeBtn" title="Cerrar">×</button>
+                    <button class="btn-min" title="Minimizar">_</button>
+                    <button class="btn-max" title="Maximizar">□</button>
+                    <button class="btn-close" title="Cerrar">×</button>
                 </div>
             </div>
 
@@ -65,16 +68,57 @@
             <footer class="status-bar">GTL | copyright pending</footer>
         </div>
 
-        <!-- BARRA DE TAREAS -->
+        <!-- VENTANA: MIS PROYECTOS -->
+        <div class="window" id="projectsWindow"
+             data-task-label="Mis proyectos"
+             data-icon="assets/img/icons/carpeta_abierta.ico">
+
+            <div class="title-bar">
+                <span class="title-bar-text">
+                    <img src="assets/img/icons/carpeta_abierta.ico" alt="">
+                    Mis proyectos
+                </span>
+                <div class="window-buttons">
+                    <button class="btn-min" title="Minimizar">_</button>
+                    <button class="btn-max" title="Maximizar">□</button>
+                    <button class="btn-close" title="Cerrar">×</button>
+                </div>
+            </div>
+
+            <nav class="menu">
+                <span><u>A</u>rchivo</span>
+                <span><u>E</u>dición</span>
+                <span><u>V</u>er</span>
+                <span>Ay<u>u</u>da</span>
+            </nav>
+
+            <div class="content folder-view">
+                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Hiladora</span></button>
+                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Robot sumo</span></button>
+                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Alcoholímetro</span></button>
+                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Lidar</span></button>
+                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Cortadora láser</span></button>
+                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Roomba teledirigida</span></button>
+                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Contador analógico</span></button>
+                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Tutoriales de electrónica</span></button>
+                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Plug-ins para Fusion 360</span></button>
+                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Robot cartesiano grande</span></button>
+                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Aviones de cartón pluma</span></button>
+                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Mando personalizado FS-6</span></button>
+                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>PCBs caseras con transferencia de tóner</span></button>
+                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Cachibaches</span></button>
+            </div>
+
+            <footer class="status-bar" data-default-status></footer>
+        </div>
+
+        <!-- BARRA DE TAREAS (los botones de las ventanas los crea el script) -->
         <div class="taskbar">
             <button class="start-button" aria-label="Inicio">
                 <img src="assets/img/logos/win-logo.png" alt="Inicio" class="windows-logo">
             </button>
 
-            <button id="taskWindow" class="task-window" hidden>
-                <img src="assets/img/icons/computer.ico" alt="">
-                Introducción.GTL
-            </button>
+            <div class="taskbar-windows"></div>
 
             <span class="clock" id="clock">12:00</span>
         </div>

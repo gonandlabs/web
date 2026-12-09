@@ -25,6 +25,7 @@ docs/
 
 ## Pendiente
 
-- Crear las ventanas que abren los iconos del escritorio (`data-window`:
-  `pcWindow`, `documentsWindow`, `internetWindow`, `trashWindow`).
+- Crear las ventanas que faltan para los iconos del escritorio (`data-window`:
+  `pcWindow`, `internetWindow`, `trashWindow`).
+- Documentación de cada proyecto de la ventana «Mis proyectos».
 - Páginas de Portfolio y Curriculum, y una ficha por proyecto (ver `docs/layout.md`).

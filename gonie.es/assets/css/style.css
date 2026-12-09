@@ -141,8 +141,22 @@ button:focus-visible {
     box-shadow: var(--relieve);
 }
 
+#projectsWindow {
+    top: 60px;
+    left: 600px;
+    width: 520px;
+    max-width: calc(100% - 610px);
+    min-width: 280px;
+}
+
 .window[hidden] {
     display: none;
+}
+
+/* Ventana no activa: barra de título gris */
+.window:not(.active) .title-bar {
+    background: linear-gradient(90deg, var(--gris-oscuro), #B5B5B5);
+    color: var(--gris-claro);
 }
 
 .window.maximized {
@@ -262,7 +276,7 @@ button:focus-visible {
     margin: 0 0 8px;
 }
 
-.content button {
+.content button:not(.file-icon) {
     min-width: 75px;
     padding: 4px 12px;
     background: var(--gris);
@@ -270,8 +284,60 @@ button:focus-visible {
     box-shadow: var(--relieve);
 }
 
-.content button:active {
+.content button:not(.file-icon):active {
     box-shadow: var(--hundido);
+}
+
+/* Vista de carpeta (iconos tipo explorador) */
+
+.folder-view {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    align-content: start;
+    gap: 10px 4px;
+    padding: 10px 6px;
+    max-height: 340px;
+    overflow: auto;
+}
+
+.window.maximized .folder-view {
+    max-height: none;
+}
+
+.file-icon {
+    padding: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    border: none;
+    text-align: center;
+}
+
+.file-icon img {
+    width: 32px;
+    height: 32px;
+    image-rendering: pixelated;
+}
+
+.file-icon span {
+    padding: 1px 2px;
+    line-height: 1.2;
+}
+
+.file-icon:focus {
+    outline: none;
+}
+
+.file-icon:focus img {
+    filter: brightness(0.6) sepia(1) hue-rotate(190deg) saturate(4);
+}
+
+.file-icon:focus span {
+    background: var(--azul);
+    color: white;
+    outline: 1px dotted black;
 }
 
 .separator {
@@ -324,8 +390,18 @@ button:focus-visible {
     width: auto;
 }
 
+.taskbar-windows {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    gap: 4px;
+}
+
 .task-window {
     width: 160px;
+    min-width: 0;
+    flex-shrink: 1;
     height: 100%;
     padding: 0 6px;
     display: flex;
@@ -334,15 +410,16 @@ button:focus-visible {
     background: var(--gris);
     border: none;
     box-shadow: var(--relieve);
-    font-weight: bold;
     text-align: left;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
 }
 
-.task-window[hidden] {
-    display: none;
+/* Ventana activa: botón hundido, en negrita y con trama */
+.task-window.active {
+    font-weight: bold;
+    box-shadow: var(--hundido);
+    background: repeating-conic-gradient(white 0 25%, var(--gris) 0 50%) 0 0 / 2px 2px;
 }
 
 .task-window img {
@@ -374,8 +451,10 @@ button:focus-visible {
         gap: 6px;
     }
 
-    .window {
+    .window,
+    #projectsWindow {
         top: 100px;
+        min-width: 0;
         left: 6px;
         width: calc(100% - 12px);
         max-width: none;
