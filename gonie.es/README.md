@@ -28,6 +28,12 @@ docs/
   layout.md             Plan de contenidos (iconos, ventanas y proyectos)
 ```
 
+## Al cambiar CSS o JS
+
+Cloudflare guarda en caché los .css y .js hasta 4 horas. Tras cambiarlos, sube el
+número `?v=` de sus enlaces en index.html y proyectos/*.html para que se descarguen
+los nuevos.
+
 ## Pendiente
 
 - Crear las ventanas que faltan para los iconos del escritorio (`data-window`:
