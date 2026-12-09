@@ -161,7 +161,7 @@ button:focus-visible {
 }
 
 /* Internet (contacto): compacta, abajo, a la izquierda del Curriculum */
-#internetWindow {
+#contactWindow {
     top: auto;
     bottom: calc(var(--taskbar-alto) + 32px);
     left: auto;
@@ -185,6 +185,13 @@ button:focus-visible {
     left: auto;
     right: 452px;
     width: 260px;
+}
+
+/* Internet: provisional, se abre en el centro (no al cargar) */
+#internetWindow {
+    top: 100px;
+    left: 300px;
+    width: 420px;
 }
 
 /* Papelera: provisional, se abre en el centro */
@@ -484,7 +491,7 @@ button:focus-visible {
     text-align: center;
 }
 
-/* Lista de contacto (ventana Internet) */
+/* Lista de contacto (ventana Contacto) */
 
 .content.contact {
     min-height: 0;
@@ -693,6 +700,7 @@ button:focus-visible {
     .window,
     #projectsWindow,
     #cvWindow,
+    #contactWindow,
     #internetWindow,
     #imagesWindow,
     #photoWindow,
@@ -752,15 +760,16 @@ a.start-button {
 }
 
 /* =========================================================
-   Asistente de consejos (abajo a la derecha)
+   Asistente de consejos (Clippy, abajo a la izquierda)
    ========================================================= */
 
 .asistente {
     position: absolute;
-    right: 12px;
+    left: 12px;
     bottom: calc(var(--taskbar-alto) + 8px);
     z-index: 1000;            /* por encima de cualquier ventana */
     display: flex;
+    flex-direction: row-reverse;   /* Clippy a la izquierda, bocadillo a su derecha */
     align-items: flex-end;
     gap: 6px;
 }
@@ -784,10 +793,10 @@ a.start-button {
 .asistente-bocadillo::after {
     content: "";
     position: absolute;
-    right: -10px;
+    left: -10px;
     bottom: 14px;
     border: 5px solid transparent;
-    border-left-color: black;
+    border-right-color: black;
 }
 
 .asistente-texto {
@@ -827,11 +836,12 @@ a.start-button {
     background: url("../img/asistente/clippy.png") no-repeat 0 0;
     border: none;
     cursor: pointer;
+    transform: scaleX(-1);        /* girado, mirando hacia el escritorio */
 }
 
 @media (max-width: 600px) {
     .asistente {
-        right: 6px;
+        left: 6px;
     }
 
     .asistente-bocadillo {

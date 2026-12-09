@@ -30,9 +30,9 @@
                 <span>Mis imágenes</span>
             </button>
 
-            <button class="desktop-icon" data-window="internetWindow">
-                <img src="assets/img/icons/globo.ico" alt="">
-                <span>Internet</span>
+            <button class="desktop-icon" data-window="contactWindow">
+                <img src="assets/img/skills/arroba.svg" alt="">
+                <span>Contacto</span>
             </button>
 
             <button class="desktop-icon" data-window="cvWindow">
@@ -43,6 +43,11 @@
             <button class="desktop-icon" data-window="trashWindow">
                 <img src="assets/img/icons/basura.ico" alt="">
                 <span>Papelera de reciclaje</span>
+            </button>
+
+            <button class="desktop-icon" data-window="internetWindow">
+                <img src="assets/img/icons/globo.ico" alt="">
+                <span>Internet</span>
             </button>
         </div>
 
@@ -86,7 +91,7 @@
                 <p><strong>Cómo moverte por aquí:</strong></p>
                 <ul>
                     <li>Haz doble clic en <strong>Mis proyectos</strong> (en el escritorio) para ver todos los proyectos, y en cada uno para leer su artículo.</li>
-                    <li>Mi <strong>Curriculum</strong> está a la derecha, y su icono, debajo de Internet.</li>
+                    <li>Mi <strong>Curriculum</strong> está a la derecha, y su icono, debajo de Contacto.</li>
                     <li>Arrastra las ventanas por su barra de título, y usa _ □ × para minimizar, maximizar o cerrar.</li>
                     <li>Las ventanas abiertas aparecen en la barra de tareas de abajo.</li>
                 </ul>
@@ -326,7 +331,7 @@
             <footer class="status-bar">yo.jpg</footer>
         </div>
 
-        <!-- VENTANA: INTERNET (provisional, por diseñar) -->
+        <!-- VENTANA: INTERNET (provisional, por diseñar; no se abre al cargar) -->
         <div class="window" id="internetWindow" hidden
              data-task-label="Internet"
              data-icon="assets/img/icons/globo.ico">
@@ -335,6 +340,37 @@
                 <span class="title-bar-text">
                     <img src="assets/img/icons/globo.ico" alt="">
                     Internet
+                </span>
+                <div class="window-buttons">
+                    <button class="btn-min" title="Minimizar">_</button>
+                    <button class="btn-max" title="Maximizar">□</button>
+                    <button class="btn-close" title="Cerrar">×</button>
+                </div>
+            </div>
+
+            <nav class="menu">
+                <span><u>A</u>rchivo</span>
+                <span><u>E</u>dición</span>
+                <span><u>V</u>er</span>
+                <span>Ay<u>u</u>da</span>
+            </nav>
+
+            <div class="content">
+                <p class="pendiente">Próximamente: Internet</p>
+            </div>
+
+            <footer class="status-bar">Listo</footer>
+        </div>
+
+        <!-- VENTANA: CONTACTO (abierta al cargar; icono de arroba) -->
+        <div class="window" id="contactWindow" hidden
+             data-task-label="Contacto"
+             data-icon="assets/img/skills/arroba.svg">
+
+            <div class="title-bar">
+                <span class="title-bar-text">
+                    <img src="assets/img/skills/arroba.svg" alt="">
+                    Contacto
                 </span>
                 <div class="window-buttons">
                     <button class="btn-min" title="Minimizar">_</button>

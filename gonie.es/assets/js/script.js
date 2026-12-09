@@ -230,12 +230,12 @@ setInterval(actualizarReloj, 1000);
 
 /* ---------- Al cargar ---------- */
 
-// Orden de apertura = orden de capas: Curriculum al fondo, la foto, Internet
+// Orden de apertura = orden de capas: Curriculum al fondo, la foto, Contacto
 // (contacto, asoma por detrás de los proyectos), los proyectos (solo en
 // pantallas grandes) y por último la bienvenida, que queda activa.
 abrir(document.getElementById("cvWindow"));
 abrir(document.getElementById("photoWindow"));
-abrir(document.getElementById("internetWindow"));
+abrir(document.getElementById("contactWindow"));
 if (window.matchMedia("(min-width: 601px)").matches) {
     abrir(ventanaProyectos);
 } else {
@@ -251,8 +251,8 @@ const CONSEJOS = [
     "¡Hola! Parece que estás visitando GTL. ¿Quieres ver mis proyectos? Haz doble clic en «Mis proyectos».",
     "Puedes arrastrar las ventanas por su barra de título azul.",
     "Doble clic en la barra de título de una ventana para maximizarla.",
-    "Mi Curriculum está a la derecha; su icono, debajo de Internet.",
-    "En «Internet» tienes mis datos de contacto.",
+    "Mi Curriculum está a la derecha; su icono, debajo de Contacto.",
+    "En «Contacto» (la arroba) tienes mis datos para escribirme.",
     "El botón Start te devuelve a la ventana de bienvenida.",
 ];
 
@@ -262,7 +262,8 @@ const REACCIONES = {
     imagesWindow:   ["GetArtsy",      "Mis imágenes: de momento solo hay una foto, pero vendrán más."],
     photoWindow:    ["LookUpLeft",    "¡Esa foto es de quien hace esta web!"],
     cvWindow:       ["Writing",       "Este es mi Curriculum: formación, experiencia, habilidades e idiomas."],
-    internetWindow: ["SendMail",      "¿Quieres escribirme? Aquí tienes mis datos de contacto."],
+    contactWindow: ["SendMail",      "¿Quieres escribirme? Aquí tienes mis datos de contacto."],
+    internetWindow: ["Searching",     "Internet está en obras: pronto habrá algo aquí."],
     trashWindow:    ["EmptyTrash",    "La Papelera está vacía... de momento."],
     mainWindow:     ["Wave",          "¡Bienvenido otra vez a GTL!"],
 };
