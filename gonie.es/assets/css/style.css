@@ -1,0 +1,272 @@
+/* =========================================================
+   GTL — Estilo Windows 95
+   ========================================================= */
+
+/* ---------- Variables ---------- */
+
+:root {
+    --gris: #C0C0C0;
+    --gris-oscuro: #808080;
+    --sombra: #404040;
+    --azul: #000080;
+    --azul-claro: #1084D0;
+    --taskbar-alto: 42px;
+
+    /* Bordes 3D típicos de Win95 */
+    --borde-relieve: white var(--sombra) var(--sombra) white;   /* botón normal */
+    --borde-hundido: var(--sombra) white white var(--sombra);   /* botón pulsado */
+    --borde-inset: var(--gris-oscuro) white white var(--gris-oscuro);
+}
+
+/* ---------- Base ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    background: #008080;
+}
+
+button {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+h1 {
+    color: var(--azul);
+    font-size: 24px;
+}
+
+/* ---------- Escritorio ---------- */
+
+.desktop {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #008057;
+    background-image: url("../img/backgrounds/desktop-bg.png");
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+}
+
+/* ---------- Iconos del escritorio ---------- */
+
+.desktop-icons {
+    position: absolute;
+    top: 20px;
+    left: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.desktop-icon {
+    width: 90px;
+    min-height: 75px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 12px;
+    text-align: center;
+    text-shadow: 1px 1px 2px black;
+}
+
+.desktop-icon:hover {
+    background: rgba(0, 0, 128, 0.35);
+}
+
+.desktop-icon:focus {
+    outline: 1px dotted white;
+}
+
+.desktop-icon img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+/* ---------- Ventana ---------- */
+
+.window {
+    position: absolute;
+    left: 40px;
+    top: 40px;
+    width: 300px;
+    max-width: 100%;
+    margin: 0;
+    padding: 3px;
+    background: var(--gris);
+    border: 2px solid;
+    border-color: var(--borde-relieve);
+    box-shadow: 2px 2px 0 #000000;
+}
+
+.window.maximized {
+    position: fixed;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: calc(100vh - var(--taskbar-alto));
+    z-index: 100;
+}
+
+.window.maximized .content {
+    min-height: 300px;
+}
+
+/* Barra de título (se puede arrastrar) */
+
+.title-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px;
+    background: linear-gradient(90deg, var(--azul), var(--azul-claro));
+    color: white;
+    font-weight: bold;
+    cursor: grab;
+    user-select: none;
+}
+
+.title-bar:active {
+    cursor: grabbing;
+}
+
+/* Botones _ □ X */
+
+.window-buttons {
+    display: flex;
+    gap: 3px;
+}
+
+.window-buttons button {
+    width: 22px;
+    height: 21px;
+    padding: 0;
+    background: var(--gris);
+    color: black;
+    font-weight: bold;
+    border: 2px solid;
+    border-color: var(--borde-relieve);
+}
+
+.window-buttons button:active {
+    border-color: var(--borde-hundido);
+}
+
+/* Menú */
+
+.menu {
+    display: flex;
+    gap: 20px;
+    padding: 8px;
+    border-bottom: 1px solid var(--gris-oscuro);
+}
+
+.menu span {
+    cursor: pointer;
+}
+
+.menu span:hover {
+    background: var(--azul);
+    color: white;
+}
+
+/* Contenido */
+
+.content {
+    padding: 20px;
+    min-height: 260px;
+}
+
+.content button {
+    padding: 7px 20px;
+    background: var(--gris);
+    border: 2px solid;
+    border-color: var(--borde-relieve);
+}
+
+.content button:active {
+    border-color: var(--borde-hundido);
+}
+
+.separator {
+    height: 2px;
+    margin: 20px 0;
+    background: var(--gris-oscuro);
+    border-bottom: 1px solid white;
+}
+
+/* Barra de estado */
+
+.status-bar {
+    padding: 5px;
+    color: #333333;
+    border: 1px solid;
+    border-color: var(--borde-inset);
+}
+
+/* ---------- Barra de tareas ---------- */
+
+.taskbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 200;
+    width: 100%;
+    height: var(--taskbar-alto);
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--gris);
+    border-top: 2px solid white;
+}
+
+.start-button {
+    width: 88px;
+    height: 34px;
+    padding: 0;
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+}
+
+.windows-logo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.task-window {
+    min-width: 160px;
+    padding: 6px 12px;
+    background: var(--gris);
+    font-size: 12px;
+    font-weight: bold;
+    border: 2px solid;
+    border-color: var(--borde-relieve);
+}
+
+.task-window:active {
+    border-color: var(--borde-hundido);
+}
+
+.clock {
+    padding: 5px 12px;
+    border: 2px solid;
+    border-color: var(--borde-inset);
+}

@@ -1,69 +1,52 @@
-
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>GTL</title>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
-
 <body>
 
-    <!-- Escritorio -->
+    <!-- ESCRITORIO -->
     <div class="desktop">
-        <!-- ICONOS DEL ESCRITORIO -->
+
+        <!-- Iconos del escritorio (data-window: ventana que abrirán; aún no existen) -->
         <div class="desktop-icons">
+            <button class="desktop-icon" data-window="pcWindow">
+                <img src="assets/img/icons/computer.ico" alt="">
+                <span>Mi PC</span>
+            </button>
 
-        <button class="desktop-icon" data-window="pcWindow">
-            <img src="img/icons/computer.ico" alt="Mi PC">
-            <span>Mi PC</span>
-        </button>
+            <button class="desktop-icon" data-window="documentsWindow">
+                <img src="assets/img/icons/carpeta.ico" alt="">
+                <span>Mis documentos</span>
+            </button>
 
-        <button class="desktop-icon" data-window="pcWindow">
-            <img src="img/icons/carpeta.ico" alt="Mis documentos">
-            <span>Mis documentos</span>
-        </button>
+            <button class="desktop-icon" data-window="internetWindow">
+                <img src="assets/img/icons/globo.ico" alt="">
+                <span>Internet</span>
+            </button>
 
-        <button class="desktop-icon" data-window="documentsWindow">
-            <img src="img/icons/globo.ico" alt="Mis documentos">
-            <span>Internet</span>
-        </button>
-        
-        <button class="desktop-icon" data-window="trashWindow">
-            <img src="img/icons/basura.ico" alt="Reciclaje">
-            <span>Papelera de reciclaje</span>
-        </button>
-
+            <button class="desktop-icon" data-window="trashWindow">
+                <img src="assets/img/icons/basura.ico" alt="">
+                <span>Papelera de reciclaje</span>
+            </button>
         </div>
 
-        <!-- Ventana principal -->
-        <div class="window">
+        <!-- VENTANA PRINCIPAL -->
+        <div class="window" id="mainWindow">
 
-            <!-- Barra de título -->
             <div class="title-bar">
                 <span>Gon Technical Laboratories</span>
                 <div class="window-buttons">
-                    <button id="minimizeBtn" title="Minimizar">
-                        _
-                    </button>
-                
-                    <button id="maximizeBtn" title="Maximizar">
-                        □
-                    </button>
-                
-                    <button id="closeBtn" title="Cerrar">
-                        X
-                    </button>
-            
-            </div>
+                    <button id="minimizeBtn" title="Minimizar">_</button>
+                    <button id="maximizeBtn" title="Maximizar">□</button>
+                    <button id="closeBtn" title="Cerrar">X</button>
+                </div>
             </div>
 
-            <!-- Menú -->
             <nav class="menu">
                 <span>Archivo</span>
                 <span>Edición</span>
@@ -71,42 +54,27 @@
                 <span>Ayuda</span>
             </nav>
 
-            <!-- Contenido -->
             <main class="content">
-
                 <h1>Bienvenido a GTL!</h1>
-
-                <p>Aquí encontrarás documentación de mis proyectos y sobre mi ;D </p>
-
+                <p>Aquí encontrarás documentación de mis proyectos y sobre mi ;D</p>
             </main>
 
-            <!-- Barra inferior -->
-            <footer class="status-bar">
-                GTL | copyright pending
-            </footer>
-
+            <footer class="status-bar">GTL | copyright pending</footer>
         </div>
-        
-        <!-- Barra de tareas -->
-        <div class="taskbar">
 
+        <!-- BARRA DE TAREAS -->
+        <div class="taskbar">
             <button class="start-button" aria-label="Inicio">
-            <img src="img/winLogo.png"
-            alt="Inicio"
-            class="windows-logo">
+                <img src="assets/img/logos/win-logo.png" alt="Inicio" class="windows-logo">
             </button>
 
-    <button id="taskWindow" class="task-window" hidden>
-        Introducción.GTL
-    </button>
+            <button id="taskWindow" class="task-window" hidden>Introducción.GTL</button>
 
-    <span class="clock">12:00</span>
-
-</div>
+            <span class="clock" id="clock">12:00</span>
+        </div>
 
     </div>
 
-    <script src="js/script.js"></script>
-
+    <script src="assets/js/script.js"></script>
 </body>
 </html>
