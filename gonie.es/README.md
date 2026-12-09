@@ -19,7 +19,8 @@ assets/
   img/
     backgrounds/        Fondos de escritorio
     logos/              Logo del botón Inicio
-    icons/              Iconos .ico estilo Win95 (biblioteca completa)
+    icons/              Iconos .ico estilo Win95 (biblioteca completa) y correo.png
+                        (sobre de Windows 98, de windowsicons.alexmeub.com)
     skills/             Iconos pixel-art (SVG) de habilidades e idiomas del Curriculum
     asistente/          Hoja de fotogramas de Clippy (de github.com/pithings/clippy; gráficos de Microsoft)
     extras/             Imágenes que aún no se usan en la web

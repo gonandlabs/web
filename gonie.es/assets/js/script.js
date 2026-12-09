@@ -252,7 +252,7 @@ const CONSEJOS = [
     "Puedes arrastrar las ventanas por su barra de título azul.",
     "Doble clic en la barra de título de una ventana para maximizarla.",
     "Mi Curriculum está a la derecha; su icono, debajo de Contacto.",
-    "En «Contacto» (la arroba) tienes mis datos para escribirme.",
+    "En «Contacto» (el sobre) tienes mis datos para escribirme.",
     "El botón Start te devuelve a la ventana de bienvenida.",
 ];
 
