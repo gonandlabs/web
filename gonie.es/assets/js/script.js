@@ -36,6 +36,11 @@ function enfocarSiguiente() {
     enfocar(visibles[0] || null);
 }
 
+// Avisa de lo que pasa con las ventanas (lo escucha el asistente)
+function avisar(accion, ventana) {
+    document.dispatchEvent(new CustomEvent("gtl:ventana", { detail: { accion, id: ventana.id } }));
+}
+
 function abrir(ventana) {
     if (!estaAbierta(ventana)) {
         const btn = document.createElement("button");
@@ -63,6 +68,7 @@ function abrir(ventana) {
 
     ventana.hidden = false;
     enfocar(ventana);
+    avisar("abrir", ventana);
 }
 
 function cerrar(ventana) {
@@ -70,11 +76,13 @@ function cerrar(ventana) {
     botonesTarea.get(ventana)?.remove();
     botonesTarea.delete(ventana);
     enfocarSiguiente();
+    avisar("cerrar", ventana);
 }
 
 function minimizar(ventana) {
     ventana.hidden = true;
     enfocarSiguiente();
+    avisar("minimizar", ventana);
 }
 
 function alternarMaximizar(ventana) {
@@ -82,6 +90,7 @@ function alternarMaximizar(ventana) {
     const btn = ventana.querySelector(".btn-max");
     btn.textContent = maximizada ? "❐" : "□";
     btn.title = maximizada ? "Restaurar" : "Maximizar";
+    avisar("maximizar", ventana);
 }
 
 
@@ -120,6 +129,15 @@ function hacerArrastrable(ventana, barraTitulo) {
         const rect = ventana.getBoundingClientRect();
         difX = e.clientX - rect.left;
         difY = e.clientY - rect.top;
+
+        // Algunas ventanas se anclan con right/bottom en el CSS (Curriculum,
+        // Contacto). Al arrastrar se pasan a left/top para que no se estiren.
+        const escr = escritorio.getBoundingClientRect();
+        ventana.style.left   = (rect.left - escr.left) + "px";
+        ventana.style.top    = (rect.top - escr.top) + "px";
+        ventana.style.right  = "auto";
+        ventana.style.bottom = "auto";
+
         barraTitulo.setPointerCapture(e.pointerId);
     });
 
@@ -141,25 +159,39 @@ function hacerArrastrable(ventana, barraTitulo) {
 }
 
 
-/* ---------- Iconos del escritorio ---------- */
+/* ---------- Iconos (escritorio y carpetas) ---------- */
 
-// Doble clic (o un toque en pantallas táctiles, o Enter) abre la ventana
-document.querySelectorAll(".desktop-icon").forEach((icono) => {
-    const abrirDesdeIcono = () => {
-        const ventana = document.getElementById(icono.dataset.window);
-        if (ventana) abrir(ventana);
-    };
+// Doble clic (o un toque en pantallas táctiles, o Enter) activa el icono:
+//   data-window="id"  → abre esa ventana
+//   data-href="url"   → abre esa página (p. ej. el artículo de un proyecto)
+function activarIcono(icono) {
+    if (icono.dataset.href) {
+        window.location.href = icono.dataset.href;
+        return;
+    }
+    const ventana = document.getElementById(icono.dataset.window);
+    if (ventana) abrir(ventana);
+}
 
-    icono.addEventListener("dblclick", abrirDesdeIcono);
+document.querySelectorAll(".desktop-icon, .file-icon").forEach((icono) => {
+    icono.addEventListener("dblclick", () => activarIcono(icono));
     icono.addEventListener("pointerup", (e) => {
-        if (e.pointerType === "touch") abrirDesdeIcono();
+        if (e.pointerType === "touch") activarIcono(icono);
     });
     icono.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
             e.preventDefault();
-            abrirDesdeIcono();
+            activarIcono(icono);
         }
     });
+});
+
+
+/* ---------- Botón Inicio ---------- */
+
+// Abre (o trae al frente) la ventana de bienvenida
+document.querySelector(".start-button").addEventListener("click", () => {
+    abrir(document.getElementById("mainWindow"));
 });
 
 
@@ -175,7 +207,7 @@ estadoProyectos.textContent = textoEstado;
 proyectos.forEach((proyecto) => {
     const nombre = proyecto.textContent.trim();
     proyecto.addEventListener("focus", () => {
-        estadoProyectos.textContent = `${nombre} — documentación próximamente`;
+        estadoProyectos.textContent = `${nombre} — doble clic para abrir`;
     });
     proyecto.addEventListener("blur", () => {
         estadoProyectos.textContent = textoEstado;
@@ -198,10 +230,117 @@ setInterval(actualizarReloj, 1000);
 
 /* ---------- Al cargar ---------- */
 
-// En pantallas grandes se abren las dos ventanas; en móvil solo la de bienvenida
+// Orden de apertura = orden de capas: Curriculum al fondo, la foto, Internet
+// (contacto, asoma por detrás de los proyectos), los proyectos (solo en
+// pantallas grandes) y por último la bienvenida, que queda activa.
+abrir(document.getElementById("cvWindow"));
+abrir(document.getElementById("photoWindow"));
+abrir(document.getElementById("internetWindow"));
 if (window.matchMedia("(min-width: 601px)").matches) {
     abrir(ventanaProyectos);
 } else {
     ventanaProyectos.hidden = true;
 }
 abrir(document.getElementById("mainWindow"));
+
+
+/* ---------- Asistente de consejos: Clippy ---------- */
+
+// Consejos generales: «Siguiente consejo» los recorre en orden
+const CONSEJOS = [
+    "¡Hola! Parece que estás visitando GTL. ¿Quieres ver mis proyectos? Haz doble clic en «Mis proyectos».",
+    "Puedes arrastrar las ventanas por su barra de título azul.",
+    "Doble clic en la barra de título de una ventana para maximizarla.",
+    "Mi Curriculum está a la derecha; su icono, debajo de Internet.",
+    "En «Internet» tienes mis datos de contacto.",
+    "El botón Start te devuelve a la ventana de bienvenida.",
+];
+
+// Reacción a cada ventana al abrirla: animación + consejo
+const REACCIONES = {
+    projectsWindow: ["Searching",     "Aquí están todos mis proyectos. Doble clic en una carpeta para abrir su página."],
+    imagesWindow:   ["GetArtsy",      "Mis imágenes: de momento solo hay una foto, pero vendrán más."],
+    photoWindow:    ["LookUpLeft",    "¡Esa foto es de quien hace esta web!"],
+    cvWindow:       ["Writing",       "Este es mi Curriculum: formación, experiencia, habilidades e idiomas."],
+    internetWindow: ["SendMail",      "¿Quieres escribirme? Aquí tienes mis datos de contacto."],
+    trashWindow:    ["EmptyTrash",    "La Papelera está vacía... de momento."],
+    mainWindow:     ["Wave",          "¡Bienvenido otra vez a GTL!"],
+};
+
+// Otras acciones
+const ANIM_CERRAR     = "GoodBye";
+const ANIM_MINIMIZAR  = "LookDown";
+const ANIM_MAXIMIZAR  = "GestureUp";
+const ANIM_CONSEJO    = ["Explain", "Thinking", "GetAttention"];
+const ANIM_TOQUE      = ["Congratulate", "GetTechy", "GetWizardy", "Alert", "CheckingSomething"];
+const ANIM_REPOSO     = ["IdleAtom", "IdleEyeBrowRaise", "IdleFingerTap", "IdleHeadScratch",
+                         "IdleRopePile", "IdleSideToSide", "IdleSnooze", "LookLeft", "LookRight"];
+const REPOSO_CADA_MS  = 12000;
+
+const asistente      = document.getElementById("asistente");
+const textoAsistente = asistente.querySelector(".asistente-texto");
+const clippy         = asistente.querySelector(".clippy");
+let consejoActual = 0;
+let temporizador  = null;   // fotograma pendiente de la animación en curso
+let ultimoGesto   = Date.now();
+
+const alAzar = (lista) => lista[Math.floor(Math.random() * lista.length)];
+
+function decir(texto) {
+    textoAsistente.textContent = texto;
+}
+
+// Reproduce una animación fotograma a fotograma (corta la que estuviera en curso)
+function animar(nombre) {
+    const fotogramas = CLIPPY_ANIMACIONES[nombre];
+    if (!fotogramas || asistente.hidden) return;
+    clearTimeout(temporizador);
+    ultimoGesto = Date.now();
+
+    let i = 0;
+    const paso = () => {
+        const [duracion, x, y] = fotogramas[i];
+        clippy.style.visibility = x < 0 ? "hidden" : "visible";
+        if (x >= 0) clippy.style.backgroundPosition = `-${x}px -${y}px`;
+        i += 1;
+        if (i < fotogramas.length) temporizador = setTimeout(paso, duracion);
+    };
+    paso();
+}
+
+// Lo que toques en el escritorio cambia la animación de Clippy
+document.addEventListener("gtl:ventana", (e) => {
+    const { accion, id } = e.detail;
+    if (accion === "abrir" && REACCIONES[id]) {
+        const [anim, texto] = REACCIONES[id];
+        animar(anim);
+        decir(texto);
+    } else if (accion === "cerrar") {
+        animar(ANIM_CERRAR);
+    } else if (accion === "minimizar") {
+        animar(ANIM_MINIMIZAR);
+    } else if (accion === "maximizar") {
+        animar(ANIM_MAXIMIZAR);
+    }
+});
+
+asistente.querySelector(".asistente-siguiente").addEventListener("click", () => {
+    consejoActual = (consejoActual + 1) % CONSEJOS.length;
+    decir(CONSEJOS[consejoActual]);
+    animar(alAzar(ANIM_CONSEJO));
+});
+
+clippy.addEventListener("click", () => animar(alAzar(ANIM_TOQUE)));
+
+asistente.querySelector(".asistente-cerrar").addEventListener("click", () => {
+    clearTimeout(temporizador);
+    asistente.hidden = true;
+});
+
+// Si nadie toca nada, de vez en cuando hace algo por su cuenta
+setInterval(() => {
+    if (Date.now() - ultimoGesto >= REPOSO_CADA_MS) animar(alAzar(ANIM_REPOSO));
+}, 2000);
+
+decir(CONSEJOS[0]);
+animar("Greeting");

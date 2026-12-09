@@ -13,12 +13,17 @@ index.html              Página principal (escritorio)
 favicon.ico
 assets/
   css/style.css         Estilos (variables de color/bordes al principio)
-  js/script.js          Ventana, arrastre, barra de tareas y reloj
+  js/script.js          Ventanas, iconos, barra de tareas y reloj del escritorio
+  js/articulo.js        Reloj de las páginas de proyecto
+  js/clippy-animaciones.js  Fotogramas de cada animación de Clippy (asistente de consejos)
   img/
     backgrounds/        Fondos de escritorio
     logos/              Logo del botón Inicio
     icons/              Iconos .ico estilo Win95 (biblioteca completa)
+    skills/             Iconos pixel-art (SVG) de habilidades e idiomas del Curriculum
+    asistente/          Hoja de fotogramas de Clippy (de github.com/pithings/clippy; gráficos de Microsoft)
     extras/             Imágenes que aún no se usan en la web
+proyectos/              Una página (artículo) por proyecto, enlazada desde «Mis proyectos»
 docs/
   layout.md             Plan de contenidos (iconos, ventanas y proyectos)
 ```
@@ -26,6 +31,6 @@ docs/
 ## Pendiente
 
 - Crear las ventanas que faltan para los iconos del escritorio (`data-window`:
-  `pcWindow`, `internetWindow`, `trashWindow`).
-- Documentación de cada proyecto de la ventana «Mis proyectos».
+  `pcWindow`) y diseñar las de Internet y la Papelera, que son provisionales.
+- Rellenar el artículo de cada proyecto (proyectos/*.html) y poner tu foto en «yo.jpg».
 - Páginas de Portfolio y Curriculum, y una ficha por proyecto (ver `docs/layout.md`).

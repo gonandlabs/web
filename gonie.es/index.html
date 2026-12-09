@@ -13,7 +13,7 @@
     <div class="desktop">
 
         <!-- Iconos del escritorio: doble clic abre la ventana de data-window
-             (pcWindow, internetWindow y trashWindow aún no existen) -->
+             (pcWindow aún no existe) -->
         <div class="desktop-icons">
             <button class="desktop-icon" data-window="pcWindow">
                 <img src="assets/img/icons/computer.ico" alt="">
@@ -25,9 +25,19 @@
                 <span>Mis proyectos</span>
             </button>
 
+            <button class="desktop-icon" data-window="imagesWindow">
+                <img src="assets/img/icons/carpeta.ico" alt="">
+                <span>Mis imágenes</span>
+            </button>
+
             <button class="desktop-icon" data-window="internetWindow">
                 <img src="assets/img/icons/globo.ico" alt="">
                 <span>Internet</span>
+            </button>
+
+            <button class="desktop-icon" data-window="cvWindow">
+                <img src="assets/img/icons/w95_59.ico" alt="">
+                <span>Curriculum</span>
             </button>
 
             <button class="desktop-icon" data-window="trashWindow">
@@ -75,7 +85,8 @@
 
                 <p><strong>Cómo moverte por aquí:</strong></p>
                 <ul>
-                    <li>Haz doble clic en <strong>Mis proyectos</strong> (en el escritorio) para ver todos los proyectos.</li>
+                    <li>Haz doble clic en <strong>Mis proyectos</strong> (en el escritorio) para ver todos los proyectos, y en cada uno para leer su artículo.</li>
+                    <li>Mi <strong>Curriculum</strong> está a la derecha, y su icono, debajo de Internet.</li>
                     <li>Arrastra las ventanas por su barra de título, y usa _ □ × para minimizar, maximizar o cerrar.</li>
                     <li>Las ventanas abiertas aparecen en la barra de tareas de abajo.</li>
                 </ul>
@@ -110,24 +121,286 @@
             </nav>
 
             <div class="content folder-view">
-                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Hiladora</span></button>
-                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Robot sumo</span></button>
-                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Alcoholímetro</span></button>
-                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Lidar</span></button>
-                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Cortadora láser</span></button>
-                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Roomba teledirigida</span></button>
-                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Contador analógico</span></button>
-                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Tutoriales de electrónica</span></button>
-                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Plug-ins para Fusion 360</span></button>
-                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Robot cartesiano grande</span></button>
-                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Aviones de cartón pluma</span></button>
-                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Mando personalizado FS-6</span></button>
-                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>PCBs caseras con transferencia de tóner</span></button>
-                <button class="file-icon"><img src="assets/img/icons/carpeta.ico" alt=""><span>Cachibaches</span></button>
+                <button class="file-icon" data-href="proyectos/hiladora.html"><img src="assets/img/icons/carpeta.ico" alt=""><span>Hiladora</span></button>
+                <button class="file-icon" data-href="proyectos/robot-sumo.html"><img src="assets/img/icons/carpeta.ico" alt=""><span>Robot sumo</span></button>
+                <button class="file-icon" data-href="proyectos/alcoholimetro.html"><img src="assets/img/icons/carpeta.ico" alt=""><span>Alcoholímetro</span></button>
+                <button class="file-icon" data-href="proyectos/lidar.html"><img src="assets/img/icons/carpeta.ico" alt=""><span>Lidar</span></button>
+                <button class="file-icon" data-href="proyectos/cortadora-laser.html"><img src="assets/img/icons/carpeta.ico" alt=""><span>Cortadora láser</span></button>
+                <button class="file-icon" data-href="proyectos/roomba-teledirigida.html"><img src="assets/img/icons/carpeta.ico" alt=""><span>Roomba teledirigida</span></button>
+                <button class="file-icon" data-href="proyectos/contador-analogico.html"><img src="assets/img/icons/carpeta.ico" alt=""><span>Contador analógico</span></button>
+                <button class="file-icon" data-href="proyectos/tutoriales-electronica.html"><img src="assets/img/icons/carpeta.ico" alt=""><span>Tutoriales de electrónica</span></button>
+                <button class="file-icon" data-href="proyectos/plugins-fusion-360.html"><img src="assets/img/icons/carpeta.ico" alt=""><span>Plug-ins para Fusion 360</span></button>
+                <button class="file-icon" data-href="proyectos/robot-cartesiano.html"><img src="assets/img/icons/carpeta.ico" alt=""><span>Robot cartesiano grande</span></button>
+                <button class="file-icon" data-href="proyectos/aviones-carton-pluma.html"><img src="assets/img/icons/carpeta.ico" alt=""><span>Aviones de cartón pluma</span></button>
+                <button class="file-icon" data-href="proyectos/mando-fs6.html"><img src="assets/img/icons/carpeta.ico" alt=""><span>Mando personalizado FS-6</span></button>
+                <button class="file-icon" data-href="proyectos/pcbs-caseras.html"><img src="assets/img/icons/carpeta.ico" alt=""><span>PCBs caseras con transferencia de tóner</span></button>
+                <button class="file-icon" data-href="proyectos/cachibaches.html"><img src="assets/img/icons/carpeta.ico" alt=""><span>Cachibaches</span></button>
             </div>
 
             <footer class="status-bar" data-default-status></footer>
         </div>
+
+        <!-- VENTANA: CURRICULUM
+             Los textos marcados con class="pendiente" (resaltados en amarillo)
+             son huecos para rellenar con tus datos; quita la clase al hacerlo. -->
+        <div class="window" id="cvWindow" hidden
+             data-task-label="Curriculum.doc"
+             data-icon="assets/img/icons/w95_59.ico">
+
+            <div class="title-bar">
+                <span class="title-bar-text">
+                    <img src="assets/img/icons/w95_59.ico" alt="">
+                    Curriculum.doc - WordPad
+                </span>
+                <div class="window-buttons">
+                    <button class="btn-min" title="Minimizar">_</button>
+                    <button class="btn-max" title="Maximizar">□</button>
+                    <button class="btn-close" title="Cerrar">×</button>
+                </div>
+            </div>
+
+            <nav class="menu">
+                <span><u>A</u>rchivo</span>
+                <span><u>E</u>dición</span>
+                <span><u>V</u>er</span>
+                <span>Ay<u>u</u>da</span>
+            </nav>
+
+            <article class="content cv">
+                <header class="cv-header">
+                    <h1 class="pendiente">Tu nombre y apellidos</h1>
+                    <p class="cv-subtitle">Electrónica · Robótica · Fabricación digital</p>
+                </header>
+
+                <h2>Sobre mí</h2>
+                <p class="pendiente">
+                    Dos o tres frases sobre quién eres, qué te gusta construir y qué buscas.
+                </p>
+
+                <!-- Cada entrada lleva delante su icono: un libro por formación
+                     (formacion-2 verde, formacion-1 rojo) y la llave
+                     en experiencia. La formación actual va la última, con el libro
+                     animado (formacion-actual.svg) y la clase "actual". -->
+                <h2>Formación</h2>
+                <ul class="cv-list">
+                    <li>
+                        <img class="cv-icono" src="assets/img/skills/formacion-2.svg" alt="">
+                        <span class="cv-fecha pendiente">Año – Año</span>
+                        <span class="pendiente">Estudios · Centro</span>
+                    </li>
+                    <li>
+                        <img class="cv-icono" src="assets/img/skills/formacion-1.svg" alt="">
+                        <span class="cv-fecha pendiente">Año – Año</span>
+                        <span class="pendiente">Estudios · Centro</span>
+                    </li>
+                    <li class="actual">
+                        <img class="cv-icono" src="assets/img/skills/formacion-actual.svg" alt="">
+                        <span class="cv-fecha pendiente">Año – Actualidad</span>
+                        <span class="pendiente">Estudios · Centro</span>
+                    </li>
+                </ul>
+
+                <h2>Experiencia</h2>
+                <ul class="cv-list">
+                    <li>
+                        <img class="cv-icono" src="assets/img/skills/experiencia.svg" alt="">
+                        <span class="cv-fecha pendiente">Año – Año</span>
+                        <span class="pendiente">Puesto · Empresa: qué hacías</span>
+                    </li>
+                </ul>
+
+                <!-- Barras de progreso estilo Win95: el nivel se cambia en --nivel
+                     (y en el texto del porcentaje). Son orientativos: ajústalos. -->
+                <h2>Habilidades</h2>
+                <p class="cv-nota pendiente">Niveles orientativos, por ajustar</p>
+                <div class="skills">
+                    <div class="skill">
+                        <span class="skill-nombre"><img src="assets/img/skills/electronica.svg" alt="">Electrónica y PCBs caseras</span>
+                        <div class="progress" style="--nivel: 80%"><div></div></div>
+                        <span class="skill-valor">80%</span>
+                    </div>
+                    <div class="skill">
+                        <span class="skill-nombre"><img src="assets/img/skills/diseno-3d.svg" alt="">Diseño 3D y plug-ins (Fusion 360)</span>
+                        <div class="progress" style="--nivel: 70%"><div></div></div>
+                        <span class="skill-valor">70%</span>
+                    </div>
+                    <div class="skill">
+                        <span class="skill-nombre"><img src="assets/img/skills/robotica.svg" alt="">Robótica</span>
+                        <div class="progress" style="--nivel: 70%"><div></div></div>
+                        <span class="skill-valor">70%</span>
+                    </div>
+                    <div class="skill">
+                        <span class="skill-nombre"><img src="assets/img/skills/sensores.svg" alt="">Sensores y medida</span>
+                        <div class="progress" style="--nivel: 60%"><div></div></div>
+                        <span class="skill-valor">60%</span>
+                    </div>
+                    <div class="skill">
+                        <span class="skill-nombre"><img src="assets/img/skills/laser.svg" alt="">Corte láser y fabricación</span>
+                        <div class="progress" style="--nivel: 60%"><div></div></div>
+                        <span class="skill-valor">60%</span>
+                    </div>
+                </div>
+
+                <!-- Mismas barras que Habilidades: ajusta --nivel y el texto del nivel -->
+                <h2>Idiomas</h2>
+                <div class="skills">
+                    <div class="skill">
+                        <span class="skill-nombre"><img src="assets/img/skills/espanol.svg" alt="">Español</span>
+                        <div class="progress" style="--nivel: 100%"><div></div></div>
+                        <span class="skill-valor">Nativo</span>
+                    </div>
+                    <div class="skill">
+                        <span class="skill-nombre"><img src="assets/img/skills/valenciano.svg" alt="">Valenciano</span>
+                        <div class="progress" style="--nivel: 80%"><div></div></div>
+                        <span class="skill-valor pendiente">Nivel</span>
+                    </div>
+                    <div class="skill">
+                        <span class="skill-nombre"><img src="assets/img/skills/ingles.svg" alt="">Inglés</span>
+                        <div class="progress" style="--nivel: 60%"><div></div></div>
+                        <span class="skill-valor pendiente">Nivel</span>
+                    </div>
+                </div>
+            </article>
+
+            <footer class="status-bar">Para ver mis proyectos, abre «Mis proyectos» en el escritorio</footer>
+        </div>
+
+        <!-- VENTANA: MIS IMÁGENES (no se abre al cargar).
+             Cada imagen es un .file-icon con data-window: el visor que abre. -->
+        <div class="window" id="imagesWindow" hidden
+             data-task-label="Mis imágenes"
+             data-icon="assets/img/icons/carpeta_abierta.ico">
+
+            <div class="title-bar">
+                <span class="title-bar-text">
+                    <img src="assets/img/icons/carpeta_abierta.ico" alt="">
+                    Mis imágenes
+                </span>
+                <div class="window-buttons">
+                    <button class="btn-min" title="Minimizar">_</button>
+                    <button class="btn-max" title="Maximizar">□</button>
+                    <button class="btn-close" title="Cerrar">×</button>
+                </div>
+            </div>
+
+            <nav class="menu">
+                <span><u>A</u>rchivo</span>
+                <span><u>E</u>dición</span>
+                <span><u>V</u>er</span>
+                <span>Ay<u>u</u>da</span>
+            </nav>
+
+            <div class="content folder-view">
+                <button class="file-icon" data-window="photoWindow">
+                    <img src="assets/img/skills/imagen.svg" alt=""><span>yo.jpg</span>
+                </button>
+            </div>
+
+            <footer class="status-bar">1 objeto(s)</footer>
+        </div>
+
+        <!-- VENTANA: VISOR DE FOTO (abierta al cargar, junto al Curriculum).
+             Para poner tu foto: guárdala como assets/img/fotos/yo.jpg y cambia el
+             <div class="photo-placeholder"> por:
+             <img class="photo" src="assets/img/fotos/yo.jpg" alt="Foto de ..."> -->
+        <div class="window" id="photoWindow" hidden
+             data-task-label="yo.jpg"
+             data-icon="assets/img/skills/imagen.svg">
+
+            <div class="title-bar">
+                <span class="title-bar-text">
+                    <img src="assets/img/skills/imagen.svg" alt="">
+                    yo.jpg - Visor de imágenes
+                </span>
+                <div class="window-buttons">
+                    <button class="btn-min" title="Minimizar">_</button>
+                    <button class="btn-max" title="Maximizar">□</button>
+                    <button class="btn-close" title="Cerrar">×</button>
+                </div>
+            </div>
+
+            <div class="content photo-view">
+                <div class="photo-placeholder pendiente">Aquí irá tu foto</div>
+            </div>
+
+            <footer class="status-bar">yo.jpg</footer>
+        </div>
+
+        <!-- VENTANA: INTERNET (provisional, por diseñar) -->
+        <div class="window" id="internetWindow" hidden
+             data-task-label="Internet"
+             data-icon="assets/img/icons/globo.ico">
+
+            <div class="title-bar">
+                <span class="title-bar-text">
+                    <img src="assets/img/icons/globo.ico" alt="">
+                    Internet
+                </span>
+                <div class="window-buttons">
+                    <button class="btn-min" title="Minimizar">_</button>
+                    <button class="btn-max" title="Maximizar">□</button>
+                    <button class="btn-close" title="Cerrar">×</button>
+                </div>
+            </div>
+
+            <!-- Contacto (ventana compacta, sin menú): los huecos en amarillo
+                 (class="pendiente") son para tus datos -->
+            <div class="content contact">
+                <h1>Contacto</h1>
+                <ul class="contact-list">
+                    <li><b>Email</b><span class="pendiente">tu@email.com</span></li>
+                    <li><b>LinkedIn</b><span class="pendiente">linkedin.com/in/tu-usuario</span></li>
+                    <li><b>GitHub</b><span class="pendiente">github.com/tu-usuario</span></li>
+                </ul>
+            </div>
+
+            <footer class="status-bar">Próximamente: redes sociales</footer>
+        </div>
+
+        <!-- VENTANA: PAPELERA DE RECICLAJE (provisional, por diseñar) -->
+        <div class="window" id="trashWindow" hidden
+             data-task-label="Papelera de reciclaje"
+             data-icon="assets/img/icons/basura.ico">
+
+            <div class="title-bar">
+                <span class="title-bar-text">
+                    <img src="assets/img/icons/basura.ico" alt="">
+                    Papelera de reciclaje
+                </span>
+                <div class="window-buttons">
+                    <button class="btn-min" title="Minimizar">_</button>
+                    <button class="btn-max" title="Maximizar">□</button>
+                    <button class="btn-close" title="Cerrar">×</button>
+                </div>
+            </div>
+
+            <nav class="menu">
+                <span><u>A</u>rchivo</span>
+                <span><u>E</u>dición</span>
+                <span><u>V</u>er</span>
+                <span>Ay<u>u</u>da</span>
+            </nav>
+
+            <div class="content">
+                <h1>Papelera de reciclaje</h1>
+                <p>Próximamente: imágenes personales.</p>
+            </div>
+
+            <footer class="status-bar">0 objeto(s)</footer>
+        </div>
+
+        <!-- BARRA DE TAREAS (los botones de las ventanas los crea el script) -->
+        <!-- ASISTENTE DE CONSEJOS: Clippy (abajo a la derecha, sobre la barra de tareas).
+             Sus animaciones (assets/img/asistente/clippy.png + js/clippy-animaciones.js)
+             cambian según lo que toques; las reacciones y consejos están en script.js. -->
+        <aside class="asistente" id="asistente" aria-live="polite">
+            <div class="asistente-bocadillo">
+                <button class="asistente-cerrar" title="Ocultar">×</button>
+                <p class="asistente-texto"></p>
+                <button class="asistente-siguiente">Siguiente consejo</button>
+            </div>
+            <button class="clippy" title="Clippy" aria-label="Clippy"></button>
+        </aside>
 
         <!-- BARRA DE TAREAS (los botones de las ventanas los crea el script) -->
         <div class="taskbar">
@@ -142,6 +415,7 @@
 
     </div>
 
+    <script src="assets/js/clippy-animaciones.js"></script>
     <script src="assets/js/script.js"></script>
 </body>
 </html>

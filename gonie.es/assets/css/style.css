@@ -111,6 +111,7 @@ button:focus-visible {
     line-height: 1.2;
 }
 
+
 /* Seleccionado: icono azulado y texto resaltado, como en Win95 */
 .desktop-icon:focus {
     outline: none;
@@ -129,7 +130,7 @@ button:focus-visible {
 
 .window {
     position: absolute;
-    top: 40px;
+    top: 48px;
     left: 120px;
     z-index: 10;
     width: 460px;
@@ -142,11 +143,55 @@ button:focus-visible {
 }
 
 #projectsWindow {
-    top: 60px;
-    left: 600px;
-    width: 520px;
-    max-width: calc(100% - 610px);
+    top: 510px;
+    left: 220px;
+    width: 460px;
+    max-width: calc(100% - 230px);
     min-width: 280px;
+}
+
+/* Curriculum: se abre arriba a la derecha */
+#cvWindow {
+    top: 18px;
+    left: auto;
+    right: 10px;
+    width: 440px;
+    max-width: calc(100% - 130px);
+    min-width: 280px;
+}
+
+/* Internet (contacto): compacta, abajo, a la izquierda del Curriculum */
+#internetWindow {
+    top: auto;
+    bottom: calc(var(--taskbar-alto) + 32px);
+    left: auto;
+    right: 475px;
+    width: 268px;
+    max-width: calc(100% - 130px);
+    min-width: 220px;
+}
+
+/* Mis imágenes: se abre en el centro (no al cargar) */
+#imagesWindow {
+    top: 160px;
+    left: 320px;
+    width: 360px;
+}
+
+/* Visor de foto: arriba a la derecha, pegado a la izquierda del Curriculum
+   (Curriculum = 440px de ancho + 10px de margen) */
+#photoWindow {
+    top: 18px;
+    left: auto;
+    right: 452px;
+    width: 260px;
+}
+
+/* Papelera: provisional, se abre en el centro */
+#trashWindow {
+    top: 130px;
+    left: 340px;
+    width: 420px;
 }
 
 .window[hidden] {
@@ -213,7 +258,8 @@ button:focus-visible {
     display: flex;
 }
 
-.window-buttons button {
+.window-buttons button,
+.window-buttons a {
     width: 16px;
     height: 14px;
     padding: 0;
@@ -228,13 +274,20 @@ button:focus-visible {
     line-height: 1;
 }
 
-.window-buttons button:active {
+.window-buttons button:active,
+.window-buttons a:active {
     box-shadow: var(--hundido);
 }
 
 /* El botón cerrar va separado, como en Win95 */
-.window-buttons #closeBtn {
+.window-buttons .btn-close {
     margin-left: 2px;
+}
+
+/* En los artículos el botón cerrar es un enlace al escritorio */
+.window-buttons a {
+    color: black;
+    text-decoration: none;
 }
 
 /* Menú */
@@ -297,6 +350,172 @@ button:focus-visible {
     box-shadow: var(--hundido);
 }
 
+/* Curriculum (documento tipo WordPad) */
+
+.cv {
+    max-height: calc(100vh - 140px);
+    overflow: auto;
+}
+
+.window.maximized .cv {
+    max-height: none;
+}
+
+.cv-header {
+    margin-bottom: 4px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--azul);
+}
+
+.cv-header h1 {
+    margin-bottom: 2px;
+}
+
+.cv-subtitle {
+    color: var(--gris-oscuro);
+    font-weight: bold;
+}
+
+.cv h2 {
+    margin: 14px 0 6px;
+    color: var(--azul);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.content .cv-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+/* Cada entrada: icono (libro / llave), fechas y descripción en una fila */
+.cv-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cv-icono {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    image-rendering: pixelated;
+}
+
+.cv-fecha {
+    display: inline-block;
+    min-width: 90px;
+    margin-right: 6px;
+    font-weight: bold;
+}
+
+.cv-nota {
+    display: inline-block;
+    font-size: 11px;
+}
+
+/* Barras de habilidad: barra de progreso de Win95 (bloques azules) */
+
+.skills {
+    display: grid;
+    gap: 6px;
+}
+
+.skill {
+    display: grid;
+    grid-template-columns: 1fr 140px 52px;
+    align-items: center;
+    gap: 8px;
+}
+
+.progress {
+    height: 16px;
+    padding: 2px;
+    background: white;
+    box-shadow: var(--campo);
+}
+
+.progress > div {
+    width: var(--nivel);
+    height: 100%;
+    background: repeating-linear-gradient(90deg, var(--azul) 0 8px, transparent 8px 10px);
+}
+
+.skill-nombre {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Iconos pixel-art de cada habilidad (assets/img/skills) */
+.skill-nombre img {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    image-rendering: pixelated;
+}
+
+.skill-valor {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Visor de foto y huecos para imágenes (también en los artículos) */
+
+.content.photo-view {
+    min-height: 0;
+    padding: 6px;
+}
+
+.photo {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.photo-placeholder {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 3 / 4;
+    max-height: 60vh;
+    color: var(--gris-oscuro);
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Lista de contacto (ventana Internet) */
+
+.content.contact {
+    min-height: 0;
+    padding: 8px 10px;
+    font-size: 11px;
+}
+
+.content.contact h1 {
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.contact-list {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.contact-list li {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 6px;
+    margin-bottom: 3px;
+}
+
+/* Huecos por rellenar: resaltados para que se vean */
+.pendiente {
+    background: #FFFF99;
+    outline: 1px dashed #C8A000;
+}
+
 /* Vista de carpeta (iconos tipo explorador) */
 
 .folder-view {
@@ -305,7 +524,7 @@ button:focus-visible {
     align-content: start;
     gap: 10px 4px;
     padding: 10px 6px;
-    max-height: 340px;
+    max-height: 200px;
     overflow: auto;
 }
 
@@ -456,20 +675,166 @@ button:focus-visible {
     .desktop-icons {
         right: 10px;
         flex-direction: row;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         gap: 2px;
     }
 
     .desktop-icon {
-        width: 84px;
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+        font-size: 11px;
+    }
+
+    .skill {
+        grid-template-columns: 1fr 90px 52px;
     }
 
     .window,
-    #projectsWindow {
+    #projectsWindow,
+    #cvWindow,
+    #internetWindow,
+    #imagesWindow,
+    #photoWindow,
+    #trashWindow {
         top: 120px;
         min-width: 0;
         left: 6px;
+        right: auto;
+        bottom: auto;
         width: calc(100% - 12px);
         max-width: none;
+    }
+}
+
+/* =========================================================
+   Páginas de artículo de proyecto (proyectos/*.html)
+   ========================================================= */
+
+.window.article-window {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(780px, calc(100% - 24px));
+    max-width: none;
+    margin: 16px auto 0;
+}
+
+.article-window .articulo {
+    max-height: calc(100vh - var(--taskbar-alto) - 110px);
+}
+
+.articulo-foto {
+    aspect-ratio: 16 / 9;
+    max-height: 320px;
+    margin: 12px auto 4px;
+}
+
+.article-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.article-nav a {
+    color: var(--azul);
+}
+
+a.start-button {
+    display: block;
+}
+
+@media (max-width: 600px) {
+    .window.article-window {
+        width: calc(100% - 12px);
+        margin-top: 6px;
+    }
+}
+
+/* =========================================================
+   Asistente de consejos (abajo a la derecha)
+   ========================================================= */
+
+.asistente {
+    position: absolute;
+    right: 12px;
+    bottom: calc(var(--taskbar-alto) + 8px);
+    z-index: 1000;            /* por encima de cualquier ventana */
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.asistente[hidden] {
+    display: none;
+}
+
+/* Bocadillo amarillo con el piquito hacia el personaje */
+.asistente-bocadillo {
+    position: relative;
+    width: 220px;
+    margin-bottom: 60px;
+    padding: 10px 10px 8px;
+    background: #FFFFE1;
+    border: 1px solid black;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.asistente-bocadillo::after {
+    content: "";
+    position: absolute;
+    right: -10px;
+    bottom: 14px;
+    border: 5px solid transparent;
+    border-left-color: black;
+}
+
+.asistente-texto {
+    margin: 0 12px 8px 0;
+    line-height: 1.35;
+}
+
+.asistente-siguiente {
+    padding: 2px 8px;
+    background: var(--gris);
+    border: none;
+    box-shadow: var(--relieve);
+    font: inherit;
+}
+
+.asistente-siguiente:active {
+    box-shadow: var(--hundido);
+}
+
+.asistente-cerrar {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    padding: 0;
+    background: none;
+    border: none;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* Clippy: un fotograma de 124×93 de la hoja clippy.png */
+.clippy {
+    width: 124px;
+    height: 93px;
+    padding: 0;
+    background: url("../img/asistente/clippy.png") no-repeat 0 0;
+    border: none;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .asistente {
+        right: 6px;
+    }
+
+    .asistente-bocadillo {
+        width: 170px;
     }
 }
