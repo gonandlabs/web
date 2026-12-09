@@ -66,9 +66,15 @@ barraTitulo.addEventListener("pointerdown", (e) => {
 barraTitulo.addEventListener("pointermove", (e) => {
     if (!moviendo) return;
 
+    // Limita el movimiento para que la barra de título no salga de la pantalla
     const rect = escritorio.getBoundingClientRect();
-    ventana.style.left = (e.clientX - rect.left - diferenciaX) + "px";
-    ventana.style.top  = (e.clientY - rect.top  - diferenciaY) + "px";
+    const maxX = rect.width - 60;
+    const maxY = rect.height - 60;
+    const x = Math.min(Math.max(e.clientX - rect.left - diferenciaX, 60 - ventana.offsetWidth), maxX);
+    const y = Math.min(Math.max(e.clientY - rect.top  - diferenciaY, 0), maxY);
+
+    ventana.style.left = x + "px";
+    ventana.style.top  = y + "px";
 });
 
 const soltar = () => { moviendo = false; };
