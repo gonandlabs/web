@@ -78,6 +78,11 @@ button:focus-visible {
 
 /* ---------- Iconos del escritorio ---------- */
 
+/* Contenedor de las dos columnas: en escritorio no pinta nada (display: contents) */
+.escritorio-iconos {
+    display: contents;
+}
+
 .desktop-icons {
     position: absolute;
     top: 10px;
@@ -85,6 +90,12 @@ button:focus-visible {
     display: flex;
     flex-direction: column;
     gap: 14px;
+}
+
+/* Segunda columna: Curriculum, Internet y Papelera, a la derecha */
+.desktop-icons-derecha {
+    left: auto;
+    right: 10px;
 }
 
 .desktop-icon {
@@ -174,6 +185,13 @@ button:focus-visible {
 #imagesWindow {
     top: 160px;
     left: 320px;
+    width: 360px;
+}
+
+/* Misceláneo: se abre en el centro, un poco más abajo que Mis imágenes */
+#miscWindow {
+    top: 190px;
+    left: 350px;
     width: 360px;
 }
 
@@ -693,11 +711,17 @@ button:focus-visible {
 /* ---------- Pantallas pequeñas ---------- */
 
 @media (max-width: 600px) {
-    .desktop-icons {
+    .escritorio-iconos {
+        position: absolute;
+        top: 10px;
+        left: 10px;
         right: 10px;
-        flex-direction: row;
-        flex-wrap: nowrap;
+        display: flex;
         gap: 2px;
+    }
+
+    .desktop-icons {
+        display: contents;
     }
 
     .desktop-icon {
@@ -717,6 +741,7 @@ button:focus-visible {
     #contactWindow,
     #internetWindow,
     #imagesWindow,
+    #miscWindow,
     #photoWindow,
     #langWindow,
     #trashWindow {

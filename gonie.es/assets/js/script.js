@@ -269,6 +269,7 @@ const CONSEJOS = [
 const REACCIONES = {
     projectsWindow: ["Searching",     "Aquí están todos mis proyectos. Doble clic en una carpeta para abrir su página."],
     imagesWindow:   ["GetArtsy",      "Mis imágenes: de momento solo hay una foto, pero vendrán más."],
+    miscWindow:     ["CheckingSomething", "Misceláneo: un poco de todo lo que no cabe en otro sitio."],
     photoWindow:    ["LookUpLeft",    "¡Esa foto es de quien hace esta web!"],
     cvWindow:       ["Writing",       "Este es mi Curriculum: formación, experiencia y habilidades."],
     langWindow:     ["Explain",       "Estos son los idiomas que hablo."],

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GTL</title>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="stylesheet" href="assets/css/style.css?v=202612101530">
+    <link rel="stylesheet" href="assets/css/style.css?v=202612101536">
 </head>
 <body>
 
@@ -13,47 +13,52 @@
     <div class="desktop">
 
         <!-- Iconos del escritorio: doble clic abre la ventana de data-window
-             (pcWindow aún no existe) -->
-        <div class="desktop-icons">
-            <button class="desktop-icon" data-window="pcWindow">
-                <img src="assets/img/icons/computer.ico" alt="">
-                <span>Mi PC</span>
-            </button>
+             (pcWindow aún no existe). Dos columnas: izquierda y derecha;
+             en móvil se juntan en una sola fila (.escritorio-iconos). -->
+        <div class="escritorio-iconos">
+            <div class="desktop-icons">
+                <button class="desktop-icon" data-window="pcWindow">
+                    <img src="assets/img/icons/computer.ico" alt="">
+                    <span>Mi PC</span>
+                </button>
 
-            <button class="desktop-icon" data-window="projectsWindow">
-                <img src="assets/img/icons/carpeta.ico" alt="">
-                <span>Mis proyectos</span>
-            </button>
+                <button class="desktop-icon" data-window="projectsWindow">
+                    <img src="assets/img/icons/carpeta.ico" alt="">
+                    <span>Mis proyectos</span>
+                </button>
 
-            <button class="desktop-icon" data-window="imagesWindow">
-                <img src="assets/img/icons/carpeta.ico" alt="">
-                <span>Mis imágenes</span>
-            </button>
+                <button class="desktop-icon" data-window="imagesWindow">
+                    <img src="assets/img/icons/carpeta.ico" alt="">
+                    <span>Mis imágenes</span>
+                </button>
 
-            <button class="desktop-icon" data-window="contactWindow">
-                <img src="assets/img/icons/correo.png" alt="">
-                <span>Contacto</span>
-            </button>
+                <button class="desktop-icon" data-window="miscWindow">
+                    <img src="assets/img/icons/carpeta.ico" alt="">
+                    <span>Misceláneo</span>
+                </button>
 
-            <button class="desktop-icon" data-window="cvWindow">
-                <img src="assets/img/icons/w95_59.ico" alt="">
-                <span>Curriculum</span>
-            </button>
+                <button class="desktop-icon" data-window="contactWindow">
+                    <img src="assets/img/icons/correo.png" alt="">
+                    <span>Contacto</span>
+                </button>
+            </div>
 
-            <button class="desktop-icon" data-window="langWindow">
-                <img src="assets/img/skills/idiomas.svg" alt="">
-                <span>Idiomas</span>
-            </button>
+            <div class="desktop-icons desktop-icons-derecha">
+                <button class="desktop-icon" data-window="cvWindow">
+                    <img src="assets/img/icons/w95_59.ico" alt="">
+                    <span>Curriculum</span>
+                </button>
 
-            <button class="desktop-icon" data-window="internetWindow">
-                <img src="assets/img/icons/globo.ico" alt="">
-                <span>Internet</span>
-            </button>
+                <button class="desktop-icon" data-window="internetWindow">
+                    <img src="assets/img/icons/globo.ico" alt="">
+                    <span>Internet</span>
+                </button>
 
-            <button class="desktop-icon" data-window="trashWindow">
-                <img src="assets/img/icons/basura.ico" alt="">
-                <span>Papelera de reciclaje</span>
-            </button>
+                <button class="desktop-icon" data-window="trashWindow">
+                    <img src="assets/img/icons/basura.ico" alt="">
+                    <span>Papelera de reciclaje</span>
+                </button>
+            </div>
         </div>
 
         <!-- VENTANA: BIENVENIDA -->
@@ -96,7 +101,7 @@
                 <p><strong>Cómo moverte por aquí:</strong></p>
                 <ul>
                     <li>Haz doble clic en <strong>Mis proyectos</strong> (en el escritorio) para ver todos los proyectos, y en cada uno para leer su artículo.</li>
-                    <li>Mi <strong>Curriculum</strong> está a la derecha, y su icono, debajo de Contacto.</li>
+                    <li>Mi <strong>Curriculum</strong> está a la derecha, y su icono, arriba a la derecha del escritorio.</li>
                     <li>Arrastra las ventanas por su barra de título, y usa _ □ × para minimizar, maximizar o cerrar.</li>
                     <li>Las ventanas abiertas aparecen en la barra de tareas de abajo.</li>
                 </ul>
@@ -283,6 +288,40 @@
             <div class="content folder-view">
                 <button class="file-icon" data-window="photoWindow">
                     <img src="assets/img/skills/imagen.svg" alt=""><span>yo.jpg</span>
+                </button>
+            </div>
+
+            <footer class="status-bar">1 objeto(s)</footer>
+        </div>
+
+        <!-- VENTANA: MISCELÁNEO (no se abre al cargar).
+             Cada elemento es un .file-icon con data-window: la ventana que abre. -->
+        <div class="window" id="miscWindow" hidden
+             data-task-label="Misceláneo"
+             data-icon="assets/img/icons/carpeta_abierta.ico">
+
+            <div class="title-bar">
+                <span class="title-bar-text">
+                    <img src="assets/img/icons/carpeta_abierta.ico" alt="">
+                    Misceláneo
+                </span>
+                <div class="window-buttons">
+                    <button class="btn-min" title="Minimizar">_</button>
+                    <button class="btn-max" title="Maximizar">□</button>
+                    <button class="btn-close" title="Cerrar">×</button>
+                </div>
+            </div>
+
+            <nav class="menu">
+                <span><u>A</u>rchivo</span>
+                <span><u>E</u>dición</span>
+                <span><u>V</u>er</span>
+                <span>Ay<u>u</u>da</span>
+            </nav>
+
+            <div class="content folder-view">
+                <button class="file-icon" data-window="langWindow">
+                    <img src="assets/img/skills/idiomas.svg" alt=""><span>Idiomas</span>
                 </button>
             </div>
 
@@ -477,7 +516,7 @@
 
     </div>
 
-    <script src="assets/js/clippy-animaciones.js?v=202612101530"></script>
-    <script src="assets/js/script.js?v=202612101530"></script>
+    <script src="assets/js/clippy-animaciones.js?v=202612101536"></script>
+    <script src="assets/js/script.js?v=202612101536"></script>
 </body>
 </html>
