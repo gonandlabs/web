@@ -1106,6 +1106,20 @@ a.start-button {
     font: inherit;
 }
 
+/* «Copiar contacto», bajo la lista de Contacto */
+.boton-copiar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 8px 0 0 auto;
+}
+
+.boton-copiar img {
+    width: 16px;
+    height: 16px;
+    image-rendering: pixelated;
+}
+
 .boton-95:active {
     box-shadow: var(--hundido);
 }
