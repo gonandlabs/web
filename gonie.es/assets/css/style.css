@@ -161,11 +161,12 @@ button:focus-visible {
     min-width: 280px;
 }
 
-/* Curriculum: se abre arriba a la derecha */
+/* Curriculum: se abre arriba a la derecha, dejando libre la columna
+   de iconos de la derecha (90px + 10px de margen a cada lado) */
 #cvWindow {
     top: 18px;
     left: auto;
-    right: 10px;
+    right: 110px;
     width: 490px;
     max-width: calc(100% - 130px);
     min-width: 280px;
@@ -175,7 +176,7 @@ button:focus-visible {
 #contactWindow {
     top: 405px;
     left: auto;
-    right: 502px;
+    right: 602px;
     width: 268px;
     max-width: calc(100% - 130px);
     min-width: 220px;
@@ -196,11 +197,11 @@ button:focus-visible {
 }
 
 /* Visor de foto: arriba a la derecha, pegado a la izquierda del Curriculum
-   (Curriculum = 490px de ancho + 10px de margen) */
+   (Curriculum = 490px de ancho + 110px de margen) */
 #photoWindow {
     top: 18px;
     left: auto;
-    right: 502px;
+    right: 602px;
     width: 260px;
 }
 
@@ -209,7 +210,7 @@ button:focus-visible {
     top: auto;
     bottom: calc(var(--taskbar-alto) + 32px);
     left: auto;
-    right: 525px;
+    right: 625px;
     width: 300px;
 }
 
