@@ -173,7 +173,7 @@ button:focus-visible {
 
 /* Contacto: compacta, debajo del visor de foto, a la izquierda del Curriculum */
 #contactWindow {
-    top: 405px;
+    top: 425px;
     left: auto;
     right: 502px;
     width: 268px;
@@ -341,6 +341,11 @@ button:focus-visible {
 }
 
 .menu span:hover {
+    background: var(--azul);
+    color: white;
+}
+
+.menu span.abierto {
     background: var(--azul);
     color: white;
 }
@@ -620,6 +625,10 @@ button:focus-visible {
     box-shadow: var(--campo);
 }
 
+.status-bar[hidden] {
+    display: none;
+}
+
 /* ---------- Barra de tareas ---------- */
 
 .taskbar {
@@ -886,5 +895,270 @@ a.start-button {
 
     .asistente-bocadillo {
         width: 170px;
+    }
+}
+
+/* =========================================================
+   Menús desplegables (Archivo / Edición / Ver / Ayuda), menus.js
+   ========================================================= */
+
+.menu-desplegable {
+    position: fixed;
+    z-index: 100000;
+    min-width: 170px;
+    padding: 2px;
+    display: flex;
+    flex-direction: column;
+    background: var(--gris);
+    box-shadow: var(--relieve);
+    font-family: var(--fuente);
+    font-size: 12px;
+    user-select: none;
+}
+
+.menu-desplegable[hidden] {
+    display: none;
+}
+
+/* Columnas: marca (✓ / ●), texto y atajo de teclado */
+.menu-opcion {
+    display: grid;
+    grid-template-columns: 18px 1fr auto;
+    align-items: center;
+    padding: 3px 10px 3px 2px;
+    background: none;
+    border: none;
+    color: black;
+    font: inherit;
+    text-align: left;
+    white-space: nowrap;
+    cursor: default;
+}
+
+.menu-opcion:hover:not(:disabled),
+.menu-opcion:focus-visible {
+    background: var(--azul);
+    color: white;
+    outline: none;
+}
+
+.menu-opcion:disabled {
+    color: var(--gris-oscuro);
+    text-shadow: 1px 1px white;
+}
+
+.menu-marca {
+    text-align: center;
+}
+
+.menu-atajo {
+    padding-left: 24px;
+}
+
+.menu-separador {
+    margin: 3px 2px;
+    border-top: 1px solid var(--gris-oscuro);
+    border-bottom: 1px solid white;
+}
+
+/* Vistas de las carpetas (Ver › Iconos grandes / pequeños / Lista / Detalles) */
+
+.detalles-cabecera,
+.file-tipo {
+    display: none;
+}
+
+.vista-pequenos .file-icon,
+.vista-lista .file-icon,
+.vista-detalles .file-icon {
+    flex-direction: row;
+    gap: 6px;
+    text-align: left;
+}
+
+.vista-pequenos .file-icon img,
+.vista-lista .file-icon img,
+.vista-detalles .file-icon img {
+    width: 16px;
+    height: 16px;
+}
+
+.folder-view.vista-pequenos {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 2px 8px;
+}
+
+/* Lista: en columnas, de arriba abajo */
+.folder-view.vista-lista {
+    display: block;
+    columns: 180px;
+    column-gap: 8px;
+}
+
+.vista-lista .file-icon {
+    width: 100%;
+    margin-bottom: 2px;
+    break-inside: avoid;
+}
+
+/* Detalles: tabla con cabecera de botones */
+.folder-view.vista-detalles {
+    display: block;
+    padding: 0 0 4px;
+}
+
+.vista-detalles .detalles-cabecera {
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template-columns: 1fr 150px;
+    background: var(--gris);
+}
+
+.vista-detalles .detalles-cabecera span {
+    padding: 1px 6px;
+    box-shadow: var(--relieve);
+}
+
+.vista-detalles .file-icon {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 16px 1fr 144px;
+    padding: 1px 6px;
+}
+
+.vista-detalles .file-tipo {
+    display: block;
+}
+
+.vista-detalles .file-icon:focus .file-tipo {
+    background: none;
+    color: inherit;
+    outline: none;
+}
+
+/* Visor de foto: zoom (Ver › Acercar / Alejar / Tamaño real) */
+
+.content.photo-view {
+    max-height: calc(100vh - 170px);
+    overflow: auto;
+}
+
+.photo-view > .photo,
+.photo-view > .photo-placeholder {
+    width: calc(100% * var(--zoom, 1));
+    max-width: none;
+}
+
+.photo-view > .photo-placeholder {
+    max-height: calc(60vh * var(--zoom, 1));
+}
+
+/* Diálogos (Ayuda › Acerca de GTL…) */
+
+.window.dialogo {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    z-index: 99999;
+    width: min(360px, calc(100% - 20px));
+    min-width: 0;
+    max-width: none;
+    transform: translate(-50%, -50%);
+}
+
+.dialogo .title-bar {
+    cursor: default;
+}
+
+.dialogo-cuerpo {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 12px 4px;
+}
+
+.dialogo-cuerpo img {
+    width: 32px;
+    height: 32px;
+    image-rendering: pixelated;
+}
+
+.dialogo-texto p {
+    margin: 0 0 6px;
+}
+
+.dialogo-botones {
+    display: flex;
+    justify-content: center;
+    padding: 6px 0 10px;
+}
+
+.boton-95 {
+    min-width: 75px;
+    padding: 4px 12px;
+    background: var(--gris);
+    border: none;
+    box-shadow: var(--relieve);
+    font: inherit;
+}
+
+.boton-95:active {
+    box-shadow: var(--hundido);
+}
+
+.boton-95:focus-visible {
+    outline: 1px dotted black;
+    outline-offset: -5px;
+}
+
+/* Imprimir (Archivo › Imprimir… o Ctrl+P): solo la ventana .para-imprimir,
+   como un documento normal, sin escritorio ni barra de tareas */
+
+@media print {
+    html,
+    body,
+    .desktop {
+        height: auto;
+        overflow: visible;
+        background: white;
+    }
+
+    .desktop > :not(.para-imprimir),
+    .menu-desplegable {
+        display: none !important;
+    }
+
+    .window.para-imprimir {
+        position: static;
+        width: auto;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        background: white;
+        transform: none;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .para-imprimir > .title-bar,
+    .para-imprimir > .menu,
+    .para-imprimir > .status-bar {
+        display: none;
+    }
+
+    .para-imprimir .content {
+        max-height: none !important;
+        overflow: visible;
+        margin: 0;
+        box-shadow: none;
+    }
+
+    .para-imprimir .pendiente {
+        background: none;
+        outline: none;
     }
 }

@@ -15,6 +15,7 @@ assets/
   css/style.css         Estilos (variables de color/bordes al principio)
   js/script.js          Ventanas, iconos, barra de tareas y reloj del escritorio
   js/articulo.js        Reloj de las páginas de proyecto
+  js/menus.js           Menús Archivo / Edición / Ver / Ayuda de todas las ventanas
   js/clippy-animaciones.js  Fotogramas de cada animación de Clippy (asistente de consejos)
   img/
     backgrounds/        Fondos de escritorio
