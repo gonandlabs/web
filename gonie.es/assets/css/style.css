@@ -155,7 +155,7 @@ button:focus-visible {
     top: 18px;
     left: auto;
     right: 10px;
-    width: 440px;
+    width: 490px;
     max-width: calc(100% - 130px);
     min-width: 280px;
 }
@@ -165,7 +165,7 @@ button:focus-visible {
     top: auto;
     bottom: calc(var(--taskbar-alto) + 32px);
     left: auto;
-    right: 475px;
+    right: 525px;
     width: 268px;
     max-width: calc(100% - 130px);
     min-width: 220px;
@@ -179,11 +179,11 @@ button:focus-visible {
 }
 
 /* Visor de foto: arriba a la derecha, pegado a la izquierda del Curriculum
-   (Curriculum = 440px de ancho + 10px de margen) */
+   (Curriculum = 490px de ancho + 10px de margen) */
 #photoWindow {
     top: 18px;
     left: auto;
-    right: 452px;
+    right: 502px;
     width: 260px;
 }
 
