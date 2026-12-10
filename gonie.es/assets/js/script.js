@@ -217,11 +217,19 @@ proyectos.forEach((proyecto) => {
 
 /* ---------- Reloj de la barra de tareas ---------- */
 
+// Fecha (dd/mm/aaaa) a la izquierda de la hora (hh:mm)
 function actualizarReloj() {
-    reloj.textContent = new Date().toLocaleTimeString("es-ES", {
+    const ahora = new Date();
+    const fecha = ahora.toLocaleDateString("es-ES", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+    });
+    const hora = ahora.toLocaleTimeString("es-ES", {
         hour: "2-digit",
         minute: "2-digit",
     });
+    reloj.textContent = `${fecha}  ${hora}`;
 }
 
 actualizarReloj();

@@ -415,6 +415,7 @@ button:focus-visible {
     min-width: 90px;
     margin-right: 6px;
     font-weight: bold;
+    white-space: nowrap;
 }
 
 .cv-nota {
@@ -674,6 +675,7 @@ button:focus-visible {
     display: flex;
     align-items: center;
     box-shadow: var(--campo);
+    white-space: pre;   /* respeta el doble espacio entre fecha y hora */
 }
 
 /* ---------- Pantallas pequeñas ---------- */
