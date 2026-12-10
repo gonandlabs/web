@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GTL</title>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="stylesheet" href="assets/css/style.css?v=202612102028">
+    <link rel="stylesheet" href="assets/css/style.css?v=202612102037">
 </head>
 <body>
 
@@ -100,7 +100,7 @@
 
                 <p><strong>Cómo moverte por aquí:</strong></p>
                 <ul>
-                    <li>Haz doble clic en <strong>Mis proyectos</strong> (en el escritorio) para ver todos los proyectos, y en cada uno para leer su artículo.</li>
+                    <li>Haz doble clic en <strong>Mis proyectos</strong> (en el escritorio) para ver todos los proyectos, y un clic en cada uno para leer su artículo.</li>
                     <li>Mi <strong>Curriculum</strong> está a la derecha, y su icono, en la segunda columna del escritorio.</li>
                     <li>Arrastra las ventanas por su barra de título, y usa _ □ × para minimizar, maximizar o cerrar.</li>
                     <li>Las ventanas abiertas aparecen en la barra de tareas de abajo.</li>
@@ -254,17 +254,51 @@
                         <span class="skill-valor">60%</span>
                     </div>
                 </div>
-
-                <!-- Descarga el Curriculum en PDF (curriculum-pdf.js lo monta
-                     con los datos de esta ventana, Idiomas y Contacto) -->
-                <button class="boton-95 boton-descargar" type="button" data-descargar-cv
-                        title="Descargar el Curriculum en PDF">
-                    <img src="assets/img/icons/descargar.svg" alt="">
-                    <u>D</u>escargar PDF
-                </button>
             </article>
 
             <footer class="status-bar">Para ver mis proyectos, abre «Mis proyectos» en el escritorio</footer>
+        </div>
+
+        <!-- VENTANA: DESCARGAR CURRICULUM (abierta al cargar, abajo a la derecha).
+             curriculum-pdf.js monta el PDF con los datos del Curriculum,
+             Idiomas y Contacto al pulsar el botón -->
+        <div class="window" id="downloadWindow" hidden
+             data-task-label="Descargar CV"
+             data-icon="assets/img/icons/descargar.svg">
+
+            <div class="title-bar">
+                <span class="title-bar-text">
+                    <img src="assets/img/icons/descargar.svg" alt="">
+                    Descargar Curriculum
+                </span>
+                <div class="window-buttons">
+                    <button class="btn-min" title="Minimizar">_</button>
+                    <button class="btn-max" title="Maximizar">□</button>
+                    <button class="btn-close" title="Cerrar">×</button>
+                </div>
+            </div>
+
+            <nav class="menu">
+                <span><u>A</u>rchivo</span>
+                <span><u>E</u>dición</span>
+                <span><u>V</u>er</span>
+                <span>Ay<u>u</u>da</span>
+            </nav>
+
+            <div class="content descarga">
+                <img class="descarga-icono" src="assets/img/icons/w95_59.ico" alt="">
+                <div class="descarga-archivo">
+                    <b>Curriculum-Gonzalo-Andres.pdf</b>
+                    <span>Documento PDF · A4</span>
+                </div>
+                <button class="boton-95 boton-descargar" type="button" data-descargar-cv
+                        title="Descargar el Curriculum en PDF">
+                    <img src="assets/img/icons/descargar.svg" alt="">
+                    <u>D</u>escargar
+                </button>
+            </div>
+
+            <footer class="status-bar">Listo para descargar</footer>
         </div>
 
         <!-- VENTANA: MIS IMÁGENES (no se abre al cargar).
@@ -556,9 +590,9 @@
 
     </div>
 
-    <script src="assets/js/clippy-animaciones.js?v=202612102028"></script>
-    <script src="assets/js/script.js?v=202612102028"></script>
-    <script src="assets/js/menus.js?v=202612102028"></script>
-    <script src="assets/js/curriculum-pdf.js?v=202612102028"></script>
+    <script src="assets/js/clippy-animaciones.js?v=202612102037"></script>
+    <script src="assets/js/script.js?v=202612102037"></script>
+    <script src="assets/js/menus.js?v=202612102037"></script>
+    <script src="assets/js/curriculum-pdf.js?v=202612102037"></script>
 </body>
 </html>

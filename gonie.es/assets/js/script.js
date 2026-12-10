@@ -204,10 +204,20 @@ const textoEstado      = `${proyectos.length} objeto(s)`;
 
 estadoProyectos.textContent = textoEstado;
 
+// Los proyectos se abren con un solo clic, y al pasar el ratón por encima
+// la carpeta se dibuja abierta
+const CARPETA          = "assets/img/icons/carpeta.ico";
+const CARPETA_ABIERTA  = "assets/img/icons/carpeta_abierta.ico";
+new Image().src = CARPETA_ABIERTA;          // precargada: sin parpadeo al pasar
+
 proyectos.forEach((proyecto) => {
     const nombre = proyecto.textContent.trim();
+    const icono  = proyecto.querySelector("img");
+    proyecto.addEventListener("click", () => activarIcono(proyecto));
+    proyecto.addEventListener("mouseenter", () => { icono.src = CARPETA_ABIERTA; });
+    proyecto.addEventListener("mouseleave", () => { icono.src = CARPETA; });
     proyecto.addEventListener("focus", () => {
-        estadoProyectos.textContent = `${nombre} — doble clic para abrir`;
+        estadoProyectos.textContent = `${nombre} — clic para abrir`;
     });
     proyecto.addEventListener("blur", () => {
         estadoProyectos.textContent = textoEstado;
@@ -242,6 +252,7 @@ setInterval(actualizarReloj, 1000);
 // (contacto, asoma por detrás de los proyectos), los proyectos (solo en
 // pantallas grandes) y por último la bienvenida, que queda activa.
 abrir(document.getElementById("cvWindow"));
+abrir(document.getElementById("downloadWindow"));
 abrir(document.getElementById("photoWindow"));
 abrir(document.getElementById("langWindow"));
 abrir(document.getElementById("contactWindow"));
@@ -267,7 +278,8 @@ const CONSEJOS = [
 
 // Reacción a cada ventana al abrirla: animación + consejo
 const REACCIONES = {
-    projectsWindow: ["Searching",     "Aquí están todos mis proyectos. Doble clic en una carpeta para abrir su página."],
+    projectsWindow: ["Searching",     "Aquí están todos mis proyectos. Haz clic en una carpeta para abrir su página."],
+    downloadWindow: ["Save",          "¿Te llevas mi Curriculum? Pulsa «Descargar» y lo tendrás en PDF."],
     imagesWindow:   ["GetArtsy",      "Mis imágenes: de momento solo hay una foto, pero vendrán más."],
     miscWindow:     ["CheckingSomething", "Misceláneo: un poco de todo lo que no cabe en otro sitio."],
     photoWindow:    ["LookUpLeft",    "¡Esa foto es de quien hace esta web!"],
