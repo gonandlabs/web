@@ -1271,33 +1271,60 @@ a.start-button {
    Carpetas con vida (carpetas.js)
    ========================================================= */
 
-/* Escritorio: hojitas que salen volando de la carpeta al pasar el ratón */
+/* Escritorio: hojitas que salen de DENTRO de la carpeta al pasar el ratón.
+   Capas: carpeta abierta (img) → hojas → tapa delantera (::after, la misma
+   imagen recortada a la tapa), así las hojas asoman por la boca.
+   La carpeta abierta mide 48px y la tapa va de la fila 11 a la 28 de 32. */
 .carpeta-escritorio {
     position: relative;
 }
 
 .carpeta-escritorio img:not(.hoja-volando) {
     position: relative;
-    z-index: 1;                 /* la carpeta tapa el arranque de la hoja */
+    z-index: 0;
+}
+
+.carpeta-escritorio::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    z-index: 2;
+    display: none;
+    width: 48px;
+    height: 48px;
+    margin-left: -24px;
+    background: url("../img/icons/carpeta_abierta.ico") 0 0 / 48px 48px no-repeat;
+    image-rendering: pixelated;
+    clip-path: polygon(0 34%, 88% 34%, 97% 91%, 12% 91%, 0 50%);
+    pointer-events: none;
+}
+
+.carpeta-escritorio.abierta::after {
+    display: block;
+}
+
+.carpeta-escritorio:focus::after {
+    filter: brightness(0.6) sepia(1) hue-rotate(190deg) saturate(4);
 }
 
 .carpeta-escritorio .hoja-volando {
     position: absolute;
-    top: 16px;
+    top: 22px;                  /* nace dentro, tapada por la tapa */
     left: 50%;
-    z-index: 0;
+    z-index: 1;
     width: 12px;
     height: 14px;
     margin-left: -6px;
     image-rendering: pixelated;
     pointer-events: none;
-    animation: hoja-sale 0.9s ease-out forwards;
+    animation: hoja-sale 1s ease-out forwards;
 }
 
 @keyframes hoja-sale {
-    0%   { transform: translate(0, 6px) rotate(0); opacity: 0; }
-    15%  { opacity: 1; }
-    70%  { opacity: 1; }
+    0%   { transform: translate(0, 0) rotate(0); opacity: 1; }
+    35%  { transform: translate(calc(var(--dx) * 0.15), -22px) rotate(calc(var(--giro) * 0.2)); }
+    75%  { opacity: 1; }
     100% { transform: translate(var(--dx), var(--dy)) rotate(var(--giro)); opacity: 0; }
 }
 

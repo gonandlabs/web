@@ -21,39 +21,62 @@
     new Image().src = HOJA;
 
 
-    /* ---------- Escritorio: hojas que salen de las carpetas ---------- */
-
-    function soltarHoja(icono) {
-        const hoja = document.createElement("img");
-        hoja.className = "hoja-volando";
-        hoja.src = HOJA;
-        hoja.alt = "";
-        // Cada hoja sale con su desvío y su giro
-        hoja.style.setProperty("--dx", `${Math.round(Math.random() * 56 - 28)}px`);
-        hoja.style.setProperty("--dy", `${Math.round(-22 - Math.random() * 12)}px`);
-        hoja.style.setProperty("--giro", `${Math.round(Math.random() * 70 - 35)}deg`);
-        hoja.addEventListener("animationend", () => hoja.remove());
-        icono.append(hoja);
-    }
+    /* ---------- Escritorio: hojas que salen de dentro de las carpetas ----------
+       Capas: carpeta abierta (fondo) → hojas → tapa delantera (::after en CSS,
+       la misma imagen recortada a la tapa). Así las hojas nacen dentro de la
+       carpeta y asoman por la boca. */
 
     document.querySelectorAll(".desktop-icon").forEach((icono) => {
         const img = icono.querySelector("img");
-        if (!img || !img.getAttribute("src").endsWith("carpeta.ico")) return;
+        // Solo con ratón (en táctil el toque ya abre la ventana)
+        if (!conRaton || !img || !img.getAttribute("src").endsWith("carpeta.ico")) return;
         icono.classList.add("carpeta-escritorio");
         let temporizador = null;
+        let encima = false;
+        let enVuelo = 0;
+
+        // La carpeta se cierra cuando el ratón se ha ido y ya no queda ninguna
+        // hoja saliendo (si no, una hoja a medio salir taparía la carpeta cerrada)
+        function cerrarSiToca() {
+            if (encima || enVuelo > 0) return;
+            img.src = CARPETA;
+            icono.classList.remove("abierta");
+        }
+
+        function soltarHoja() {
+            const hoja = document.createElement("img");
+            hoja.className = "hoja-volando";
+            hoja.src = HOJA;
+            hoja.alt = "";
+            // Cada hoja sale con su desvío y su giro
+            hoja.style.setProperty("--dx", `${Math.round(Math.random() * 56 - 28)}px`);
+            hoja.style.setProperty("--dy", `${Math.round(-34 - Math.random() * 10)}px`);
+            hoja.style.setProperty("--giro", `${Math.round(Math.random() * 70 - 35)}deg`);
+            hoja.addEventListener("animationend", () => {
+                hoja.remove();
+                enVuelo--;
+                cerrarSiToca();
+            });
+            enVuelo++;
+            icono.append(hoja);
+        }
 
         icono.addEventListener("mouseenter", () => {
+            encima = true;
             img.src = CARPETA_ABIERTA;
+            icono.classList.add("abierta");
             if (sinMovimiento) return;
-            soltarHoja(icono);
-            setTimeout(() => icono.matches(":hover") && soltarHoja(icono), 150);
-            setTimeout(() => icono.matches(":hover") && soltarHoja(icono), 300);
+            soltarHoja();
+            setTimeout(() => encima && soltarHoja(), 180);
+            setTimeout(() => encima && soltarHoja(), 360);
             // Mientras el ratón siga encima, de vez en cuando sale otra
-            temporizador = setInterval(() => soltarHoja(icono), 650);
+            clearInterval(temporizador);
+            temporizador = setInterval(soltarHoja, 650);
         });
         icono.addEventListener("mouseleave", () => {
-            img.src = CARPETA;
+            encima = false;
             clearInterval(temporizador);
+            cerrarSiToca();
         });
     });
 
