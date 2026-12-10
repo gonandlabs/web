@@ -238,7 +238,7 @@ setInterval(actualizarReloj, 1000);
 
 /* ---------- Al cargar ---------- */
 
-// Orden de apertura = orden de capas: Curriculum al fondo, la foto, Contacto
+// Orden de apertura = orden de capas: Curriculum al fondo, la foto, Idiomas, Contacto
 // (contacto, asoma por detrás de los proyectos), los proyectos (solo en
 // pantallas grandes) y por último la bienvenida, que queda activa.
 abrir(document.getElementById("cvWindow"));

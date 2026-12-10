@@ -160,12 +160,11 @@ button:focus-visible {
     min-width: 280px;
 }
 
-/* Internet (contacto): compacta, abajo, a la izquierda del Curriculum */
+/* Contacto: compacta, debajo del visor de foto, a la izquierda del Curriculum */
 #contactWindow {
-    top: auto;
-    bottom: calc(var(--taskbar-alto) + 32px);
+    top: 405px;
     left: auto;
-    right: 525px;
+    right: 502px;
     width: 268px;
     max-width: calc(100% - 130px);
     min-width: 220px;
@@ -187,11 +186,12 @@ button:focus-visible {
     width: 260px;
 }
 
-/* Idiomas: debajo del visor de foto, a la izquierda del Curriculum */
+/* Idiomas: abajo, a la izquierda del Curriculum, bajo Contacto */
 #langWindow {
-    top: 405px;
+    top: auto;
+    bottom: calc(var(--taskbar-alto) + 32px);
     left: auto;
-    right: 502px;
+    right: 525px;
     width: 300px;
 }
 
