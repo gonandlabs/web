@@ -92,10 +92,10 @@ button:focus-visible {
     gap: 14px;
 }
 
-/* Segunda columna: Curriculum, Internet y Papelera, a la derecha */
+/* Segunda columna (Curriculum, Internet y Papelera), a la derecha de la primera:
+   90px de icono + 10px de margen + 10px de separación */
 .desktop-icons-derecha {
-    left: auto;
-    right: 10px;
+    left: 110px;
 }
 
 .desktop-icon {
@@ -142,10 +142,10 @@ button:focus-visible {
 .window {
     position: absolute;
     top: 48px;
-    left: 120px;
+    left: 220px;
     z-index: 10;
     width: 460px;
-    max-width: calc(100% - 130px);
+    max-width: calc(100% - 230px);
     padding: 3px;
     display: flex;
     flex-direction: column;
@@ -155,18 +155,17 @@ button:focus-visible {
 
 #projectsWindow {
     top: 510px;
-    left: 220px;
+    left: 320px;
     width: 460px;
-    max-width: calc(100% - 230px);
+    max-width: calc(100% - 330px);
     min-width: 280px;
 }
 
-/* Curriculum: se abre arriba a la derecha, dejando libre la columna
-   de iconos de la derecha (90px + 10px de margen a cada lado) */
+/* Curriculum: se abre arriba a la derecha */
 #cvWindow {
     top: 18px;
     left: auto;
-    right: 110px;
+    right: 10px;
     width: 490px;
     max-width: calc(100% - 130px);
     min-width: 280px;
@@ -176,7 +175,7 @@ button:focus-visible {
 #contactWindow {
     top: 405px;
     left: auto;
-    right: 602px;
+    right: 502px;
     width: 268px;
     max-width: calc(100% - 130px);
     min-width: 220px;
@@ -197,11 +196,11 @@ button:focus-visible {
 }
 
 /* Visor de foto: arriba a la derecha, pegado a la izquierda del Curriculum
-   (Curriculum = 490px de ancho + 110px de margen) */
+   (Curriculum = 490px de ancho + 10px de margen) */
 #photoWindow {
     top: 18px;
     left: auto;
-    right: 602px;
+    right: 502px;
     width: 260px;
 }
 
@@ -210,7 +209,7 @@ button:focus-visible {
     top: auto;
     bottom: calc(var(--taskbar-alto) + 32px);
     left: auto;
-    right: 625px;
+    right: 525px;
     width: 300px;
 }
 
