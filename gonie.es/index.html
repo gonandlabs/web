@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GTL</title>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="stylesheet" href="assets/css/style.css?v=202612101158">
+    <link rel="stylesheet" href="assets/css/style.css?v=202612101514">
 </head>
 <body>
 
@@ -38,6 +38,11 @@
             <button class="desktop-icon" data-window="cvWindow">
                 <img src="assets/img/icons/w95_59.ico" alt="">
                 <span>Curriculum</span>
+            </button>
+
+            <button class="desktop-icon" data-window="langWindow">
+                <img src="assets/img/skills/idiomas.svg" alt="">
+                <span>Idiomas</span>
             </button>
 
             <button class="desktop-icon" data-window="internetWindow">
@@ -245,26 +250,6 @@
                         <span class="skill-valor">60%</span>
                     </div>
                 </div>
-
-                <!-- Mismas barras que Habilidades: ajusta --nivel y el texto del nivel -->
-                <h2>Idiomas</h2>
-                <div class="skills">
-                    <div class="skill">
-                        <span class="skill-nombre"><img src="assets/img/skills/espanol.svg" alt="">Español</span>
-                        <div class="progress" style="--nivel: 100%"><div></div></div>
-                        <span class="skill-valor">Nativo</span>
-                    </div>
-                    <div class="skill">
-                        <span class="skill-nombre"><img src="assets/img/skills/valenciano.svg" alt="">Valenciano</span>
-                        <div class="progress" style="--nivel: 80%"><div></div></div>
-                        <span class="skill-valor pendiente">Nivel</span>
-                    </div>
-                    <div class="skill">
-                        <span class="skill-nombre"><img src="assets/img/skills/ingles.svg" alt="">Inglés</span>
-                        <div class="progress" style="--nivel: 60%"><div></div></div>
-                        <span class="skill-valor pendiente">Nivel</span>
-                    </div>
-                </div>
             </article>
 
             <footer class="status-bar">Para ver mis proyectos, abre «Mis proyectos» en el escritorio</footer>
@@ -329,6 +314,47 @@
             </div>
 
             <footer class="status-bar">yo.jpg</footer>
+        </div>
+
+        <!-- VENTANA: IDIOMAS (abierta al cargar, debajo de la foto).
+             Mismas barras que Habilidades: ajusta --nivel y el texto del nivel -->
+        <div class="window" id="langWindow" hidden
+             data-task-label="Idiomas"
+             data-icon="assets/img/skills/idiomas.svg">
+
+            <div class="title-bar">
+                <span class="title-bar-text">
+                    <img src="assets/img/skills/idiomas.svg" alt="">
+                    Idiomas
+                </span>
+                <div class="window-buttons">
+                    <button class="btn-min" title="Minimizar">_</button>
+                    <button class="btn-max" title="Maximizar">□</button>
+                    <button class="btn-close" title="Cerrar">×</button>
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="skills">
+                    <div class="skill">
+                        <span class="skill-nombre"><img src="assets/img/skills/espanol.svg" alt="">Español</span>
+                        <div class="progress" style="--nivel: 100%"><div></div></div>
+                        <span class="skill-valor">Nativo</span>
+                    </div>
+                    <div class="skill">
+                        <span class="skill-nombre"><img src="assets/img/skills/valenciano.svg" alt="">Valenciano</span>
+                        <div class="progress" style="--nivel: 80%"><div></div></div>
+                        <span class="skill-valor pendiente">Nivel</span>
+                    </div>
+                    <div class="skill">
+                        <span class="skill-nombre"><img src="assets/img/skills/ingles.svg" alt="">Inglés</span>
+                        <div class="progress" style="--nivel: 60%"><div></div></div>
+                        <span class="skill-valor pendiente">Nivel</span>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="status-bar">3 idiomas</footer>
         </div>
 
         <!-- VENTANA: INTERNET (provisional, por diseñar; no se abre al cargar) -->
@@ -451,7 +477,7 @@
 
     </div>
 
-    <script src="assets/js/clippy-animaciones.js?v=202612101125"></script>
-    <script src="assets/js/script.js?v=202612101125"></script>
+    <script src="assets/js/clippy-animaciones.js?v=202612101514"></script>
+    <script src="assets/js/script.js?v=202612101514"></script>
 </body>
 </html>

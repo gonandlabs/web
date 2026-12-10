@@ -243,6 +243,7 @@ setInterval(actualizarReloj, 1000);
 // pantallas grandes) y por último la bienvenida, que queda activa.
 abrir(document.getElementById("cvWindow"));
 abrir(document.getElementById("photoWindow"));
+abrir(document.getElementById("langWindow"));
 abrir(document.getElementById("contactWindow"));
 if (window.matchMedia("(min-width: 601px)").matches) {
     abrir(ventanaProyectos);
@@ -269,7 +270,8 @@ const REACCIONES = {
     projectsWindow: ["Searching",     "Aquí están todos mis proyectos. Doble clic en una carpeta para abrir su página."],
     imagesWindow:   ["GetArtsy",      "Mis imágenes: de momento solo hay una foto, pero vendrán más."],
     photoWindow:    ["LookUpLeft",    "¡Esa foto es de quien hace esta web!"],
-    cvWindow:       ["Writing",       "Este es mi Curriculum: formación, experiencia, habilidades e idiomas."],
+    cvWindow:       ["Writing",       "Este es mi Curriculum: formación, experiencia y habilidades."],
+    langWindow:     ["Explain",       "Estos son los idiomas que hablo."],
     contactWindow: ["SendMail",      "¿Quieres escribirme? Aquí tienes mis datos de contacto."],
     internetWindow: ["Searching",     "Internet está en obras: pronto habrá algo aquí."],
     trashWindow:    ["EmptyTrash",    "La Papelera está vacía... de momento."],
