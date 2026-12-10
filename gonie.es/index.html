@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GTL</title>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="stylesheet" href="assets/css/style.css?v=202612101951">
+    <link rel="stylesheet" href="assets/css/style.css?v=202612102028">
 </head>
 <body>
 
@@ -17,11 +17,6 @@
              en móvil se juntan en una sola fila (.escritorio-iconos). -->
         <div class="escritorio-iconos">
             <div class="desktop-icons">
-                <button class="desktop-icon" data-window="pcWindow">
-                    <img src="assets/img/icons/computer.ico" alt="">
-                    <span>Mi PC</span>
-                </button>
-
                 <button class="desktop-icon" data-window="projectsWindow">
                     <img src="assets/img/icons/carpeta.ico" alt="">
                     <span>Mis proyectos</span>
@@ -44,6 +39,11 @@
             </div>
 
             <div class="desktop-icons desktop-icons-derecha">
+                <button class="desktop-icon" data-window="pcWindow">
+                    <img src="assets/img/icons/computer.ico" alt="">
+                    <span>Mi PC</span>
+                </button>
+
                 <button class="desktop-icon" data-window="cvWindow">
                     <img src="assets/img/icons/w95_59.ico" alt="">
                     <span>Curriculum</span>
@@ -201,7 +201,7 @@
                     <li>
                         <img class="cv-icono" src="assets/img/skills/formacion-2.svg" alt="">
                         <span class="cv-fecha">2022 – 2024</span>
-                        <span>Bachillerato cientifico · IES Juan de Garay</span>
+                        <span>Bachillerato científico · IES Juan de Garay</span>
                     </li>
                     <li>
                         <img class="cv-icono" src="assets/img/skills/formacion-1.svg" alt="">
@@ -211,7 +211,7 @@
                     <li class="actual">
                         <img class="cv-icono" src="assets/img/skills/formacion-actual.svg" alt="">
                         <span class="cv-fecha">2026 – Actualidad</span>
-                        <span>Ingenieria electrónica de telecomunicaciones · Universidad de Valencia ETSE</span>
+                        <span>Ingeniería electrónica de telecomunicaciones · Universidad de Valencia ETSE</span>
                     </li>
                 </ul>
 
@@ -254,6 +254,14 @@
                         <span class="skill-valor">60%</span>
                     </div>
                 </div>
+
+                <!-- Descarga el Curriculum en PDF (curriculum-pdf.js lo monta
+                     con los datos de esta ventana, Idiomas y Contacto) -->
+                <button class="boton-95 boton-descargar" type="button" data-descargar-cv
+                        title="Descargar el Curriculum en PDF">
+                    <img src="assets/img/icons/descargar.svg" alt="">
+                    <u>D</u>escargar PDF
+                </button>
             </article>
 
             <footer class="status-bar">Para ver mis proyectos, abre «Mis proyectos» en el escritorio</footer>
@@ -388,13 +396,13 @@
                     </div>
                     <div class="skill">
                         <span class="skill-nombre"><img src="assets/img/skills/valenciano.svg" alt="">Valenciano</span>
-                        <div class="progress" style="--nivel: 80%"><div></div></div>
-                        <span class="skill-valor">80%</span>
+                        <div class="progress" style="--nivel: 60%"><div></div></div>
+                        <span class="skill-valor">Conversacional</span>
                     </div>
                     <div class="skill">
                         <span class="skill-nombre"><img src="assets/img/skills/ingles.svg" alt="">Inglés</span>
-                        <div class="progress" style="--nivel: 60%"><div></div></div>
-                        <span class="skill-valor">60%</span>
+                        <div class="progress" style="--nivel: 90%"><div></div></div>
+                        <span class="skill-valor">Muy fluido</span>
                     </div>
                 </div>
             </div>
@@ -472,7 +480,7 @@
                     <li>
                         <b><img src="assets/img/icons/telefono.svg" alt="">Teléfono</b>
                         <!-- data-copiar-valor: lo que se copia, si no es el texto tal cual -->
-                        <a class="contacto-valor" href="tel:+34640305736" data-copiar-valor="640305736">640 30 57 36</a>
+                        <span class="contacto-valor" data-copiar-valor="640305736">640 30 57 36</span>
                         <button class="boton-95 boton-copiar" type="button" data-copiar title="Copiar teléfono" aria-label="Copiar teléfono">
                             <img src="assets/img/icons/copiar.svg" alt="">
                         </button>
@@ -548,8 +556,9 @@
 
     </div>
 
-    <script src="assets/js/clippy-animaciones.js?v=202612101951"></script>
-    <script src="assets/js/script.js?v=202612101951"></script>
-    <script src="assets/js/menus.js?v=202612101951"></script>
+    <script src="assets/js/clippy-animaciones.js?v=202612102028"></script>
+    <script src="assets/js/script.js?v=202612102028"></script>
+    <script src="assets/js/menus.js?v=202612102028"></script>
+    <script src="assets/js/curriculum-pdf.js?v=202612102028"></script>
 </body>
 </html>

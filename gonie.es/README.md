@@ -16,6 +16,7 @@ assets/
   js/script.js          Ventanas, iconos, barra de tareas y reloj del escritorio
   js/articulo.js        Reloj de las páginas de proyecto
   js/menus.js           Menús Archivo / Edición / Ver / Ayuda de todas las ventanas
+  js/curriculum-pdf.js  Botón «Descargar PDF» del Curriculum (monta el PDF sin librerías)
   js/clippy-animaciones.js  Fotogramas de cada animación de Clippy (asistente de consejos)
   img/
     backgrounds/        Fondos de escritorio

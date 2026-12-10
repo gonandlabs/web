@@ -33,7 +33,7 @@
         projectsWindow: "Doble clic en una carpeta para leer su proyecto. En Ver puedes elegir iconos, lista o detalles.",
         imagesWindow:   "Doble clic en una imagen para verla. En Ver puedes cambiar cómo se muestran.",
         miscWindow:     "Aquí va lo que no cabe en otro sitio. Doble clic para abrir; en Ver cambias la vista.",
-        cvWindow:       "En Archivo › Imprimir… puedes imprimir el Curriculum o guardarlo como PDF.",
+        cvWindow:       "Con el botón «Descargar PDF» de abajo a la derecha te llevas mi Curriculum en PDF.",
         contactWindow:  "Pulsa el botón de copiar junto a cada dato y lo tendrás listo para pegar.",
         photoWindow:    "En Ver puedes acercar, alejar o volver al tamaño real de la foto.",
         internetWindow: "Internet está en obras; pronto habrá algo aquí.",
@@ -289,6 +289,9 @@
 
         if (menu === "Archivo") {
             const opciones = [];
+            if (id === "cvWindow" && window.descargarCurriculum) {
+                opciones.push({ texto: "Descargar PDF", accion: () => window.descargarCurriculum() });
+            }
             if (id === "cvWindow" || articulo) {
                 opciones.push({ texto: "Imprimir…", atajo: "Ctrl+P", accion: () => imprimir(ventana) }, SEP);
             }
