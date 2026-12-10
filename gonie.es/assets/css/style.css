@@ -1265,3 +1265,95 @@ a.start-button {
         outline: none;
     }
 }
+
+
+/* =========================================================
+   Carpetas con vida (carpetas.js)
+   ========================================================= */
+
+/* Escritorio: hojitas que salen volando de la carpeta al pasar el ratón */
+.carpeta-escritorio {
+    position: relative;
+}
+
+.carpeta-escritorio img:not(.hoja-volando) {
+    position: relative;
+    z-index: 1;                 /* la carpeta tapa el arranque de la hoja */
+}
+
+.carpeta-escritorio .hoja-volando {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    z-index: 0;
+    width: 12px;
+    height: 14px;
+    margin-left: -6px;
+    image-rendering: pixelated;
+    pointer-events: none;
+    animation: hoja-sale 0.9s ease-out forwards;
+}
+
+@keyframes hoja-sale {
+    0%   { transform: translate(0, 6px) rotate(0); opacity: 0; }
+    15%  { opacity: 1; }
+    70%  { opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) rotate(var(--giro)); opacity: 0; }
+}
+
+/* Mis proyectos: vista previa del artículo, como un globo de ayuda de Win95 */
+.vista-previa {
+    position: fixed;
+    z-index: 99998;
+    width: 230px;
+    padding: 4px 6px 3px;
+    background: #FFFFE1;
+    border: 1px solid black;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+    font-size: 11px;
+    line-height: 1.35;
+    pointer-events: none;
+}
+
+.vista-previa[hidden] {
+    display: none;
+}
+
+.vista-previa-titulo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 3px;
+    font-weight: bold;
+}
+
+.vista-previa-titulo img {
+    width: 16px;
+    height: 16px;
+    image-rendering: pixelated;
+}
+
+.vista-previa-imagen {
+    display: block;
+    max-width: 100%;
+    max-height: 120px;
+    margin: 2px auto 4px;
+    border: 1px solid var(--gris-oscuro);
+}
+
+.vista-previa p {
+    margin: 0;
+}
+
+.vista-previa-vacia {
+    color: var(--gris-oscuro);
+    font-style: italic;
+}
+
+.vista-previa-pie {
+    margin-top: 4px;
+    padding-top: 2px;
+    border-top: 1px dotted var(--gris-oscuro);
+    color: var(--gris-oscuro);
+    font-size: 10px;
+}
