@@ -148,6 +148,7 @@
     function tipoDe(icono) {
         if (icono.dataset.href) return "Carpeta de archivos";
         if (/\.jpe?g$/i.test(icono.textContent.trim())) return "Imagen JPEG";
+        if (/\.pdf$/i.test(icono.textContent.trim())) return "Documento PDF";
         return "Acceso directo";
     }
 
