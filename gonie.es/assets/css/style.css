@@ -154,10 +154,10 @@ button:focus-visible {
 }
 
 #projectsWindow {
-    top: 510px;
-    left: 320px;
+    top: 493px;
+    left: 44px;
     width: 460px;
-    max-width: calc(100% - 330px);
+    max-width: calc(100% - 54px);
     min-width: 280px;
 }
 
@@ -171,9 +171,10 @@ button:focus-visible {
     min-width: 280px;
 }
 
-/* Contacto: compacta, debajo del visor de foto, a la izquierda del Curriculum */
+/* Contacto: compacta, a la izquierda del Curriculum, encima de Idiomas */
 #contactWindow {
-    top: 425px;
+    top: auto;
+    bottom: calc(var(--taskbar-alto) + 252px);   /* justo encima de Idiomas (207px + 13px de hueco) */
     left: auto;
     right: 502px;
     width: 268px;
