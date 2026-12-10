@@ -549,9 +549,14 @@ button:focus-visible {
 
 .contact-list li {
     display: grid;
-    grid-template-columns: 52px 1fr;
+    grid-template-columns: 44px 1fr auto;
+    align-items: center;
     gap: 6px;
     margin-bottom: 3px;
+}
+
+.contacto-valor {
+    overflow-wrap: anywhere;
 }
 
 /* Huecos por rellenar: resaltados para que se vean */
@@ -1106,12 +1111,14 @@ a.start-button {
     font: inherit;
 }
 
-/* «Copiar contacto», bajo la lista de Contacto */
-.boton-copiar {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin: 8px 0 0 auto;
+/* Botón de copiar de cada dato de Contacto (solo icono) */
+.content .boton-95.boton-copiar {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    width: 22px;
+    height: 20px;
+    padding: 0;
 }
 
 .boton-copiar img {

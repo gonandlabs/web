@@ -34,7 +34,7 @@
         imagesWindow:   "Doble clic en una imagen para verla. En Ver puedes cambiar cómo se muestran.",
         miscWindow:     "Aquí va lo que no cabe en otro sitio. Doble clic para abrir; en Ver cambias la vista.",
         cvWindow:       "En Archivo › Imprimir… puedes imprimir el Curriculum o guardarlo como PDF.",
-        contactWindow:  "Pulsa «Copiar contacto» y tendrás mis datos listos para pegar.",
+        contactWindow:  "Pulsa el botón de copiar junto a cada dato y lo tendrás listo para pegar.",
         photoWindow:    "En Ver puedes acercar, alejar o volver al tamaño real de la foto.",
         internetWindow: "Internet está en obras; pronto habrá algo aquí.",
         trashWindow:    "La Papelera está vacía... de momento.",
@@ -73,11 +73,11 @@
     // Datos de la lista de Contacto como texto: «Email: …» una línea por dato
     function textoContacto(ventana) {
         return [...ventana.querySelectorAll(".contact-list li")]
-            .map((li) => `${li.querySelector("b").textContent.trim()}: ${li.querySelector("span").textContent.trim()}`)
+            .map((li) => `${li.querySelector("b").textContent.trim()}: ${li.querySelector(".contacto-valor").textContent.trim()}`)
             .join("\n");
     }
 
-    async function copiar(ventana, texto) {
+    async function copiar(ventana, texto, aviso = "Copiado al portapapeles") {
         if (!texto) return;
         let ok = false;
         try {
@@ -93,7 +93,7 @@
             ok = document.execCommand("copy");
             campo.remove();
         }
-        avisoEstado(ventana, ok ? "Copiado al portapapeles" : "No se ha podido copiar");
+        avisoEstado(ventana, ok ? aviso : "No se ha podido copiar");
     }
 
     function seleccionarTodo(ventana) {
@@ -455,11 +455,13 @@
     document.addEventListener("pointerdown", (e) => {
         if (tituloAbierto && !desplegable.contains(e.target) && !e.target.closest(".menu > span")) cerrarMenu();
     });
-    // Botón «Copiar contacto» de la ventana de Contacto
-    document.querySelectorAll("[data-copiar-contacto]").forEach((boton) => {
+    // Botones de copiar de cada dato de Contacto
+    document.querySelectorAll("[data-copiar]").forEach((boton) => {
         boton.addEventListener("click", () => {
-            const ventana = boton.closest(".window");
-            copiar(ventana, textoContacto(ventana));
+            const fila = boton.closest("li");
+            const nombre = fila.querySelector("b").textContent.trim();
+            copiar(boton.closest(".window"), fila.querySelector(".contacto-valor").textContent.trim(),
+                `${nombre} copiado al portapapeles`);
         });
     });
 
