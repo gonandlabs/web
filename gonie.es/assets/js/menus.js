@@ -460,7 +460,8 @@
         boton.addEventListener("click", () => {
             const fila = boton.closest("li");
             const nombre = fila.querySelector("b").textContent.trim();
-            copiar(boton.closest(".window"), fila.querySelector(".contacto-valor").textContent.trim(),
+            const valor = fila.querySelector(".contacto-valor");
+            copiar(boton.closest(".window"), valor.dataset.copiarValor || valor.textContent.trim(),
                 `${nombre} copiado al portapapeles`);
         });
     });

@@ -177,7 +177,7 @@ button:focus-visible {
     bottom: calc(var(--taskbar-alto) + 252px);   /* justo encima de Idiomas (207px + 13px de hueco) */
     left: auto;
     right: 502px;
-    width: 268px;
+    width: 300px;
     max-width: calc(100% - 130px);
     min-width: 220px;
 }
@@ -549,7 +549,7 @@ button:focus-visible {
 
 .contact-list li {
     display: grid;
-    grid-template-columns: 44px 1fr auto;
+    grid-template-columns: 70px 1fr auto;
     align-items: center;
     gap: 6px;
     margin-bottom: 3px;
@@ -557,6 +557,18 @@ button:focus-visible {
 
 .contacto-valor {
     overflow-wrap: anywhere;
+}
+
+.contact-list b {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.contact-list b img {
+    width: 16px;
+    height: 16px;
+    image-rendering: pixelated;
 }
 
 /* Huecos por rellenar: resaltados para que se vean */
