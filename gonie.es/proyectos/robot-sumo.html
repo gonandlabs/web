@@ -6,7 +6,7 @@
     <title>Robot sumo DANA - GTL</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="../favicon.ico?v=2">
-    <link rel="stylesheet" href="../assets/css/style.css?v=2026121200085">
+    <link rel="stylesheet" href="../assets/css/style.css?v=2026121200106">
 </head>
 <body>
 
@@ -113,7 +113,7 @@
                     <li><b>Motores:</b> dos motores DC de 12 V y 550 rpm, de unos 200 g cada uno, con un driver L298N.</li>
                     <li><b>Control:</b> un ESP32 DevKit v1.</li>
                     <li><b>Sensores:</b> tres VL53L0X (sensores de distancia por tiempo de vuelo) por I²C y un TCRT5000 como sensor de línea.</li>
-                    <li><b>Radar:</b> dos microservos que giran los sensores laterales.</li>
+                    <li><b>Radar:</b> dos microservos MG90S que giran los sensores laterales.</li>
                     <li><b>Conversores de nivel lógico:</b> tres, porque el ESP32 trabaja a 3,3 V.</li>
                     <li><b>Batería:</b> casera, 4S con cuatro celdas 18650 de Li-Ion, cable balanceador y conector XT30.</li>
                     <li><b>Tornillería:</b> M2, M2,5 y M3.</li>
@@ -124,6 +124,18 @@
                 <h2>Diseño y fabricación</h2>
                 <p>Lo diseñé en Fusion 360 y todas las piezas principales están impresas en PLA. El programa está escrito para Arduino sobre el ESP32. La parte de los sensores de distancia la hice con ayuda de un compañero.</p>
                 <p>Para usar los tres VL53L0X en el mismo bus I²C, al arrancar se encienden de uno en uno con sus pines XSHUT y a cada uno se le asigna una dirección distinta. Después leen en continuo, con un pequeño desfase entre ellos.</p>
+
+                <h2>Fotos</h2>
+                <div class="articulo-galeria">
+                    <figure><a href="../assets/img/proyectos/robot-sumo/foto-1.jpg" target="_blank"><img src="../assets/img/proyectos/robot-sumo/foto-1.jpg" alt="DANA de frente: la rampa negra con el sensor central y los dos sensores laterales sobre sus servos" loading="lazy"></a><figcaption>De frente: la rampa con el sensor central y los laterales sobre sus servos.</figcaption></figure>
+                    <figure><a href="../assets/img/proyectos/robot-sumo/foto-2.jpg" target="_blank"><img src="../assets/img/proyectos/robot-sumo/foto-2.jpg" alt="DANA en vista de tres cuartos con la bandera de Desafío Robot" loading="lazy"></a><figcaption>Con la bandera de Desafío Robot.</figcaption></figure>
+                    <figure><a href="../assets/img/proyectos/robot-sumo/foto-3.jpg" target="_blank"><img src="../assets/img/proyectos/robot-sumo/foto-3.jpg" alt="DANA de perfil, con la rampa casi a ras de suelo" loading="lazy"></a><figcaption>De perfil: la rampa va casi a ras de suelo.</figcaption></figure>
+                    <figure><a href="../assets/img/proyectos/robot-sumo/foto-4.jpg" target="_blank"><img src="../assets/img/proyectos/robot-sumo/foto-4.jpg" alt="DANA visto desde arriba, con el ESP32 en su placa y los servos a los lados" loading="lazy"></a><figcaption>Desde arriba: el ESP32 en su placa y los servos del radar a los lados.</figcaption></figure>
+                    <figure><a href="../assets/img/proyectos/robot-sumo/foto-5.jpg" target="_blank"><img src="../assets/img/proyectos/robot-sumo/foto-5.jpg" alt="DANA visto desde atrás en ángulo" loading="lazy"></a><figcaption>Desde atrás.</figcaption></figure>
+                    <figure><a href="../assets/img/proyectos/robot-sumo/foto-6.jpg" target="_blank"><img src="../assets/img/proyectos/robot-sumo/foto-6.jpg" alt="Parte trasera de DANA con los dos motores en sus soportes verdes" loading="lazy"></a><figcaption>Detrás: los dos motores en sus soportes impresos.</figcaption></figure>
+                    <figure><a href="../assets/img/proyectos/robot-sumo/foto-7.jpg" target="_blank"><img src="../assets/img/proyectos/robot-sumo/foto-7.jpg" alt="Detalle de la torre que sujeta el ESP32 y de un servo MG90S" loading="lazy"></a><figcaption>La torre del ESP32 y un servo MG90S.</figcaption></figure>
+                    <figure><a href="../assets/img/proyectos/robot-sumo/foto-8.jpg" target="_blank"><img src="../assets/img/proyectos/robot-sumo/foto-8.jpg" alt="DANA de perfil desde el otro lado, con el servo y el sensor lateral" loading="lazy"></a><figcaption>El otro perfil: servo y sensor lateral.</figcaption></figure>
+                </div>
 
                 <h2>Problemas y soluciones</h2>
                 <ul>
@@ -187,7 +199,7 @@
 
     </div>
 
-    <script src="../assets/js/articulo.js?v=2026121200085"></script>
-    <script src="../assets/js/menus.js?v=2026121200085"></script>
+    <script src="../assets/js/articulo.js?v=2026121200106"></script>
+    <script src="../assets/js/menus.js?v=2026121200106"></script>
 </body>
 </html>

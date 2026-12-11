@@ -1960,3 +1960,35 @@ a.start-button {
     font-weight: bold;
     font-size: 11px;
 }
+
+/* Galería de fotos de los artículos */
+.articulo-galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.articulo-galeria figure {
+    margin: 0;
+}
+
+.articulo-galeria img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border: 2px solid;
+    border-color: var(--gris-oscuro) #fff #fff var(--gris-oscuro);
+}
+
+.articulo-galeria a:focus-visible img,
+.articulo-galeria a:hover img {
+    outline: 1px dotted #000;
+    outline-offset: 2px;
+}
+
+.articulo-galeria figcaption {
+    margin-top: 3px;
+    font-size: 11px;
+    line-height: 1.3;
+}
