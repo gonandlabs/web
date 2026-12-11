@@ -6,6 +6,8 @@
    · Mis proyectos: al pasar el ratón por un proyecto aparece
      una vista previa de su artículo (título, primera imagen y
      primer párrafo), leída de la propia página del proyecto.
+   · Resto de iconos del escritorio: cada uno tiene su propia
+     animación al pasar el ratón.
    ========================================================= */
 
 (function () {
@@ -198,4 +200,52 @@
     });
     ventanaProyectos.querySelector(".content").addEventListener("scroll", ocultar);
     window.addEventListener("blur", ocultar);
+
+
+    /* ---------- Escritorio: el resto de iconos también se animan ----------
+       Cada uno a su manera, solo mientras el ratón está encima:
+       · Mi PC: la pantalla se enciende y escribe líneas.
+       · Curriculum: el papel se balancea como si pasara páginas.
+       · Internet: el globo se mece y emite ondas de conexión.
+       · Papelera: se tambalea y le caen bolas de papel.
+       · Contacto: el sobre da saltitos y le sale una carta. */
+
+    const ANIMACIONES = {
+        pcWindow: "icono-pc",
+        cvWindow: "icono-cv",
+        internetWindow: "icono-internet",
+        trashWindow: "icono-papelera",
+        contactWindow: "icono-correo",
+    };
+
+    document.querySelectorAll(".desktop-icon[data-window]").forEach((icono) => {
+        const clase = ANIMACIONES[icono.dataset.window];
+        if (!clase || !conRaton || sinMovimiento) return;
+        icono.classList.add("icono-vivo", clase);
+        const sueltaPapel = clase === "icono-papelera" || clase === "icono-correo";
+        let temporizador = null;
+
+        function soltarPapel() {
+            const papel = document.createElement("img");
+            papel.className = "papel-animado";
+            papel.src = HOJA;
+            papel.alt = "";
+            papel.style.setProperty("--dx", `${Math.round(Math.random() * 16 - 8)}px`);
+            papel.style.setProperty("--giro", `${Math.round(Math.random() * 120 - 60)}deg`);
+            papel.addEventListener("animationend", () => papel.remove());
+            icono.append(papel);
+        }
+
+        icono.addEventListener("mouseenter", () => {
+            icono.classList.add("animando");
+            if (!sueltaPapel) return;
+            soltarPapel();
+            clearInterval(temporizador);
+            temporizador = setInterval(soltarPapel, 900);
+        });
+        icono.addEventListener("mouseleave", () => {
+            icono.classList.remove("animando");
+            clearInterval(temporizador);
+        });
+    });
 })();
