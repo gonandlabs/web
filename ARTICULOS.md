@@ -8,7 +8,8 @@ sus valores van en los atributos `data-*` del `<aside class="ficha-window">`.
 | ✔ | Artículo | Archivo | Vídeos del canal (@GonieAn) |
 |---|----------|---------|------------------------------|
 | [x] | Hiladora GTL V2 | `hiladora.html` | [Haciendo una máquina casera para fabricar inductores](https://www.youtube.com/watch?v=Iura1YJ3_aM) |
-| [x] | Robot sumo DANA | `robot-sumo.html` | Shorts: [Sumo de robots](https://www.youtube.com/shorts/amjF87WQuzw), [Sumo robot](https://www.youtube.com/shorts/nCisGaA9230) · ¿relacionado?: [TCRT5000](https://www.youtube.com/watch?v=i40njlVeRhY) |
+| [x] | Robot sumo 2025: Little Kira | `robot-sumo-2025.html` | Shorts: [Sumo robot](https://www.youtube.com/shorts/nCisGaA9230), [Sumo de robots](https://www.youtube.com/shorts/amjF87WQuzw) · Repo: [Sumo2025_Lttle_Kira](https://github.com/GonieAnima/Sumo2025_Lttle_Kira) |
+| [x] | Robot sumo 2026: DANA | `robot-sumo-2026.html` | Sin vídeo · Repo: [Sumo2026_DANA](https://github.com/GonieAnima/Sumo2026_DANA) |
 | [ ] | Alcoholímetro | `alcoholimetro.html` | — |
 | [ ] | Lidar | `lidar.html` | Short: [Lidar?](https://www.youtube.com/shorts/J6IXDVZEzaQ) · ¿relacionado?: [VL53L0X en Arduino](https://www.youtube.com/watch?v=OIdGnSGsh_w) |
 | [ ] | Cortadora láser | `cortadora-laser.html` | — |
@@ -22,7 +23,7 @@ sus valores van en los atributos `data-*` del `<aside class="ficha-window">`.
 | [ ] | PCBs caseras con transferencia de tóner | `pcbs-caseras.html` | [Fast and Easy PCBs](https://www.youtube.com/watch?v=9xWXZfLKiF8), [How to make ferric acid for PCBs](https://www.youtube.com/watch?v=Rjv6WRslIr8) |
 | [ ] | Cachibaches | `cachibaches.html` | — |
 
-Progreso: **2 / 14**
+Progreso: **3 / 15**
 
 ## Vídeos del canal sin artículo (ideas)
 

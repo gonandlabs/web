@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot sumo 2025: Little Kira - GTL</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+    <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="../favicon.ico?v=2">
+    <link rel="stylesheet" href="../assets/css/style.css?v=2026121200177">
+</head>
+<body>
+
+    <div class="desktop">
+
+        <!-- Iconos del escritorio (como en index.html): doble clic vuelve al
+             escritorio con esa ventana abierta (index.html#idVentana) -->
+        <div class="escritorio-iconos">
+            <div class="desktop-icons">
+                <button class="desktop-icon" data-href="../index.html#pcWindow">
+                    <img src="../assets/img/icons/computer.ico" alt="">
+                    <span>Mi PC</span>
+                </button>
+
+                <button class="desktop-icon" data-href="../index.html#projectsWindow">
+                    <img src="../assets/img/icons/carpeta.ico" alt="">
+                    <span>Mis proyectos</span>
+                </button>
+
+                <button class="desktop-icon" data-href="../index.html#imagesWindow">
+                    <img src="../assets/img/icons/carpeta.ico" alt="">
+                    <span>Mis imágenes</span>
+                </button>
+
+                <button class="desktop-icon" data-href="../index.html#miscWindow">
+                    <img src="../assets/img/icons/carpeta.ico" alt="">
+                    <span>Misceláneo</span>
+                </button>
+            </div>
+
+            <div class="desktop-icons desktop-icons-derecha">
+                <button class="desktop-icon" data-href="../index.html#contactWindow">
+                    <img src="../assets/img/icons/correo.png" alt="">
+                    <span>Contacto</span>
+                </button>
+
+                <button class="desktop-icon" data-href="../index.html#cvWindow">
+                    <img src="../assets/img/icons/w95_59.ico" alt="">
+                    <span>Curriculum</span>
+                </button>
+
+                <button class="desktop-icon" data-href="../index.html#internetWindow">
+                    <img src="../assets/img/icons/globo.ico" alt="">
+                    <span>Internet</span>
+                </button>
+
+                <button class="desktop-icon" data-href="../index.html#trashWindow">
+                    <img src="../assets/img/icons/basura.ico" alt="">
+                    <span>Papelera de reciclaje</span>
+                </button>
+            </div>
+        </div>
+
+
+        <!-- ARTÍCULO DEL PROYECTO (en blanco, por escribir) -->
+        <div class="window article-window active">
+
+            <div class="title-bar">
+                <span class="title-bar-text">
+                    <img src="../assets/img/icons/carpeta_abierta.ico" alt="">
+                    Robot sumo 2025 - WordPad
+                </span>
+                <div class="window-buttons">
+                    <a class="btn-close" href="../index.html" title="Cerrar y volver al escritorio">×</a>
+                </div>
+            </div>
+
+            <nav class="menu">
+                <span><u>A</u>rchivo</span>
+                <span><u>E</u>dición</span>
+                <span><u>V</u>er</span>
+                <span>Ay<u>u</u>da</span>
+            </nav>
+
+            <article class="content cv articulo">
+                <header class="cv-header">
+                    <h1>Robot sumo 2025: Little Kira</h1>
+                    <p class="cv-subtitle">Mi primer robot de sumo autónomo, con Arduino Nano y tres sensores láser, para Desafío Robot 2025.</p>
+                </header>
+
+                <div class="articulo-videos">
+                    <iframe class="articulo-video vertical" src="https://www.youtube-nocookie.com/embed/nCisGaA9230" title="Sumo robot" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <iframe class="articulo-video vertical" src="https://www.youtube-nocookie.com/embed/amjF87WQuzw" title="Sumo de robots" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <p class="articulo-pie">Vídeos del proyecto en mi canal de YouTube.</p>
+
+                <h2>¿Qué es?</h2>
+                <p>Little Kira es el robot de sumo que construí para competir en Desafío Robot 2025. En el sumo de robots dos robots autónomos se enfrentan en un ring circular y gana el que saca al otro sin salirse él. Nadie lo maneja: el robot tiene que encontrar al rival y no caerse del ring por su cuenta.</p>
+                <p>Fue el primero de mis robots de sumo; al año siguiente lo sustituyó <a href="robot-sumo-2026.html">DANA</a>.</p>
+
+                <h2>Cómo funciona</h2>
+                <p>Lleva tres sensores láser de distancia fijos, apuntando al frente, a la derecha y a la izquierda, y un sensor de línea abajo para detectar el borde del ring. Cualquier objeto a menos de 30 cm cuenta como «rival a la vista».</p>
+                <ul>
+                    <li><b>Salida:</b> espera los 3 segundos que marca el reglamento y entra en modo combate.</li>
+                    <li><b>Patrulla:</b> avanza a velocidad moderada mientras lee los sensores.</li>
+                    <li><b>Borde:</b> si el sensor de línea detecta el borde, retrocede y da media vuelta.</li>
+                    <li><b>Ataque:</b> si el sensor delantero ve al rival, acelera a tope mientras lo siga viendo.</li>
+                    <li><b>Flancos:</b> si lo ve uno de los laterales, gira hacia ese lado.</li>
+                </ul>
+
+                <h2>Materiales y componentes</h2>
+                <ul>
+                    <li><b>Control:</b> un Arduino Nano.</li>
+                    <li><b>Sensores:</b> tres VL53L0X (distancia por tiempo de vuelo) por I²C y un sensor de línea.</li>
+                    <li><b>Motores:</b> dos motores DC con un driver de puente H L298N controlado por PWM.</li>
+                </ul>
+
+                <h2>Diseño y fabricación</h2>
+                <p>El programa está hecho en Arduino. Para usar los tres VL53L0X en el mismo bus I²C, al arrancar se encienden de uno en uno con sus pines XSHUT y a cada uno se le asigna una dirección distinta. El programa de los sensores láser me lo pasó un compañero.</p>
+                <p>Antes de decidirme por los sensores láser también escribí un programa de prueba para sensores de ultrasonidos.</p>
+
+                <h2>De Little Kira a DANA</h2>
+                <p>Lo aprendido con Little Kira se nota en su sucesor de 2026:</p>
+                <ul>
+                    <li>El Arduino Nano se cambió por un ESP32.</li>
+                    <li>Los sensores laterales pasaron de estar fijos a ir sobre servos, como un radar.</li>
+                    <li>La estrategia pasó de patrullar avanzando todo el rato a esperar quieto y atacar cuando el rival está de frente.</li>
+                </ul>
+                <p>Con esos cambios, DANA quedó subcampeón de Desafío Robot 2026.</p>
+
+                <h2>Archivos</h2>
+                <p>El código está en el repositorio <a href="https://github.com/GonieAnima/Sumo2025_Lttle_Kira" target="_blank" rel="noopener">Sumo2025_Lttle_Kira en GitHub</a>.</p>
+            </article>
+
+
+            <footer class="status-bar article-nav">
+                <a href="hiladora.html">◄ Hiladora</a>
+                <a href="../index.html">Escritorio</a>
+                <a href="robot-sumo-2026.html">Robot sumo 2026 ►</a>
+            </footer>
+        </div>
+
+        <!-- FICHA TÉCNICA (la rellena articulo.js): valores de 1 a 5 en
+             data-dificultad / data-complejidad / data-coste; texto libre en
+             data-tiempo y data-estado; data-areas = nombres de
+             assets/img/skills/*.svg separados por espacios. Vacío = por rellenar. -->
+        <aside class="window ficha-window" aria-label="Ficha técnica"
+               data-dificultad="3" data-complejidad="3" data-coste=""
+               data-tiempo="" data-estado="Compitió en Desafío Robot 2025"
+               data-areas="robotica electronica sensores programacion">
+            <div class="title-bar">
+                <span class="title-bar-text">
+                    <img src="../assets/img/icons/hoja.svg" alt="">
+                    Ficha técnica
+                </span>
+            </div>
+            <div class="ficha"></div>
+        </aside>
+
+        <div class="taskbar">
+            <a class="start-button" href="../index.html" aria-label="Inicio">
+                <img src="../assets/img/logos/win-logo.png" alt="Inicio" class="windows-logo">
+            </a>
+
+            <div class="taskbar-windows">
+                <span class="task-window active">
+                    <img src="../assets/img/icons/carpeta_abierta.ico" alt="">
+                    Robot sumo 2025
+                </span>
+            </div>
+
+            <span class="clock" id="clock">12:00</span>
+        </div>
+
+    </div>
+
+    <script src="../assets/js/articulo.js?v=2026121200177"></script>
+    <script src="../assets/js/menus.js?v=2026121200177"></script>
+</body>
+</html>
