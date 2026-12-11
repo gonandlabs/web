@@ -1420,3 +1420,14 @@ a.start-button {
     padding-left: 16px;
     border-left: 1px dotted #808080;
 }
+
+/* Iconos de Habilidades del CV un poco más pequeños */
+#cvWindow .skill-nombre img,
+#cvWindow .skill-grupo-titulo img {
+    width: 24px;
+    height: 24px;
+}
+
+#cvWindow .skill-grupo > .skills {
+    margin-left: 11px;
+}
