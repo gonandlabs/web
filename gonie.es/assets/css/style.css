@@ -1491,24 +1491,44 @@ a.start-button {
     75%      { transform: rotate(6deg) skewY(3deg); }
 }
 
-/* Internet: el globo se mece y salen ondas desde su centro (25,16) */
-.icono-internet.animando > img:first-child {
-    animation: globo-mece 1.6s ease-in-out infinite;
+/* Internet: el globo gira. Su esfera (9,2 → 37,28 del icono) se tapa con
+   un círculo por el que corre un mapa del mundo en bucle, con brillo y
+   sombra encima para que parezca redondo; y sale una onda de conexión */
+.icono-internet::before {
+    content: "";
+    position: absolute;
+    left: 31px;
+    top: 4px;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    display: none;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.55) 0 3px, transparent 4px),
+        radial-gradient(circle, transparent 55%, rgba(0, 0, 0, 0.45) 100%),
+        url("../img/icons/mapa-globo.svg") 0 0 / 54px 27px repeat-x;
+    image-rendering: pixelated;
+    box-shadow: inset 0 0 0 1px #000000;
 }
 
-@keyframes globo-mece {
-    0%, 100% { transform: rotate(-7deg); }
-    50%      { transform: rotate(7deg); }
+.icono-internet.animando::before {
+    display: block;
+    animation: globo-gira 2.4s linear infinite;
 }
 
-.icono-internet::before,
+@keyframes globo-gira {
+    from { background-position: 0 0, 0 0, 0 0; }
+    to   { background-position: 0 0, 0 0, -54px 0; }
+}
+
 .icono-internet::after {
     content: "";
     position: absolute;
-    left: 30px;
-    top: 2px;
-    width: 32px;
-    height: 32px;
+    left: 28px;
+    top: 1px;
+    width: 33px;
+    height: 33px;
     border: 2px solid #FFFFFF;
     border-radius: 50%;
     box-sizing: border-box;
@@ -1516,18 +1536,13 @@ a.start-button {
     pointer-events: none;
 }
 
-.icono-internet.animando::before,
 .icono-internet.animando::after {
     animation: onda 1.6s ease-out infinite;
 }
 
-.icono-internet.animando::after {
-    animation-delay: 0.8s;
-}
-
 @keyframes onda {
-    0%   { transform: scale(0.6); opacity: 0.9; }
-    100% { transform: scale(1.9); opacity: 0; }
+    0%   { transform: scale(0.8); opacity: 0.9; }
+    100% { transform: scale(1.8); opacity: 0; }
 }
 
 /* Papelera: se tambalea y le caen bolas de papel por arriba */
@@ -1565,26 +1580,50 @@ a.start-button {
     100% { transform: translate(0, 34px) rotate(var(--giro)) scale(0.6); opacity: 0; }
 }
 
-/* Contacto: el sobre da saltitos y le sale una carta hacia arriba */
-.icono-correo.animando > img:first-child {
-    animation: sobre-salta 0.9s ease-in-out infinite;
+/* Papelera: las bolas de papel arrugado giran mientras caen */
+.icono-papelera .papel-animado {
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
 }
 
-@keyframes sobre-salta {
-    0%, 100% { transform: translateY(0); }
-    30%      { transform: translateY(-4px); }
-    55%      { transform: translateY(0); }
-    70%      { transform: translateY(-1px); }
+/* Contacto: el sobre se abre (sobre-abierto.svg) y salen cartas de dentro.
+   Capas: sobre abierto (img) → carta → bolsillo delantero (::after) */
+.icono-correo > img:first-child {
+    position: relative;
+    z-index: 0;
+}
+
+.icono-correo::after {
+    content: "";
+    position: absolute;
+    left: 21px;
+    top: 2px;
+    width: 48px;
+    height: 48px;
+    z-index: 2;
+    display: none;
+    pointer-events: none;
+    background: url("../img/icons/sobre-frente.svg") 0 0 / 48px 48px no-repeat;
+    image-rendering: pixelated;
+}
+
+.icono-correo.abierta::after {
+    display: block;
+}
+
+.icono-correo:focus::after {
+    filter: brightness(0.6) sepia(1) hue-rotate(190deg) saturate(4);
 }
 
 .icono-correo .papel-animado {
-    top: 18px;
-    z-index: -1;
-    animation: carta-sale 1.1s ease-out forwards;
+    top: 22px;
+    z-index: 1;
+    animation: carta-sale 1.2s ease-out forwards;
 }
 
 @keyframes carta-sale {
-    0%   { transform: translate(0, 0) rotate(0); opacity: 0; }
-    20%  { transform: translate(0, -12px) rotate(0); opacity: 1; }
-    100% { transform: translate(var(--dx), -40px) rotate(var(--giro)); opacity: 0; }
+    0%   { transform: translate(0, 0) rotate(0); opacity: 1; }
+    35%  { transform: translate(0, -16px) rotate(0); opacity: 1; }
+    100% { transform: translate(var(--dx), -40px) rotate(calc(var(--giro) / 4)); opacity: 0; }
 }

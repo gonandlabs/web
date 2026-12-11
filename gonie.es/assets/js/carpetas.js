@@ -206,46 +206,75 @@
        Cada uno a su manera, solo mientras el ratón está encima:
        · Mi PC: la pantalla se enciende y escribe líneas.
        · Curriculum: el papel se balancea como si pasara páginas.
-       · Internet: el globo se mece y emite ondas de conexión.
-       · Papelera: se tambalea y le caen bolas de papel.
-       · Contacto: el sobre da saltitos y le sale una carta. */
+       · Internet: el globo gira (un mapa que corre dentro de la esfera,
+         en CSS) y emite ondas de conexión.
+       · Papelera: se tambalea y recibe bolas de papel arrugado.
+       · Contacto: el sobre se abre y salen cartas de dentro. Capas como en
+         las carpetas: sobre abierto → carta → bolsillo delantero (::after). */
+
+    const SOBRE = "assets/img/icons/correo.png";
+    const SOBRE_ABIERTO = "assets/img/icons/sobre-abierto.svg";
+    const BOLA = "assets/img/icons/bola-papel.svg";
+    [SOBRE_ABIERTO, "assets/img/icons/sobre-frente.svg", BOLA,
+        "assets/img/icons/mapa-globo.svg"].forEach((src) => { new Image().src = src; });
 
     const ANIMACIONES = {
-        pcWindow: "icono-pc",
-        cvWindow: "icono-cv",
-        internetWindow: "icono-internet",
-        trashWindow: "icono-papelera",
-        contactWindow: "icono-correo",
+        pcWindow: { clase: "icono-pc" },
+        cvWindow: { clase: "icono-cv" },
+        internetWindow: { clase: "icono-internet" },
+        trashWindow: { clase: "icono-papelera", papel: BOLA, cada: 900 },
+        contactWindow: { clase: "icono-correo", papel: HOJA, cada: 800, abierto: SOBRE_ABIERTO, cerrado: SOBRE },
     };
 
     document.querySelectorAll(".desktop-icon[data-window]").forEach((icono) => {
-        const clase = ANIMACIONES[icono.dataset.window];
-        if (!clase || !conRaton || sinMovimiento) return;
-        icono.classList.add("icono-vivo", clase);
-        const sueltaPapel = clase === "icono-papelera" || clase === "icono-correo";
+        const anim = ANIMACIONES[icono.dataset.window];
+        if (!anim || !conRaton || sinMovimiento) return;
+        const img = icono.querySelector("img");
+        icono.classList.add("icono-vivo", anim.clase);
         let temporizador = null;
+        let encima = false;
+        let enVuelo = 0;
+
+        // El sobre se cierra cuando el ratón se ha ido y ya no sale ninguna carta
+        function cerrarSiToca() {
+            if (encima || enVuelo > 0) return;
+            icono.classList.remove("abierta");
+            if (anim.cerrado) img.src = anim.cerrado;
+        }
 
         function soltarPapel() {
             const papel = document.createElement("img");
             papel.className = "papel-animado";
-            papel.src = HOJA;
+            papel.src = anim.papel;
             papel.alt = "";
             papel.style.setProperty("--dx", `${Math.round(Math.random() * 16 - 8)}px`);
-            papel.style.setProperty("--giro", `${Math.round(Math.random() * 120 - 60)}deg`);
-            papel.addEventListener("animationend", () => papel.remove());
+            papel.style.setProperty("--giro", `${Math.round(Math.random() * 240 - 120)}deg`);
+            papel.addEventListener("animationend", () => {
+                papel.remove();
+                enVuelo--;
+                cerrarSiToca();
+            });
+            enVuelo++;
             icono.append(papel);
         }
 
         icono.addEventListener("mouseenter", () => {
+            encima = true;
             icono.classList.add("animando");
-            if (!sueltaPapel) return;
+            if (anim.abierto) {
+                img.src = anim.abierto;
+                icono.classList.add("abierta");
+            }
+            if (!anim.papel) return;
             soltarPapel();
             clearInterval(temporizador);
-            temporizador = setInterval(soltarPapel, 900);
+            temporizador = setInterval(soltarPapel, anim.cada);
         });
         icono.addEventListener("mouseleave", () => {
+            encima = false;
             icono.classList.remove("animando");
             clearInterval(temporizador);
+            cerrarSiToca();
         });
     });
 })();
