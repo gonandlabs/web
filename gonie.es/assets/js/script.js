@@ -187,12 +187,121 @@ document.querySelectorAll(".desktop-icon, .file-icon").forEach((icono) => {
 });
 
 
-/* ---------- Botón Inicio ---------- */
+/* ---------- Botón Inicio: menú Inicio ----------
+   Lista de accesos a las ventanas (icono = su data-icon) y
+   "Apagar...", que muestra una pantalla negra; clic para volver. */
 
-// Abre (o trae al frente) la ventana de bienvenida
-document.querySelector(".start-button").addEventListener("click", () => {
-    abrir(document.getElementById("mainWindow"));
+const botonInicio = document.querySelector(".start-button");
+const ENTRADAS_INICIO = [
+    ["mainWindow",     "Bienvenida"],
+    ["projectsWindow", "Mis proyectos"],
+    ["cvWindow",       "Curriculum"],
+    ["downloadWindow", "Descargar Curriculum"],
+    ["langWindow",     "Idiomas"],
+    ["contactWindow",  "Contacto"],
+    ["internetWindow", "Internet"],
+];
+
+const menuInicio = document.createElement("div");
+menuInicio.className = "menu-inicio";
+menuInicio.hidden = true;
+menuInicio.setAttribute("role", "menu");
+menuInicio.innerHTML = '<div class="menu-inicio-banda"><b>GTL</b> Labs</div><div class="menu-inicio-lista"></div>';
+const listaInicio = menuInicio.querySelector(".menu-inicio-lista");
+
+function opcionInicio(icono, texto, accion) {
+    const btn = document.createElement("button");
+    btn.className = "menu-inicio-opcion";
+    btn.setAttribute("role", "menuitem");
+    const img = document.createElement("img");
+    img.src = icono;
+    img.alt = "";
+    btn.append(img, texto);
+    btn.addEventListener("click", () => {
+        cerrarInicio();
+        accion();
+    });
+    listaInicio.append(btn);
+}
+
+ENTRADAS_INICIO.forEach(([id, texto]) => {
+    const ventana = document.getElementById(id);
+    if (ventana) opcionInicio(ventana.dataset.icon, texto, () => abrir(ventana));
 });
+listaInicio.append(Object.assign(document.createElement("hr"), { className: "menu-inicio-separador" }));
+opcionInicio("assets/img/icons/computer.ico", "Apagar...", apagar);
+document.querySelector(".taskbar").append(menuInicio);
+
+function abrirInicio() {
+    menuInicio.hidden = false;
+    menuInicio.parentElement.classList.add("con-menu");
+    botonInicio.classList.add("pulsado");
+    botonInicio.setAttribute("aria-expanded", "true");
+    listaInicio.querySelector("button").focus();
+}
+
+function cerrarInicio() {
+    menuInicio.hidden = true;
+    menuInicio.parentElement.classList.remove("con-menu");
+    botonInicio.classList.remove("pulsado");
+    botonInicio.setAttribute("aria-expanded", "false");
+}
+
+botonInicio.setAttribute("aria-haspopup", "menu");
+botonInicio.setAttribute("aria-expanded", "false");
+botonInicio.addEventListener("click", () => {
+    menuInicio.hidden ? abrirInicio() : cerrarInicio();
+});
+
+document.addEventListener("pointerdown", (e) => {
+    if (!menuInicio.hidden && !menuInicio.contains(e.target) && !botonInicio.contains(e.target)) cerrarInicio();
+});
+
+document.addEventListener("keydown", (e) => {
+    if (menuInicio.hidden) return;
+    if (e.key === "Escape") {
+        cerrarInicio();
+        botonInicio.focus();
+    } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const opciones = [...listaInicio.querySelectorAll("button")];
+        const i = opciones.indexOf(document.activeElement);
+        const paso = e.key === "ArrowDown" ? 1 : -1;
+        opciones[(i + paso + opciones.length) % opciones.length].focus();
+    }
+});
+
+// Apagar: pantalla negra con unas líneas; un clic (o tecla) la quita
+function apagar() {
+    const pantalla = document.createElement("div");
+    pantalla.className = "arranque apagado";
+    pantalla.innerHTML = '<pre class="arranque-texto"></pre>';
+    const texto = pantalla.firstChild;
+    document.body.append(pantalla);
+
+    const lineas = [
+        'Guardando proyectos ........ <span class="ok">OK</span>',
+        'Cerrando ventanas .......... <span class="ok">OK</span>',
+        "Apagando GTL...",
+        "",
+        "<b>Gracias por la visita. Ya puedes cerrar esta pestaña.</b>",
+        "(Haz clic o pulsa una tecla para volver a encender)",
+    ];
+    const temporizadores = lineas.map((linea, i) =>
+        setTimeout(() => { texto.innerHTML += linea + "\n"; }, 150 + i * 180));
+
+    function volver() {
+        temporizadores.forEach(clearTimeout);
+        document.removeEventListener("keydown", volver);
+        pantalla.classList.add("fuera");
+        setTimeout(() => pantalla.remove(), 250);
+    }
+    // Se escucha un instante después para que el propio clic no la cierre
+    setTimeout(() => {
+        pantalla.addEventListener("click", volver);
+        document.addEventListener("keydown", volver);
+    }, 300);
+}
 
 
 /* ---------- Ventana de proyectos ---------- */
@@ -273,7 +382,7 @@ const CONSEJOS = [
     "Doble clic en la barra de título de una ventana para maximizarla.",
     "Mi Curriculum está a la derecha; su icono, debajo de Contacto.",
     "En «Contacto» (el sobre) tienes mis datos para escribirme.",
-    "El botón Start te devuelve a la ventana de bienvenida.",
+    "Pulsa el botón Start para ir a cualquier ventana desde el menú Inicio.",
 ];
 
 // Reacción a cada ventana al abrirla: animación + consejo
@@ -382,13 +491,13 @@ animar("Greeting");
     const texto    = pantalla.querySelector(".arranque-texto");
     const LINEAS = [
         ["<b>GTL BIOS v1.0</b>  ·  Gon Technical Laboratories", 0],
-        ["", 120],
-        ["Comprobando memoria ........ 640K <span class=\"ok\">OK</span>", 260],
-        ["Detectando impresora 3D .... <span class=\"ok\">OK</span>", 220],
-        ["Calibrando robots .......... <span class=\"ok\">OK</span>", 220],
-        ["Soldando placas ............ <span class=\"ok\">OK</span>", 220],
-        ["", 120],
-        ["Iniciando escritorio...", 260],
+        ["", 40],
+        ["Comprobando memoria ........ 640K <span class=\"ok\">OK</span>", 90],
+        ["Detectando impresora 3D .... <span class=\"ok\">OK</span>", 90],
+        ["Calibrando robots .......... <span class=\"ok\">OK</span>", 90],
+        ["Soldando placas ............ <span class=\"ok\">OK</span>", 90],
+        ["", 40],
+        ["Iniciando escritorio...", 110],
     ];
 
     let terminado = false;
@@ -403,16 +512,16 @@ animar("Greeting");
         setTimeout(() => {
             raiz.classList.remove("con-arranque");
             pantalla.remove();
-        }, 350);
+        }, 250);
         document.removeEventListener("keydown", terminar);
     }
 
-    let espera = 150;
+    let espera = 60;
     LINEAS.forEach(([linea, pausa]) => {
         espera += pausa;
         temporizadores.push(setTimeout(() => { texto.innerHTML += linea + "\n"; }, espera));
     });
-    temporizadores.push(setTimeout(terminar, espera + 650));
+    temporizadores.push(setTimeout(terminar, espera + 320));
 
     pantalla.addEventListener("click", terminar);
     document.addEventListener("keydown", terminar);

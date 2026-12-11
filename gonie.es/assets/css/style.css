@@ -1621,7 +1621,8 @@ a.start-button {
    ========================================================= */
 .arranque { display: none; }
 
-.con-arranque .arranque {
+.con-arranque .arranque,
+.arranque.apagado {    /* también la reutiliza "Apagar" del menú Inicio */
     display: block;
     position: fixed;
     inset: 0;
@@ -1630,10 +1631,11 @@ a.start-button {
     color: #C0C0C0;
     padding: 24px 28px;
     cursor: pointer;
-    transition: opacity .35s ease;
-    /* Seguro: si el script no llega a cargar, se oculta sola a los 6 s */
-    animation: arranque-seguro 0s 6s forwards;
+    transition: opacity .25s ease;
 }
+
+/* Seguro: si el script no llega a cargar, se oculta sola a los 6 s */
+.con-arranque .arranque { animation: arranque-seguro 0s 6s forwards; }
 
 .arranque.fuera { opacity: 0; }
 
@@ -1660,3 +1662,80 @@ a.start-button {
 }
 
 @keyframes arranque-seguro { to { visibility: hidden; pointer-events: none; } }
+
+
+/* =========================================================
+   MENÚ INICIO (lo crea script.js dentro de la barra de tareas)
+   ========================================================= */
+/* Con el menú abierto, la barra pasa por delante del asistente (Clippy) */
+.taskbar.con-menu { z-index: 99999; }
+
+.start-button.pulsado { transform: translate(1px, 1px); filter: brightness(.92); }
+
+.menu-inicio {
+    position: absolute;
+    left: 2px;
+    bottom: calc(100% - 1px);
+    display: flex;
+    background: var(--gris);
+    box-shadow: var(--relieve);
+    padding: 3px;
+    font-family: var(--fuente);
+    font-size: 13px;
+}
+
+.menu-inicio[hidden] { display: none; }
+
+/* Banda vertical con el nombre, de abajo arriba */
+.menu-inicio-banda {
+    width: 24px;
+    padding: 6px 0;
+    background: linear-gradient(to top, var(--azul), var(--azul-claro));
+    color: var(--gris);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 17px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.menu-inicio-banda b { color: white; }
+
+.menu-inicio-lista {
+    display: flex;
+    flex-direction: column;
+    min-width: 190px;
+}
+
+.menu-inicio-opcion {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 16px 5px 6px;
+    background: none;
+    border: none;
+    color: black;
+    font: inherit;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.menu-inicio-opcion img {
+    width: 28px;
+    height: 28px;
+    image-rendering: pixelated;
+}
+
+.menu-inicio-opcion:hover,
+.menu-inicio-opcion:focus-visible {
+    background: var(--azul);
+    color: white;
+    outline: none;
+}
+
+.menu-inicio-separador {
+    margin: 2px 2px;
+    border: none;
+    border-top: 1px solid var(--gris-oscuro);
+    border-bottom: 1px solid white;
+}
