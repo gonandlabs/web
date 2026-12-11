@@ -368,3 +368,52 @@ setInterval(() => {
 
 decir(CONSEJOS[0]);
 animar("Greeting");
+
+
+/* ---------- Pantalla de arranque (tipo BIOS) ----------
+   El <head> añade .con-arranque a <html> la primera vez por
+   sesión. Aquí se escriben las líneas una a una y se quita;
+   un clic o cualquier tecla la salta. */
+(function arranque() {
+    const raiz = document.documentElement;
+    if (!raiz.classList.contains("con-arranque")) return;
+
+    const pantalla = document.querySelector(".arranque");
+    const texto    = pantalla.querySelector(".arranque-texto");
+    const LINEAS = [
+        ["<b>GTL BIOS v1.0</b>  ·  Gon Technical Laboratories", 0],
+        ["", 120],
+        ["Comprobando memoria ........ 640K <span class=\"ok\">OK</span>", 260],
+        ["Detectando impresora 3D .... <span class=\"ok\">OK</span>", 220],
+        ["Calibrando robots .......... <span class=\"ok\">OK</span>", 220],
+        ["Soldando placas ............ <span class=\"ok\">OK</span>", 220],
+        ["", 120],
+        ["Iniciando escritorio...", 260],
+    ];
+
+    let terminado = false;
+    const temporizadores = [];
+
+    function terminar() {
+        if (terminado) return;
+        terminado = true;
+        temporizadores.forEach(clearTimeout);
+        try { sessionStorage.setItem("gtl-arranque", "1"); } catch (e) {}
+        pantalla.classList.add("fuera");
+        setTimeout(() => {
+            raiz.classList.remove("con-arranque");
+            pantalla.remove();
+        }, 350);
+        document.removeEventListener("keydown", terminar);
+    }
+
+    let espera = 150;
+    LINEAS.forEach(([linea, pausa]) => {
+        espera += pausa;
+        temporizadores.push(setTimeout(() => { texto.innerHTML += linea + "\n"; }, espera));
+    });
+    temporizadores.push(setTimeout(terminar, espera + 650));
+
+    pantalla.addEventListener("click", terminar);
+    document.addEventListener("keydown", terminar);
+})();

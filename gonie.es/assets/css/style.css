@@ -1612,3 +1612,51 @@ a.start-button {
     35%  { transform: translate(0, -16px) rotate(0); opacity: 1; }
     100% { transform: translate(var(--dx), -40px) rotate(calc(var(--giro) / 4)); opacity: 0; }
 }
+
+
+/* =========================================================
+   PANTALLA DE ARRANQUE (tipo BIOS)
+   Solo aparece si el <head> marcó .con-arranque (primera
+   visita de la sesión). script.js escribe las líneas y la quita.
+   ========================================================= */
+.arranque { display: none; }
+
+.con-arranque .arranque {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    background: #000;
+    color: #C0C0C0;
+    padding: 24px 28px;
+    cursor: pointer;
+    transition: opacity .35s ease;
+    /* Seguro: si el script no llega a cargar, se oculta sola a los 6 s */
+    animation: arranque-seguro 0s 6s forwards;
+}
+
+.arranque.fuera { opacity: 0; }
+
+.arranque-texto {
+    margin: 0;
+    font: 16px/1.45 "Consolas", "Courier New", monospace;
+    white-space: pre-wrap;
+}
+
+.arranque-texto b { color: #fff; }
+.arranque-texto .ok { color: #55FF55; }
+
+/* Cursor parpadeante al final del texto */
+.arranque-texto::after {
+    content: "_";
+    animation: arranque-cursor 1s steps(1) infinite;
+}
+
+@keyframes arranque-cursor { 50% { opacity: 0; } }
+
+@media (max-width: 600px) {
+    .con-arranque .arranque { padding: 16px; }
+    .arranque-texto { font-size: 13px; }
+}
+
+@keyframes arranque-seguro { to { visibility: hidden; pointer-events: none; } }

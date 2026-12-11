@@ -3,11 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GTL</title>
+    <title>GTL — Gon Technical Laboratories</title>
+    <meta name="description" content="GTL — Gon Technical Laboratories: portafolio de Gonzalo Andrés con proyectos de robótica, electrónica, diseño e impresión 3D, en un escritorio al estilo Windows 95.">
+    <meta name="author" content="Gonzalo Andrés">
+    <meta name="theme-color" content="#000080">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="GTL">
+    <meta property="og:title" content="GTL — Gon Technical Laboratories">
+    <meta property="og:description" content="Proyectos de robótica, electrónica e impresión 3D de Gonzalo Andrés, en un escritorio al estilo Windows 95.">
+    <meta property="og:url" content="https://gonlabs.es/">
+    <meta property="og:locale" content="es_ES">
+    <script>
+        /* Pantalla de arranque: solo la primera vez por sesión y sin "reducir movimiento" */
+        try {
+            if (!sessionStorage.getItem("gtl-arranque") && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+                document.documentElement.classList.add("con-arranque");
+        } catch (e) {}
+    </script>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="stylesheet" href="assets/css/style.css?v=2026121112537">
+    <link rel="stylesheet" href="assets/css/style.css?v=2026121114451">
 </head>
 <body>
+
+    <!-- PANTALLA DE ARRANQUE (tipo BIOS): las líneas las escribe script.js; clic o tecla para saltarla -->
+    <div class="arranque" aria-hidden="true">
+        <pre class="arranque-texto"></pre>
+    </div>
 
     <!-- ESCRITORIO -->
     <div class="desktop">
@@ -619,10 +640,10 @@
 
     </div>
 
-    <script src="assets/js/clippy-animaciones.js?v=2026121112537"></script>
-    <script src="assets/js/script.js?v=2026121112537"></script>
-    <script src="assets/js/menus.js?v=2026121112537"></script>
-    <script src="assets/js/carpetas.js?v=2026121112537"></script>
-    <script src="assets/js/curriculum-pdf.js?v=2026121112537"></script>
+    <script src="assets/js/clippy-animaciones.js?v=2026121114451"></script>
+    <script src="assets/js/script.js?v=2026121114451"></script>
+    <script src="assets/js/menus.js?v=2026121114451"></script>
+    <script src="assets/js/carpetas.js?v=2026121114451"></script>
+    <script src="assets/js/curriculum-pdf.js?v=2026121114451"></script>
 </body>
 </html>
