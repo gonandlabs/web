@@ -998,6 +998,7 @@ button:focus-visible {
     width: 100%;
     max-width: 568px;
     aspect-ratio: 16 / 9;
+    object-fit: contain;
     margin: 12px auto 4px;
     border: 2px solid;
     border-color: var(--gris-oscuro) #fff #fff var(--gris-oscuro);
