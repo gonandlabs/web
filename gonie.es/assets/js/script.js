@@ -271,6 +271,41 @@ document.addEventListener("keydown", (e) => {
     }
 });
 
+/* ---------- Barrido CRT ----------
+   Borra una pantalla negra a bloques: FILAS × COLUMNAS, fila a fila
+   y de izquierda a derecha, recortándola con clip-path. Un bloque
+   brillante (el "haz") marca por dónde va. */
+function barridoCRT(pantalla, alTerminar) {
+    const FILAS = 6, COLUMNAS = 8, MS_POR_BLOQUE = 16;
+    const total = FILAS * COLUMNAS;
+    const alto = 100 / FILAS, ancho = 100 / COLUMNAS;
+
+    pantalla.classList.add("fuera");
+    const haz = document.createElement("div");
+    haz.className = "crt-haz";
+    haz.style.width = ancho + "%";
+    haz.style.height = alto + "%";
+    pantalla.append(haz);
+
+    const inicio = performance.now();
+    function paso(ahora) {
+        const n = Math.floor((ahora - inicio) / MS_POR_BLOQUE);  // bloques ya borrados
+        if (n >= total) {
+            alTerminar();
+            return;
+        }
+        const fila = Math.floor(n / COLUMNAS), col = n % COLUMNAS;
+        const y = fila * alto, y2 = y + alto, x = col * ancho;
+        // Queda: el resto de la fila actual (desde x) y todas las filas de debajo
+        pantalla.style.clipPath =
+            `polygon(${x}% ${y}%, 100% ${y}%, 100% 100%, 0 100%, 0 ${y2}%, ${x}% ${y2}%)`;
+        haz.style.left = x + "%";
+        haz.style.top = y + "%";
+        requestAnimationFrame(paso);
+    }
+    requestAnimationFrame(paso);
+}
+
 // Apagar: pantalla negra con unas líneas; un clic (o tecla) la quita
 function apagar() {
     const pantalla = document.createElement("div");
@@ -295,8 +330,7 @@ function apagar() {
         temporizadores.forEach(clearTimeout);
         document.removeEventListener("keydown", volver);
         window.sonidoGTL?.tocar("bienvenida");
-        pantalla.classList.add("fuera");
-        setTimeout(() => pantalla.remove(), 560);
+        barridoCRT(pantalla, () => pantalla.remove());
     }
     // Se escucha un instante después para que el propio clic no la cierre
     setTimeout(() => {
@@ -511,11 +545,10 @@ animar("Greeting");
         temporizadores.forEach(clearTimeout);
         try { sessionStorage.setItem("gtl-arranque", "1"); } catch (e) {}
         window.sonidoGTL?.tocar("bienvenida");
-        pantalla.classList.add("fuera");
-        setTimeout(() => {
+        barridoCRT(pantalla, () => {
             raiz.classList.remove("con-arranque");
             pantalla.remove();
-        }, 560);
+        });
         document.removeEventListener("keydown", terminar);
     }
 
