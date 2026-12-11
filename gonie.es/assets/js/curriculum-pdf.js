@@ -176,7 +176,8 @@
                 return { fecha: limpio(li.querySelector(".cv-fecha")), titulo, lugar: resto.join(" · ") };
             })
             .reverse();                                   // lo más reciente primero
-        const barras = (raiz) => [...raiz.querySelectorAll(".skill")].map((s) => ({
+        const barras = (raiz) => [...raiz.querySelectorAll(".skill, .skill-grupo-titulo")].map((s) => s.matches(".skill-grupo-titulo") ? { grupo: limpio(s) } : ({
+            sub: !!s.closest(".skill-grupo"),
             nombre: limpio(s.querySelector(".skill-nombre")),
             nivel: parseFloat(s.querySelector(".progress").style.getPropertyValue("--nivel")) || 0,
             texto: limpio(s.querySelector(".skill-valor")),
@@ -252,7 +253,12 @@
             const xBarra = der - anchoBarra - 92;
             lista.forEach((b) => {
                 doc.sitio(18);
-                doc.texto(izq, doc.y, b.nombre, { tam: 10 });
+                if (b.grupo) {                            // título de grupo, sin barra
+                    doc.texto(izq, doc.y, b.grupo, { fuente: "F2", tam: 10 });
+                    doc.bajar(17);
+                    return;
+                }
+                doc.texto(b.sub ? izq + 14 : izq, doc.y, b.nombre, { tam: 10 });
                 doc.rect(xBarra, doc.y - 1, anchoBarra, 7, [0.88, 0.88, 0.92]);
                 doc.rect(xBarra, doc.y - 1, anchoBarra * Math.min(b.nivel, 100) / 100, 7, AZUL);
                 doc.texto(der - anchoTexto(b.texto, "F2", 9.5), doc.y, b.texto, { fuente: "F2", tam: 9.5, rgb: GRIS });
