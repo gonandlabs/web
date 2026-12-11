@@ -89,33 +89,28 @@ document.querySelectorAll(".ficha-window").forEach((ventana) => {
     const ficha = ventana.querySelector(".ficha");
     const d = ventana.dataset;
 
-    // Valor de 1 a 5, o un rango "3-4" (los puntos del rango salen a medio encender).
-    // En el coste, data-coste-euros añade (o sustituye) el importe en texto.
+    // Valor de 1 a 5. En el coste, si no es un número se muestra como texto ("100€ - 200€").
     [["dificultad", "Dificultad"], ["complejidad", "Complejidad técnica"], ["coste", "Coste"]]
         .forEach(([clave, titulo]) => {
             const valor = filaFicha(ficha, clave, titulo);
-            const m = String(d[clave] || "").match(/^\s*([1-5])\s*(?:[-–]\s*([1-5]))?\s*$/);
-            // Coste en texto: data-coste-euros, o data-coste si no es un número ("100€ - 200€")
-            const euros = clave !== "coste" ? "" : (d.costeEuros || (m ? "" : d.coste) || "").trim();
+            const m = String(d[clave] || "").match(/^\s*([1-5])\s*$/);
+            const euros = clave === "coste" && !m ? (d.coste || "").trim() : "";
             if (!m) {
                 valor.append(euros ? euros : porRellenar());
                 return;
             }
-            const min = Number(m[1]);
-            const max = Math.max(min, Number(m[2] || m[1]));
-            const texto = min === max ? `${min}` : `${min}–${max}`;
+            const n = Number(m[1]);
             const medidor = elemento("span", "ficha-medidor");
             medidor.setAttribute("role", "img");
-            medidor.setAttribute("aria-label", `${texto.replace("–", " a ")} de 5`);
-            medidor.title = `${texto} de 5`;
+            medidor.setAttribute("aria-label", `${n} de 5`);
+            medidor.title = `${n} de 5`;
             for (let i = 1; i <= 5; i++) {
-                const img = elemento("img", i <= min ? "" : i <= max ? "rango" : "apagado");
+                const img = elemento("img", i <= n ? "" : "apagado");
                 img.src = `../assets/img/ficha/${clave}.svg`;
                 img.alt = "";
                 medidor.append(img);
             }
-            valor.append(medidor, elemento("span", "ficha-nota", `${texto}/5`));
-            if (euros) valor.append(elemento("span", "ficha-euros", euros));
+            valor.append(medidor, elemento("span", "ficha-nota", `${n}/5`));
         });
 
 
