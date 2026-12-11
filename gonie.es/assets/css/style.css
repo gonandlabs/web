@@ -835,6 +835,163 @@ button:focus-visible {
     margin: 12px auto 4px;
 }
 
+/* Vídeos verticales (Shorts) y varios vídeos en fila */
+.articulo-video.vertical {
+    max-width: 240px;
+    aspect-ratio: 9 / 16;
+}
+
+.articulo-videos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.articulo-videos .articulo-video {
+    margin: 0;
+}
+
+.articulo-videos .articulo-video:not(.vertical) {
+    flex: 1 1 260px;
+}
+
+/* ---------- Ficha técnica (ventana a la derecha del artículo) ---------- */
+
+.window.ficha-window {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(780px, calc(100% - 24px));
+    max-width: none;
+    margin: 10px auto 0;
+}
+
+/* Sin sitio al lado: la ficha va debajo del artículo y el escritorio se desplaza */
+@media (max-width: 999px) {
+    .desktop:has(> .ficha-window) {
+        overflow-y: auto;
+        padding-bottom: calc(var(--taskbar-alto) + 10px);
+    }
+}
+
+/* Con sitio de sobra: la ficha a la derecha y el artículo a su izquierda */
+@media (min-width: 1000px) {
+    .window.ficha-window {
+        position: absolute;
+        top: 16px;
+        right: 10px;
+        left: auto;
+        width: 230px;
+        margin: 0;
+    }
+
+    .desktop:has(> .ficha-window) .window.article-window {
+        width: min(780px, calc(100% - 264px));
+        margin-right: max(250px, calc(50% - 390px));
+    }
+}
+
+.ficha {
+    padding: 6px 8px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ficha-fila {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.ficha-titulo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: bold;
+}
+
+.ficha-titulo img {
+    width: 16px;
+    height: 16px;
+    image-rendering: pixelated;
+}
+
+.ficha-valor {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 24px;
+    padding: 2px 6px;
+    background: #fff;
+    box-shadow: inset 1px 1px var(--gris-oscuro), inset -1px -1px #fff,
+                inset 2px 2px #000, inset -2px -2px var(--gris);
+}
+
+.ficha-medidor {
+    display: flex;
+    gap: 2px;
+}
+
+.ficha-medidor img {
+    width: 20px;
+    height: 20px;
+    image-rendering: pixelated;
+}
+
+/* Puntos que no llegan: en gris y apagados */
+.ficha-medidor img.apagado {
+    filter: grayscale(1);
+    opacity: 0.25;
+}
+
+.ficha-nota {
+    margin-left: auto;
+    color: var(--gris-oscuro);
+}
+
+.ficha-led {
+    width: 10px;
+    height: 10px;
+    border: 1px solid #000;
+    border-radius: 50%;
+}
+
+.ficha-led.verde { background: #00C000; box-shadow: 0 0 4px #00FF00; }
+.ficha-led.ambar { background: #E0A000; box-shadow: 0 0 4px #FFC000; }
+
+.ficha-areas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 6px;
+    padding: 6px 4px;
+    background: #fff;
+    box-shadow: inset 1px 1px var(--gris-oscuro), inset -1px -1px #fff,
+                inset 2px 2px #000, inset -2px -2px var(--gris);
+}
+
+.ficha-areas > .pendiente {
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+
+.ficha-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 11px;
+    text-align: center;
+}
+
+.ficha-area img {
+    width: 32px;
+    height: 32px;
+    image-rendering: pixelated;
+}
+
 .articulo-video {
     display: block;
     width: 100%;

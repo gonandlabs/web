@@ -40,3 +40,100 @@ document.querySelectorAll(".desktop-icon[data-href]").forEach((icono) => {
         }
     });
 });
+
+
+/* ---------- Ficha técnica ----------
+   Pinta la ventana .ficha-window a partir de sus data-*:
+   medidores de 1 a 5 con iconos (los apagados en gris), tiempo,
+   estado y las áreas con los iconos de habilidades. Vacío = "por rellenar". */
+
+const AREAS = {
+    "diseno-3d": "Diseño 3D",
+    "electronica": "Electrónica",
+    "programacion": "Programación",
+    "fabricacion": "Fabricación",
+    "robotica": "Robótica",
+    "pcb": "PCBs",
+    "laser": "Láser",
+    "sensores": "Sensores",
+    "cpp": "C++",
+    "python": "Python",
+    "pid": "Control PID",
+};
+
+function elemento(etiqueta, clase, texto) {
+    const el = document.createElement(etiqueta);
+    if (clase) el.className = clase;
+    if (texto) el.textContent = texto;
+    return el;
+}
+
+function porRellenar() {
+    return elemento("span", "pendiente", "Por rellenar");
+}
+
+function filaFicha(ficha, icono, titulo) {
+    const fila = elemento("div", "ficha-fila");
+    const cabeza = elemento("div", "ficha-titulo");
+    const img = elemento("img");
+    img.src = `../assets/img/ficha/${icono}.svg`;
+    img.alt = "";
+    cabeza.append(img, titulo);
+    const valor = elemento("div", "ficha-valor");
+    fila.append(cabeza, valor);
+    ficha.append(fila);
+    return valor;
+}
+
+document.querySelectorAll(".ficha-window").forEach((ventana) => {
+    const ficha = ventana.querySelector(".ficha");
+    const d = ventana.dataset;
+
+    [["dificultad", "Dificultad"], ["complejidad", "Complejidad técnica"], ["coste", "Coste"]]
+        .forEach(([clave, titulo]) => {
+            const valor = filaFicha(ficha, clave, titulo);
+            const n = parseInt(d[clave], 10);
+            if (!(n >= 1 && n <= 5)) { valor.append(porRellenar()); return; }
+            const medidor = elemento("span", "ficha-medidor");
+            medidor.setAttribute("role", "img");
+            medidor.setAttribute("aria-label", `${n} de 5`);
+            medidor.title = `${n} de 5`;
+            for (let i = 1; i <= 5; i++) {
+                const img = elemento("img", i <= n ? "" : "apagado");
+                img.src = `../assets/img/ficha/${clave}.svg`;
+                img.alt = "";
+                medidor.append(img);
+            }
+            valor.append(medidor, elemento("span", "ficha-nota", `${n}/5`));
+        });
+
+    filaFicha(ficha, "tiempo", "Tiempo").append(d.tiempo ? d.tiempo : porRellenar());
+
+    const estado = elemento("div", "ficha-fila ficha-estado");
+    estado.append(elemento("div", "ficha-titulo", "Estado"));
+    const valorEstado = elemento("div", "ficha-valor");
+    if (d.estado) {
+        const terminado = /termin/i.test(d.estado);
+        valorEstado.append(elemento("span", "ficha-led" + (terminado ? " verde" : " ambar")), d.estado);
+    } else {
+        valorEstado.append(porRellenar());
+    }
+    estado.append(valorEstado);
+    ficha.append(estado);
+
+    const areas = elemento("div", "ficha-fila");
+    areas.append(elemento("div", "ficha-titulo", "Áreas"));
+    const lista = elemento("div", "ficha-areas");
+    const claves = (d.areas || "").split(/\s+/).filter((a) => AREAS[a]);
+    if (!claves.length) lista.append(porRellenar());
+    claves.forEach((clave) => {
+        const area = elemento("span", "ficha-area");
+        const img = elemento("img");
+        img.src = `../assets/img/skills/${clave}.svg`;
+        img.alt = "";
+        area.append(img, elemento("span", "", AREAS[clave]));
+        lista.append(area);
+    });
+    areas.append(lista);
+    ficha.append(areas);
+});
