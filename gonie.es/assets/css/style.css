@@ -211,11 +211,11 @@ button:focus-visible {
     bottom: calc(var(--taskbar-alto) + 32px);
     left: auto;
     right: 525px;
-    width: 310px;
+    width: 340px;
 }
 
 #langWindow .skill {
-    grid-template-columns: 1fr 60px 80px;
+    grid-template-columns: 1fr 70px 84px;
 }
 
 /* Idiomas: nombre en negrita y nivel subrayado */
