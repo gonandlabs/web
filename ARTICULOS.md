@@ -14,7 +14,7 @@ sus valores van en los atributos `data-*` del `<aside class="ficha-window">`.
 | [ ] | Cortadora láser | `cortadora-laser.html` | — |
 | [ ] | Roomba teledirigida | `roomba-teledirigida.html` | [Haciendo una roomba radiocontrol](https://www.youtube.com/watch?v=Sz0BjeGite4) |
 | [ ] | Contador analógico | `contador-analogico.html` | — |
-| [ ] | Tutoriales de electrónica | `tutoriales-electronica.html` | Lista de los 19 tutoriales del canal (ya enlazada en el artículo) |
+| [ ] | Tutoriales de electrónica | `tutoriales-electronica.html` | Lista de los 20 tutoriales del canal (ya enlazada en el artículo) |
 | [ ] | Plug-ins para Fusion 360 | `plugins-fusion-360.html` | — |
 | [ ] | Robot cartesiano grande | `robot-cartesiano.html` | [How to build the mechanics for a DIY Cartesian robot](https://www.youtube.com/watch?v=SgoHFApAA_Q) |
 | [ ] | Aviones de cartón pluma | `aviones-carton-pluma.html` | — |
