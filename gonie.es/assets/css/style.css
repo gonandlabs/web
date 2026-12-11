@@ -174,9 +174,9 @@ button:focus-visible {
 /* Contacto: compacta, a la izquierda del Curriculum, encima de Idiomas */
 #contactWindow {
     top: auto;
-    bottom: calc(var(--taskbar-alto) + 252px);   /* justo encima de Idiomas (207px + 13px de hueco) */
+    bottom: calc(var(--taskbar-alto) + 191px);   /* encima de Idiomas */
     left: auto;
-    right: 502px;
+    right: 517px;
     width: 300px;
     max-width: calc(100% - 130px);
     min-width: 220px;
@@ -208,9 +208,9 @@ button:focus-visible {
 /* Idiomas: abajo, a la izquierda del Curriculum, bajo Contacto */
 #langWindow {
     top: auto;
-    bottom: calc(var(--taskbar-alto) + 32px);
+    bottom: calc(var(--taskbar-alto) + 8px);
     left: auto;
-    right: 525px;
+    right: 507px;
     width: 340px;
 }
 
@@ -227,12 +227,12 @@ button:focus-visible {
     text-decoration: underline;
 }
 
-/* Descargar Curriculum: abajo a la derecha, bajo el Curriculum */
+/* Descargar Curriculum: abajo, a la derecha de Mis proyectos */
 #downloadWindow {
     top: auto;
-    bottom: calc(var(--taskbar-alto) + 10px);
-    left: auto;
-    right: 10px;
+    bottom: calc(var(--taskbar-alto) + 16px);
+    left: 410px;
+    right: auto;
     width: 370px;
     max-width: calc(100% - 230px);
     min-width: 260px;
