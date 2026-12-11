@@ -113,7 +113,7 @@ document.querySelectorAll(".ficha-window").forEach((ventana) => {
     estado.append(elemento("div", "ficha-titulo", "Estado"));
     const valorEstado = elemento("div", "ficha-valor");
     if (d.estado) {
-        const terminado = /termin/i.test(d.estado);
+        const terminado = /termin|campe/i.test(d.estado);
         valorEstado.append(elemento("span", "ficha-led" + (terminado ? " verde" : " ambar")), d.estado);
     } else {
         valorEstado.append(porRellenar());

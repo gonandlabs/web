@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Robot sumo - GTL</title>
+    <title>Robot sumo DANA - GTL</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="../favicon.ico?v=2">
-    <link rel="stylesheet" href="../assets/css/style.css?v=2026121121364">
+    <link rel="stylesheet" href="../assets/css/style.css?v=2026121200085">
 </head>
 <body>
 
@@ -83,7 +83,8 @@
 
             <article class="content cv articulo">
                 <header class="cv-header">
-                    <h1>Robot sumo</h1>
+                    <h1>Robot sumo DANA</h1>
+                    <p class="cv-subtitle">Robot de sumo autónomo con ESP32 y un «radar» de sensores láser. Subcampeón de Desafío Robot 2026.</p>
                 </header>
 
                 <div class="articulo-videos">
@@ -91,6 +92,58 @@
                     <iframe class="articulo-video vertical" src="https://www.youtube-nocookie.com/embed/nCisGaA9230" title="Sumo robot" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
                 <p class="articulo-pie">Vídeos del proyecto en mi canal de YouTube.</p>
+
+                <h2>¿Qué es?</h2>
+                <p>DANA es un robot de combate para sumo de robots: dos robots autónomos se enfrentan en un dohyo (un círculo con el borde marcado) y gana el que saca al otro sin salirse él. Nadie lo maneja; el robot tiene que encontrar al rival, ir a por él y no caerse del ring por su cuenta.</p>
+                <p>Lo construí para la competición Desafío Robot 2026, donde quedó <b>subcampeón</b>.</p>
+
+                <h2>Cómo funciona</h2>
+                <p>DANA «ve» con tres sensores láser de distancia: uno central fijo y dos laterales montados sobre servos, que pueden girar como un radar para barrer los lados. Abajo lleva un sensor de línea que detecta el borde blanco del ring.</p>
+                <ul>
+                    <li><b>Salida:</b> espera los segundos que marca el reglamento y arranca con una «caza inicial»: gira 90° y se pone a vigilar.</li>
+                    <li><b>Hyperfocus:</b> se queda quieto con los dos sensores laterales apuntando hacia delante para cubrir los flancos. Si el rival aparece a un lado, corrige el rumbo con pequeños giros hasta tenerlo de frente.</li>
+                    <li><b>Estocada:</b> cuando el sensor central ve al rival a menos de 40 cm, avanza despacio para confirmar y, si sigue ahí, empuja a toda velocidad hasta que lo pierde o el sensor de línea detecta el borde.</li>
+                    <li><b>Búsqueda:</b> pasada la caza inicial, si un sensor lateral detecta algo, gira 90° hacia ese lado y vuelve a enfocar.</li>
+                </ul>
+                <p>Los giros son temporizados (un tiempo de motor por cada ángulo, ajustado a base de pruebas). Además, el robot puede mandar las lecturas del radar por el puerto serie a un pequeño visualizador en Python para ver lo que está «viendo» mientras se depura.</p>
+
+                <h2>Materiales y componentes</h2>
+                <ul>
+                    <li><b>Estructura:</b> unos 300 g de PLA impreso en 3D, con una rampa delantera.</li>
+                    <li><b>Motores:</b> dos motores DC de 12 V y 550 rpm, de unos 200 g cada uno, con un driver L298N.</li>
+                    <li><b>Control:</b> un ESP32 DevKit v1.</li>
+                    <li><b>Sensores:</b> tres VL53L0X (sensores de distancia por tiempo de vuelo) por I²C y un TCRT5000 como sensor de línea.</li>
+                    <li><b>Radar:</b> dos microservos que giran los sensores laterales.</li>
+                    <li><b>Conversores de nivel lógico:</b> tres, porque el ESP32 trabaja a 3,3 V.</li>
+                    <li><b>Batería:</b> casera, 4S con cuatro celdas 18650 de Li-Ion, cable balanceador y conector XT30.</li>
+                    <li><b>Tornillería:</b> M2, M2,5 y M3.</li>
+                </ul>
+                <p>En total, unos 115 € en piezas.</p>
+                <p>De varios componentes tengo tutorial en el canal: <a href="https://www.youtube.com/watch?v=i40njlVeRhY" target="_blank" rel="noopener">TCRT5000</a>, <a href="https://www.youtube.com/watch?v=OIdGnSGsh_w" target="_blank" rel="noopener">VL53L0X</a>, <a href="https://www.youtube.com/watch?v=zusM7tFm0B4" target="_blank" rel="noopener">L298N</a> y <a href="https://www.youtube.com/watch?v=I7ah-TkOZwU" target="_blank" rel="noopener">cómo hacer la batería 4S</a>.</p>
+
+                <h2>Diseño y fabricación</h2>
+                <p>Lo diseñé en Fusion 360 y todas las piezas principales están impresas en PLA. El programa está escrito para Arduino sobre el ESP32. La parte de los sensores de distancia la hice con ayuda de un compañero.</p>
+                <p>Para usar los tres VL53L0X en el mismo bus I²C, al arrancar se encienden de uno en uno con sus pines XSHUT y a cada uno se le asigna una dirección distinta. Después leen en continuo, con un pequeño desfase entre ellos.</p>
+
+                <h2>Problemas y soluciones</h2>
+                <ul>
+                    <li><b>3,3 V:</b> el ESP32 funciona a 3,3 V y es fácil freírle las entradas con señales de 5 V. Por eso lleva conversores de nivel lógico entre el microcontrolador y el resto de la electrónica.</li>
+                    <li><b>El peso:</b> el robot va justo de peso y no se puede aligerar mucho más, así que cada pieza está pensada con eso en mente.</li>
+                    <li><b>¿Cuatro ruedas?:</b> lo estudié, pero no compensa. Habría que rediseñar casi todo, con estos motores de 200 g se pasaría del límite de peso, necesitaría dos drivers y crecería bastante. Además se perdería el apoyo de la rampa, que creo que es la mayor ventaja del robot.</li>
+                </ul>
+
+                <h2>Resultado</h2>
+                <p>Subcampeón de Desafío Robot 2026. El código aún no está terminado del todo (el bucle principal se hizo con muy poco tiempo), pero aun así el robot llegó a la final.</p>
+                <p>Los modelos 3D (Fusion 360), las fotos y el código están en el repositorio <a href="https://github.com/GonieAnima/Sumo2026_DANA" target="_blank" rel="noopener">Sumo2026_DANA en GitHub</a>.</p>
+
+                <h2>Próximos pasos</h2>
+                <ul>
+                    <li>Rehacer el bucle principal con más calma.</li>
+                    <li>Acortar la caza inicial de 15 s a unos 5-6 s: a partir de los 7 s pierde utilidad y llega a estorbar.</li>
+                    <li>Imprimir en ABS las piezas no vitales, que pesa un 25 % menos que el PLA.</li>
+                    <li>Aprovechar los dos núcleos del ESP32.</li>
+                    <li>Optimizar el diseño en general.</li>
+                </ul>
             </article>
 
             <footer class="status-bar article-nav">
@@ -105,9 +158,9 @@
              data-tiempo y data-estado; data-areas = nombres de
              assets/img/skills/*.svg separados por espacios. Vacío = por rellenar. -->
         <aside class="window ficha-window" aria-label="Ficha técnica"
-               data-dificultad="" data-complejidad="" data-coste=""
-               data-tiempo="" data-estado=""
-               data-areas="">
+               data-dificultad="4" data-complejidad="4" data-coste="3"
+               data-tiempo="" data-estado="Subcampeón de Desafío Robot 2026"
+               data-areas="robotica diseno-3d electronica sensores programacion">
             <div class="title-bar">
                 <span class="title-bar-text">
                     <img src="../assets/img/icons/hoja.svg" alt="">
@@ -134,7 +187,7 @@
 
     </div>
 
-    <script src="../assets/js/articulo.js?v=2026121121364"></script>
-    <script src="../assets/js/menus.js?v=2026121121364"></script>
+    <script src="../assets/js/articulo.js?v=2026121200085"></script>
+    <script src="../assets/js/menus.js?v=2026121200085"></script>
 </body>
 </html>
