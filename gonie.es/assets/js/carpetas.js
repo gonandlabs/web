@@ -206,8 +206,7 @@
        Cada uno a su manera, solo mientras el ratón está encima:
        · Mi PC: la pantalla se enciende y escribe líneas.
        · Curriculum: el papel se balancea como si pasara páginas.
-       · Internet: el globo gira (un mapa que corre dentro de la esfera,
-         en CSS) y emite ondas de conexión.
+       · Internet: el globo se mece y emite ondas de conexión.
        · Papelera: se tambalea y recibe bolas de papel arrugado.
        · Contacto: el sobre se abre y salen cartas de dentro. Capas como en
          las carpetas: sobre abierto → carta → bolsillo delantero (::after). */
@@ -215,8 +214,7 @@
     const SOBRE = "assets/img/icons/correo.png";
     const SOBRE_ABIERTO = "assets/img/icons/sobre-abierto.svg";
     const BOLA = "assets/img/icons/bola-papel.svg";
-    [SOBRE_ABIERTO, "assets/img/icons/sobre-frente.svg", BOLA,
-        "assets/img/icons/mapa-globo.svg"].forEach((src) => { new Image().src = src; });
+    [SOBRE_ABIERTO, "assets/img/icons/sobre-frente.svg", BOLA].forEach((src) => { new Image().src = src; });
 
     const ANIMACIONES = {
         pcWindow: { clase: "icono-pc" },

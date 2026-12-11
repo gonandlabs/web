@@ -1491,44 +1491,24 @@ a.start-button {
     75%      { transform: rotate(6deg) skewY(3deg); }
 }
 
-/* Internet: el globo gira. Su esfera (9,2 → 37,28 del icono) se tapa con
-   un círculo por el que corre un mapa del mundo en bucle, con brillo y
-   sombra encima para que parezca redondo; y sale una onda de conexión */
-.icono-internet::before {
-    content: "";
-    position: absolute;
-    left: 31px;
-    top: 4px;
-    width: 27px;
-    height: 27px;
-    border-radius: 50%;
-    display: none;
-    pointer-events: none;
-    background:
-        radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.55) 0 3px, transparent 4px),
-        radial-gradient(circle, transparent 55%, rgba(0, 0, 0, 0.45) 100%),
-        url("../img/icons/mapa-globo.svg") 0 0 / 54px 27px repeat-x;
-    image-rendering: pixelated;
-    box-shadow: inset 0 0 0 1px #000000;
+/* Internet: el globo se mece y salen ondas desde su centro (25,16) */
+.icono-internet.animando > img:first-child {
+    animation: globo-mece 1.6s ease-in-out infinite;
 }
 
-.icono-internet.animando::before {
-    display: block;
-    animation: globo-gira 2.4s linear infinite;
+@keyframes globo-mece {
+    0%, 100% { transform: rotate(-7deg); }
+    50%      { transform: rotate(7deg); }
 }
 
-@keyframes globo-gira {
-    from { background-position: 0 0, 0 0, 0 0; }
-    to   { background-position: 0 0, 0 0, -54px 0; }
-}
-
+.icono-internet::before,
 .icono-internet::after {
     content: "";
     position: absolute;
-    left: 28px;
-    top: 1px;
-    width: 33px;
-    height: 33px;
+    left: 30px;
+    top: 2px;
+    width: 32px;
+    height: 32px;
     border: 2px solid #FFFFFF;
     border-radius: 50%;
     box-sizing: border-box;
@@ -1536,13 +1516,18 @@ a.start-button {
     pointer-events: none;
 }
 
+.icono-internet.animando::before,
 .icono-internet.animando::after {
     animation: onda 1.6s ease-out infinite;
 }
 
+.icono-internet.animando::after {
+    animation-delay: 0.8s;
+}
+
 @keyframes onda {
-    0%   { transform: scale(0.8); opacity: 0.9; }
-    100% { transform: scale(1.8); opacity: 0; }
+    0%   { transform: scale(0.6); opacity: 0.9; }
+    100% { transform: scale(1.9); opacity: 0; }
 }
 
 /* Papelera: se tambalea y le caen bolas de papel por arriba */
