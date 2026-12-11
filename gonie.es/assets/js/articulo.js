@@ -137,3 +137,78 @@ document.querySelectorAll(".ficha-window").forEach((ventana) => {
     areas.append(lista);
     ficha.append(areas);
 });
+
+
+/* ---------- Ficha técnica arrastrable ----------
+   Con sitio al lado del artículo (ventana con position: absolute) se puede
+   mover por la barra de título. La posición se recuerda en la sesión;
+   doble clic en la barra la devuelve a su sitio. */
+
+document.querySelectorAll(".ficha-window").forEach((ventana) => {
+    const barra = ventana.querySelector(".title-bar");
+    const escritorio = ventana.parentElement;
+    const clave = "gtl-ficha:" + location.pathname;
+    const suelta = () => getComputedStyle(ventana).position === "absolute";
+
+    function colocar(x, y) {
+        const zona = escritorio.getBoundingClientRect();
+        x = Math.min(Math.max(x, 60 - ventana.offsetWidth), zona.width - 60);
+        y = Math.min(Math.max(y, 0), zona.height - 60);
+        ventana.style.left = x + "px";
+        ventana.style.top = y + "px";
+        ventana.style.right = "auto";
+        return { x, y };
+    }
+
+    function restaurar() {
+        try {
+            const guardada = JSON.parse(sessionStorage.getItem(clave));
+            if (guardada && suelta()) colocar(guardada.x, guardada.y);
+        } catch (e) { /* posición guardada no válida: se ignora */ }
+    }
+    restaurar();
+
+    let moviendo = false;
+    let difX = 0;
+    let difY = 0;
+
+    barra.addEventListener("pointerdown", (e) => {
+        if (!suelta() || e.button !== 0) return;
+        moviendo = true;
+        const rect = ventana.getBoundingClientRect();
+        difX = e.clientX - rect.left;
+        difY = e.clientY - rect.top;
+        ventana.classList.add("arrastrando");
+        barra.setPointerCapture(e.pointerId);
+        e.preventDefault();
+    });
+
+    barra.addEventListener("pointermove", (e) => {
+        if (!moviendo) return;
+        const zona = escritorio.getBoundingClientRect();
+        colocar(e.clientX - zona.left - difX, e.clientY - zona.top - difY);
+    });
+
+    const soltar = () => {
+        if (!moviendo) return;
+        moviendo = false;
+        ventana.classList.remove("arrastrando");
+        sessionStorage.setItem(clave, JSON.stringify({
+            x: parseFloat(ventana.style.left), y: parseFloat(ventana.style.top),
+        }));
+    };
+    barra.addEventListener("pointerup", soltar);
+    barra.addEventListener("pointercancel", soltar);
+
+    // Doble clic: vuelve a su sitio junto al artículo
+    barra.addEventListener("dblclick", () => {
+        sessionStorage.removeItem(clave);
+        ventana.style.left = ventana.style.top = ventana.style.right = "";
+    });
+
+    // Si la ventana se estrecha y la ficha pasa debajo del artículo, quita la posición manual
+    window.matchMedia("(min-width: 1000px)").addEventListener("change", (m) => {
+        if (!m.matches) ventana.style.left = ventana.style.top = ventana.style.right = "";
+        else restaurar();
+    });
+});

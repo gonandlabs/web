@@ -6,7 +6,7 @@
     <title>Hiladora GTL V2 - GTL</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="../favicon.ico?v=2">
-    <link rel="stylesheet" href="../assets/css/style.css?v=2026121200177">
+    <link rel="stylesheet" href="../assets/css/style.css?v=2026121200298">
 </head>
 <body>
 
@@ -99,19 +99,84 @@
                 <p>Desde el panel de control se eligen los parámetros: primero la máquina busca el punto cero de la gantría, después se introduce la longitud del molde, el número de vueltas y el diámetro del cable. Con eso calcula cuántas vueltas caben por capa y cuántas capas hacen falta, y al pulsar un botón empieza a hilar sola.</p>
 
                 <h2>Materiales y componentes</h2>
+                <p>La máquina se divide en cuatro partes: la estructura metálica, la gantría, la rotatoria y la electrónica.</p>
+
+                <figure class="articulo-figura">
+                    <a href="../assets/img/proyectos/hiladora/maquina.jpg" target="_blank"><img src="../assets/img/proyectos/hiladora/maquina.jpg" alt="La Hiladora GTL V2 completa: bobina de cobre arriba, drivers, pantalla LCD y panel de botones" loading="lazy"></a>
+                    <figcaption>La máquina completa: la bobina de cobre arriba, la pantalla y el panel de cuatro botones delante.</figcaption>
+                </figure>
+
+                <h3>Estructura metálica</h3>
+                <p>Perfil de aluminio 2020 en forma de H: dos largueros de 200 mm unidos por un travesaño, con 120 mm de separación entre ellos.</p>
+                <div class="articulo-galeria dos contener">
+                    <figure><a href="../assets/img/proyectos/hiladora/estructura-plano.jpg" target="_blank"><img src="../assets/img/proyectos/hiladora/estructura-plano.jpg" alt="Plano de la estructura en H con sus medidas" loading="lazy"></a><figcaption>Medidas de la estructura.</figcaption></figure>
+                    <figure><a href="../assets/img/proyectos/hiladora/estructura-render.jpg" target="_blank"><img src="../assets/img/proyectos/hiladora/estructura-render.jpg" alt="Render de la estructura de aluminio 2020" loading="lazy"></a><figcaption>La H de perfil 2020.</figcaption></figure>
+                </div>
+
+                <h3>Gantría</h3>
+                <p>Es la que decide en qué punto de la rotatoria cae el hilo. Un motor NEMA 17 de 200 pasos por vuelta mueve un husillo, con una tuerca en la que va la aguja que guía el cobre. El husillo apoya en un rodamiento, y un final de carrera marca el punto cero.</p>
+                <figure class="articulo-figura">
+                    <a href="../assets/img/proyectos/hiladora/gantria.jpg" target="_blank"><img src="../assets/img/proyectos/hiladora/gantria.jpg" alt="Gantría con el final de carrera, el rodamiento, el husillo y el motor NEMA 17 señalados con círculos de colores" loading="lazy"></a>
+                    <figcaption>La gantría. <span class="marca amarillo"></span> Final de carrera, <span class="marca azul"></span> rodamiento, <span class="marca verde"></span> husillo y tuerca, <span class="marca rojo"></span> motor NEMA 17.</figcaption>
+                </figure>
+
+                <h3>Rotatoria</h3>
+                <p>Es la parte que gira. Tiene un plato de fabricación donde se atornilla el molde, un contador de vueltas y el soporte de un motor de corriente continua de mucho par, que modifiqué yo.</p>
+                <figure class="articulo-figura">
+                    <a href="../assets/img/proyectos/hiladora/rotatoria.jpg" target="_blank"><img src="../assets/img/proyectos/hiladora/rotatoria.jpg" alt="Rotatoria con el soporte del motor, el plato de fabricación y el contador de vueltas señalados" loading="lazy"></a>
+                    <figcaption>La rotatoria. <span class="marca naranja"></span> Soporte del motor, <span class="marca rojo"></span> plato de fabricación, <span class="marca azul"></span> contador de vueltas.</figcaption>
+                </figure>
+
+                <h3>Electrónica</h3>
+                <p>La controla un Arduino Nano Every, que lleva el proceso de hilado y la interfaz. Del resto se encargan estos componentes:</p>
                 <ul>
-                    <li><b>Estructura:</b> perfil de aluminio 2020.</li>
-                    <li><b>Gantría:</b> motor NEMA 17 de 200 pasos por vuelta, tornillo sin fin con una tuerca donde va la aguja que guía el hilo, rodamiento y un final de carrera para encontrar el punto cero.</li>
-                    <li><b>Rotatoria:</b> un plato de fabricación donde se atornilla el molde, un contador de vueltas y un motor de corriente continua de mucho par, modificado por mí.</li>
-                    <li><b>Electrónica:</b> un Arduino Nano que controla el proceso de hilado y la interfaz, con pantalla y cuatro pulsadores, más los drivers de los motores.</li>
-                    <li><b>Piezas impresas en 3D:</b> los moldes, las hojas y un adaptador para inductores pequeños.</li>
-                    <li><b>Alimentación:</b> de 12 a 24 V de continua.</li>
+                    <li>Un L298 mueve el motor DC de la rotatoria.</li>
+                    <li>Un STK672-080-E mueve el motor paso a paso de la gantría.</li>
+                    <li>La pantalla LCD de 20×4 (NHD-0420H1Z) va conectada por I²C a través de un expansor PCAL6408.</li>
+                    <li>Cuatro pulsadores con resistencias de 10 kΩ forman el panel de control.</li>
+                    <li>Un L7805 saca los 5 V para la lógica.</li>
                 </ul>
+                <p>Se alimenta con 12 a 24 V de continua; en el esquema, con 19,5 V.</p>
+                <figure class="articulo-figura ancha">
+                    <a href="../assets/img/proyectos/hiladora/esquematica.png" target="_blank"><img src="../assets/img/proyectos/hiladora/esquematica.png" alt="Esquemática de la Hiladora mod 25/26 hecha en KiCad" loading="lazy"></a>
+                    <figcaption>Esquemática en KiCad (pulsa para verla en grande).</figcaption>
+                </figure>
 
                 <h2>Diseño y fabricación</h2>
-                <p>El diseño prioriza que sea funcional, fácil de usar y fácil de mantener; en este prototipo la apariencia no era lo importante. El programa tiene unas 1600 líneas de código y es la parte de la que estoy más orgulloso. El menú tiene tres opciones: <b>Inicio</b> (empieza un hilado y pide los parámetros), <b>Config</b> (offset y margen de error de la máquina) y <b>Debug</b> (herramientas para diagnosticar problemas).</p>
+                <p>El diseño prioriza que sea funcional, fácil de usar y fácil de mantener; en este prototipo la apariencia no era lo importante. El programa tiene unas 1600 líneas de código y es la parte de la que estoy más orgulloso.</p>
+                <p>Al encenderla aparece el logo de GTL y un menú con tres opciones:</p>
+                <ul>
+                    <li><b>Inicio:</b> empieza un hilado y pide los parámetros.</li>
+                    <li><b>Config:</b> el offset y el margen de error de la máquina.</li>
+                    <li><b>Debug:</b> herramientas para diagnosticar problemas.</li>
+                </ul>
+                <p>Inicio y Config llevan primero la gantría al punto cero.</p>
+
+                <h3>El molde y la hoja</h3>
                 <p>La pieza clave es el <b>molde</b>: es macizo, tiene la forma del núcleo donde irá el inductor y puede ser redondo o cuadrado. Solo los agujeros de fijación son fijos (tornillos M3 en un cuadrado de 10,6 mm de lado); el resto lo decides tú. Eso hace la máquina bastante universal: sirve para inductores de entre 10 y 80 mm de diámetro, y para los menores de 12 mm hay un adaptador.</p>
-                <p>Sobre el molde va una <b>hoja</b> muy fina (0,4 mm en mi impresora), separada 0,4 mm de la pared y con un poco de grasa en medio. El cobre se enrolla sobre la hoja; al terminar se pone cinta adhesiva para que no se deshaga, se saca el conjunto, se separa el molde y el inductor queda listo para montarlo con su hoja.</p>
+                <div class="articulo-galeria contener">
+                    <figure><a href="../assets/img/proyectos/hiladora/molde.jpg" target="_blank"><img src="../assets/img/proyectos/hiladora/molde.jpg" alt="Ejemplo de molde cuadrado impreso en 3D sobre su disco" loading="lazy"></a><figcaption>Ejemplo de molde.</figcaption></figure>
+                    <figure><a href="../assets/img/proyectos/hiladora/molde-medidas.jpg" target="_blank"><img src="../assets/img/proyectos/hiladora/molde-medidas.jpg" alt="Plano del molde con los agujeros M3 a 10,6 mm" loading="lazy"></a><figcaption>Agujeros M3 a 10,6 mm; el tamaño lo eliges tú.</figcaption></figure>
+                    <figure><a href="../assets/img/proyectos/hiladora/plato-render.jpg" target="_blank"><img src="../assets/img/proyectos/hiladora/plato-render.jpg" alt="Render de la pieza de fijación con alojamientos para tuercas" loading="lazy"></a><figcaption>Pieza de fijación con alojamientos para las tuercas.</figcaption></figure>
+                    <figure><a href="../assets/img/proyectos/hiladora/hoja.jpg" target="_blank"><img src="../assets/img/proyectos/hiladora/hoja.jpg" alt="Hoja fina impresa en 3D con forma de carrete" loading="lazy"></a><figcaption>La hoja, sobre la que se enrolla el cobre.</figcaption></figure>
+                </div>
+                <p>Sobre el molde va una <b>hoja</b> muy fina (0,4 mm en mi impresora), separada 0,4 mm de la pared y con un poco de grasa en medio para poder sacarla después.</p>
+
+                <h3>Paso a paso</h3>
+                <ol>
+                    <li>Se enciende la máquina, se elige Inicio y se introducen los datos del inductor: longitud, vueltas y sección del cable.</li>
+                    <li>Cuando la pantalla dice «pulsa para continuar», se monta el conjunto hoja y molde lubricado en el plato de fabricación y se aprietan las tuercas con moderación.</li>
+                    <li>El hilo se pasa por debajo de la rotatoria y del molde, por uno de los agujeros de la rotatoria, y se fija en su tornillo.</li>
+                    <li>Se pulsa cualquier botón y la máquina hila las vueltas pedidas.</li>
+                    <li>Al terminar se quitan las tuercas, se corta el cable, se pone cinta adhesiva sobre el bobinado para que no se deshaga y se saca el conjunto.</li>
+                    <li>Se separa con cuidado el molde de la hoja, y el inductor queda listo para montarlo con su hoja.</li>
+                </ol>
+                <div class="articulo-galeria contener">
+                    <figure><a href="../assets/img/proyectos/hiladora/molde-montado.jpg" target="_blank"><img src="../assets/img/proyectos/hiladora/molde-montado.jpg" alt="Molde y hoja montados en el plato de fabricación" loading="lazy"></a><figcaption>Molde y hoja montados en el plato.</figcaption></figure>
+                    <figure><a href="../assets/img/proyectos/hiladora/hilo-fijado.jpg" target="_blank"><img src="../assets/img/proyectos/hiladora/hilo-fijado.jpg" alt="El hilo de cobre fijado al tornillo de la rotatoria" loading="lazy"></a><figcaption>El hilo fijado al tornillo de la rotatoria.</figcaption></figure>
+                    <figure><a href="../assets/img/proyectos/hiladora/hilando.jpg" target="_blank"><img src="../assets/img/proyectos/hiladora/hilando.jpg" alt="La máquina bobinando cobre sobre la hoja" loading="lazy"></a><figcaption>Hilando.</figcaption></figure>
+                    <figure><a href="../assets/img/proyectos/hiladora/inductor.jpg" target="_blank"><img src="../assets/img/proyectos/hiladora/inductor.jpg" alt="Inductores terminados, sujetos con cinta adhesiva" loading="lazy"></a><figcaption>Inductores terminados, con su cinta.</figcaption></figure>
+                </div>
 
                 <h2>Problemas y soluciones</h2>
                 <p>Los moldes son lo más versátil de la máquina, pero también lo más pesado: son un poco complicados de fabricar y de poner y quitar. Para poder sacar el bobinado sin romperlo se usa la hoja lubricada entre el molde y el cobre. A cambio, el inductor queda separado del núcleo alrededor de 1 mm, lo que sacrifica entre un 5 y un 20 % de eficiencia.</p>
@@ -119,6 +184,7 @@
 
                 <h2>Resultado</h2>
                 <p>La máquina funciona: le pides, por ejemplo, 2000 vueltas sobre un molde de 16 mm y las hila sola mientras miras. Casi no necesita mantenimiento: cambiar la grasa de la gantría cada un par de años y apretar alguna tuerca de vez en cuando. Le he dedicado desde noviembre, entre exámenes finales, y estoy muy contento con cómo ha quedado.</p>
+                <p>La documentación completa (planos, manual de uso y mantenimiento) está en <a href="https://docs.google.com/document/d/1yqSV7I2MqN6XyGtc_D0YkERo5mSdXuvK6SCSqtdRE3Y/edit?usp=sharing" target="_blank" rel="noopener">este documento</a>.</p>
 
                 <h2>Próximos pasos</h2>
                 <ul>
@@ -169,7 +235,7 @@
 
     </div>
 
-    <script src="../assets/js/articulo.js?v=2026121200177"></script>
-    <script src="../assets/js/menus.js?v=2026121200177"></script>
+    <script src="../assets/js/articulo.js?v=2026121200298"></script>
+    <script src="../assets/js/menus.js?v=2026121200298"></script>
 </body>
 </html>

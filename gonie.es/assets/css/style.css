@@ -876,12 +876,13 @@ button:focus-visible {
     }
 }
 
-/* Con sitio de sobra: la ficha a la derecha y el artículo a su izquierda */
+/* Con sitio de sobra: la ficha pegada a la derecha del artículo (10 px de hueco).
+   Se puede arrastrar por su barra de título (articulo.js). */
 @media (min-width: 1000px) {
     .window.ficha-window {
         position: absolute;
         top: 16px;
-        right: 10px;
+        right: calc(max(250px, 50% - 390px) - 240px);
         left: auto;
         width: 230px;
         margin: 0;
@@ -1991,4 +1992,78 @@ a.start-button {
     margin-top: 3px;
     font-size: 11px;
     line-height: 1.3;
+}
+
+/* Figuras sueltas dentro de los artículos */
+.articulo h3 {
+    margin: 12px 0 4px;
+    font-size: 13px;
+}
+
+.articulo-figura {
+    margin: 10px auto;
+    max-width: 460px;
+    text-align: center;
+}
+
+.articulo-figura.ancha {
+    max-width: 100%;
+}
+
+.articulo-figura img {
+    display: block;
+    max-width: 100%;
+    max-height: 380px;
+    margin: 0 auto;
+    border: 2px solid;
+    border-color: var(--gris-oscuro) #fff #fff var(--gris-oscuro);
+    background: #fff;
+}
+
+.articulo-figura.ancha img {
+    max-height: none;
+    width: 100%;
+}
+
+.articulo-figura figcaption {
+    margin-top: 4px;
+    font-size: 11px;
+}
+
+/* Galerías con planos: la imagen entera, sin recortar */
+.articulo-galeria.contener img {
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background: #fff;
+}
+
+.articulo-galeria.dos {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+/* Cuadradito de color para explicar los círculos de las fotos */
+.marca {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin: 0 1px 0 4px;
+    border: 1px solid #000;
+    vertical-align: -1px;
+}
+
+.marca.amarillo { background: #FFE000; }
+.marca.azul     { background: #2040E0; }
+.marca.verde    { background: #10B030; }
+.marca.rojo     { background: #E01010; }
+.marca.naranja  { background: #FFA500; }
+
+/* La ficha, mientras se arrastra, por encima del artículo */
+@media (min-width: 1000px) {
+    .ficha-window .title-bar { cursor: grab; touch-action: none; }
+    .ficha-window.arrastrando { z-index: 50; }
+    .ficha-window.arrastrando .title-bar { cursor: grabbing; }
+}
+
+@media (max-width: 999px) {
+    .ficha-window .title-bar { cursor: default; }
 }
