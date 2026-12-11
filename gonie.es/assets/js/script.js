@@ -278,6 +278,7 @@ function apagar() {
     pantalla.innerHTML = '<pre class="arranque-texto"></pre>';
     const texto = pantalla.firstChild;
     document.body.append(pantalla);
+    window.sonidoGTL?.tocar("despedida");
 
     const lineas = [
         'Guardando proyectos ........ <span class="ok">OK</span>',
@@ -293,8 +294,9 @@ function apagar() {
     function volver() {
         temporizadores.forEach(clearTimeout);
         document.removeEventListener("keydown", volver);
+        window.sonidoGTL?.tocar("bienvenida");
         pantalla.classList.add("fuera");
-        setTimeout(() => pantalla.remove(), 250);
+        setTimeout(() => pantalla.remove(), 560);
     }
     // Se escucha un instante después para que el propio clic no la cierre
     setTimeout(() => {
@@ -508,11 +510,12 @@ animar("Greeting");
         terminado = true;
         temporizadores.forEach(clearTimeout);
         try { sessionStorage.setItem("gtl-arranque", "1"); } catch (e) {}
+        window.sonidoGTL?.tocar("bienvenida");
         pantalla.classList.add("fuera");
         setTimeout(() => {
             raiz.classList.remove("con-arranque");
             pantalla.remove();
-        }, 250);
+        }, 560);
         document.removeEventListener("keydown", terminar);
     }
 

@@ -1627,17 +1627,42 @@ a.start-button {
     position: fixed;
     inset: 0;
     z-index: 100000;
-    background: #000;
+    background: #000 repeating-linear-gradient(to bottom, rgba(255,255,255,.035) 0 1px, transparent 1px 3px);
     color: #C0C0C0;
     padding: 24px 28px;
     cursor: pointer;
-    transition: opacity .25s ease;
 }
 
 /* Seguro: si el script no llega a cargar, se oculta sola a los 6 s */
 .con-arranque .arranque { animation: arranque-seguro 0s 6s forwards; }
 
-.arranque.fuera { opacity: 0; }
+/* Salida tipo monitor CRT: la pantalla negra se recoge de arriba abajo
+   y una línea brillante de barrido va destapando el escritorio */
+.arranque.fuera {
+    animation: crt-barrido .55s linear forwards;
+    pointer-events: none;
+}
+
+.arranque.fuera::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(to bottom, rgba(180,220,255,.9), rgba(255,255,255,.35));
+    box-shadow: 0 0 14px 4px rgba(150,200,255,.55);
+    animation: crt-linea .55s linear forwards;
+}
+
+@keyframes crt-barrido {
+    from { clip-path: inset(0 0 0 0); }
+    to   { clip-path: inset(100% 0 0 0); }
+}
+
+@keyframes crt-linea {
+    from { top: 0; }
+    to   { top: calc(100% - 6px); }
+}
 
 .arranque-texto {
     margin: 0;
