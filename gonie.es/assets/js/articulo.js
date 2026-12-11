@@ -22,3 +22,21 @@ function actualizarReloj() {
 
 actualizarReloj();
 setInterval(actualizarReloj, 1000);
+
+
+/* ---------- Iconos del escritorio ----------
+   Doble clic (o un toque, o Enter) vuelve al escritorio con esa ventana abierta. */
+
+document.querySelectorAll(".desktop-icon[data-href]").forEach((icono) => {
+    const ir = () => { window.location.href = icono.dataset.href; };
+    icono.addEventListener("dblclick", ir);
+    icono.addEventListener("pointerup", (e) => {
+        if (e.pointerType === "touch") ir();
+    });
+    icono.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            ir();
+        }
+    });
+});

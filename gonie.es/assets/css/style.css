@@ -811,6 +811,11 @@ button:focus-visible {
    Páginas de artículo de proyecto (proyectos/*.html)
    ========================================================= */
 
+/* Sin esto el margen de la ventana "se sale" del escritorio y desplaza los iconos */
+.desktop:has(> .article-window) {
+    display: flow-root;
+}
+
 .window.article-window {
     position: relative;
     top: auto;
@@ -864,7 +869,12 @@ a.start-button {
 @media (max-width: 600px) {
     .window.article-window {
         width: calc(100% - 12px);
-        margin-top: 6px;
+        margin-top: 116px;
+    }
+
+    /* Hueco para la fila de iconos de arriba */
+    .article-window .articulo {
+        max-height: calc(100vh - var(--taskbar-alto) - 220px);
     }
 }
 

@@ -408,6 +408,10 @@ if (window.matchMedia("(min-width: 601px)").matches) {
 }
 abrir(document.getElementById("mainWindow"));
 
+// index.html#idVentana (desde los iconos de los artículos): abre esa ventana encima
+const ventanaPedida = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+if (ventanaPedida && ventanaPedida.classList.contains("window")) abrir(ventanaPedida);
+
 
 /* ---------- Asistente de consejos: Clippy ---------- */
 
