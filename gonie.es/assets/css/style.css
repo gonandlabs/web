@@ -1747,3 +1747,41 @@ a.start-button {
     border-top: 1px solid var(--gris-oscuro);
     border-bottom: 1px solid white;
 }
+
+
+/* =========================================================
+   FONDOS DE ESCRITORIO (menú de clic derecho, escritorio.js)
+   ========================================================= */
+.desktop.fondo-teal  { background-image: none; background-color: #008080; }
+.desktop.fondo-azul  { background-image: none; background-color: var(--escritorio); }
+.desktop.fondo-plano {
+    background-color: #0B3D91;
+    background-image:
+        linear-gradient(rgba(255,255,255,.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.3) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px);
+    background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+    background-position: -1px -1px;
+    background-repeat: repeat;
+}
+
+/* Rótulo dentro del menú ("Fondo de escritorio") */
+.menu-escritorio-titulo {
+    padding: 3px 10px 1px 20px;
+    color: var(--gris-oscuro);
+    font-weight: bold;
+    font-size: 11px;
+}
+
+/* =========================================================
+   SALVAPANTALLAS (escritorio.js)
+   ========================================================= */
+.salvapantallas {
+    position: fixed;
+    inset: 0;
+    z-index: 100001;
+    width: 100%;
+    height: 100%;
+    cursor: none;
+}

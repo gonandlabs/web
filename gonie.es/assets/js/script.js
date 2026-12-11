@@ -313,7 +313,6 @@ function apagar() {
     pantalla.innerHTML = '<pre class="arranque-texto"></pre>';
     const texto = pantalla.firstChild;
     document.body.append(pantalla);
-    window.sonidoGTL?.tocar("despedida");
 
     const lineas = [
         'Guardando proyectos ........ <span class="ok">OK</span>',
@@ -329,7 +328,6 @@ function apagar() {
     function volver() {
         temporizadores.forEach(clearTimeout);
         document.removeEventListener("keydown", volver);
-        window.sonidoGTL?.tocar("bienvenida");
         barridoCRT(pantalla, () => pantalla.remove());
     }
     // Se escucha un instante después para que el propio clic no la cierre
@@ -385,6 +383,8 @@ function actualizarReloj() {
         minute: "2-digit",
     });
     reloj.textContent = `${fecha}  ${hora}`;
+    // Al pasar el ratón: la fecha completa ("jueves, 11 de diciembre de 2026")
+    reloj.title = ahora.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 }
 
 actualizarReloj();
@@ -419,6 +419,7 @@ const CONSEJOS = [
     "Mi Curriculum está a la derecha; su icono, debajo de Contacto.",
     "En «Contacto» (el sobre) tienes mis datos para escribirme.",
     "Pulsa el botón Start para ir a cualquier ventana desde el menú Inicio.",
+    "Haz clic derecho en el fondo del escritorio para cambiar el fondo de pantalla.",
 ];
 
 // Reacción a cada ventana al abrirla: animación + consejo
@@ -544,7 +545,6 @@ animar("Greeting");
         terminado = true;
         temporizadores.forEach(clearTimeout);
         try { sessionStorage.setItem("gtl-arranque", "1"); } catch (e) {}
-        window.sonidoGTL?.tocar("bienvenida");
         barridoCRT(pantalla, () => {
             raiz.classList.remove("con-arranque");
             pantalla.remove();
