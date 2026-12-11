@@ -2067,3 +2067,17 @@ a.start-button {
 @media (max-width: 999px) {
     .ficha-window .title-bar { cursor: default; }
 }
+
+/* Ficha: puntos de un rango ("3-4") a medio encender e importe del coste */
+.ficha-medidor img.rango {
+    opacity: 0.45;
+}
+
+.ficha-valor:has(.ficha-euros) {
+    flex-wrap: wrap;
+}
+
+.ficha-euros {
+    flex-basis: 100%;
+    font-weight: bold;
+}
