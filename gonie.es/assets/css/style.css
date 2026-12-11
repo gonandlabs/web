@@ -830,6 +830,23 @@ button:focus-visible {
     margin: 12px auto 4px;
 }
 
+.articulo-video {
+    display: block;
+    width: 100%;
+    max-width: 568px;
+    aspect-ratio: 16 / 9;
+    margin: 12px auto 4px;
+    border: 2px solid;
+    border-color: var(--gris-oscuro) #fff #fff var(--gris-oscuro);
+    background: #000;
+}
+
+.articulo-pie {
+    text-align: center;
+    font-size: 12px;
+    margin-top: 0;
+}
+
 .article-nav {
     display: flex;
     justify-content: space-between;

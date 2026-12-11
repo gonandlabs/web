@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hiladora - GTL</title>
+    <title>Hiladora GTL V2 - GTL</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="../favicon.ico?v=2">
-    <link rel="stylesheet" href="../assets/css/style.css?v=2026121119268">
+    <link rel="stylesheet" href="../assets/css/style.css?v=2026121120571">
 </head>
 <body>
 
     <div class="desktop">
 
-        <!-- ARTÍCULO DEL PROYECTO (en construcción) -->
+        <!-- ARTÍCULO DEL PROYECTO -->
         <div class="window article-window active">
 
             <div class="title-bar">
@@ -32,44 +32,52 @@
                 <span>Ay<u>u</u>da</span>
             </nav>
 
-            <!-- ARTÍCULO: los huecos amarillos (class="pendiente") están por escribir.
-                 Para poner una foto: guárdala en assets/img/proyectos/hiladora/ y cambia
-                 el <div class="photo-placeholder ..."> por
-                 <img class="articulo-foto" src="../assets/img/proyectos/hiladora/foto.jpg" alt="..."> -->
             <article class="content cv articulo">
                 <header class="cv-header">
-                    <h1>Hiladora</h1>
-                    <p class="cv-subtitle"><span class="pendiente">Una línea que resuma el proyecto (qué es y para qué sirve).</span></p>
+                    <h1>Hiladora GTL V2</h1>
+                    <p class="cv-subtitle">Una máquina casera para bobinar inductores: tú le dices cuántas vueltas y ella hila el cobre por ti.</p>
                 </header>
 
-                <div class="photo-placeholder articulo-foto pendiente">Foto principal de la hiladora</div>
+                <iframe class="articulo-video" src="https://www.youtube-nocookie.com/embed/Iura1YJ3_aM" title="Haciendo una máquina casera para fabricar inductores" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <p class="articulo-pie">Vídeo del proyecto en mi canal de YouTube.</p>
 
                 <h2>¿Qué es?</h2>
-                <p class="pendiente">Qué hace la máquina, de dónde salió la idea y qué problema resuelve.</p>
+                <p>La hiladora es una máquina para hilar (bobinar) inductores pequeños. Agiliza el trabajo más tedioso del taller y deja un bobinado más ordenado y regular que el que se consigue a mano.</p>
+                <p>La idea surgió en clase: estaba aburrido enrollando cobre a mano en el núcleo de un transformador y, rondando la vuelta mil, me acordé de un proyecto que hice nada más tener mi primera impresora 3D, una máquina que se dedicaba a hilar hilos. Mis compañeros, que ya estaban hartos de verme hilar cobre durante cuatro horas, me dijeron que estaría guay hacerla en serio. Cuatro meses después, aquí está.</p>
 
                 <h2>Cómo funciona</h2>
-                <p class="pendiente">El principio de funcionamiento: cómo entra la fibra, cómo se tuerce y cómo se enrolla el hilo.</p>
+                <p>En el fondo es muy sencillo: una pieza gira con el molde del inductor y una gantría mueve el hilo de cobre de un lado a otro para decidir en qué punto del molde cae cada vuelta. Así las vueltas quedan una al lado de otra, capa a capa.</p>
+                <p>Desde el panel de control se eligen los parámetros: primero la máquina busca el punto cero de la gantría, después se introduce la longitud del molde, el número de vueltas y el diámetro del cable. Con eso calcula cuántas vueltas caben por capa y cuántas capas hacen falta, y al pulsar un botón empieza a hilar sola.</p>
 
                 <h2>Materiales y componentes</h2>
                 <ul>
-                    <li class="pendiente">Estructura: …</li>
-                    <li class="pendiente">Motor(es): …</li>
-                    <li class="pendiente">Electrónica / control: …</li>
-                    <li class="pendiente">Piezas impresas en 3D: …</li>
+                    <li><b>Estructura:</b> perfil de aluminio 2020.</li>
+                    <li><b>Gantría:</b> motor NEMA 17 de 200 pasos por vuelta, tornillo sin fin con una tuerca donde va la aguja que guía el hilo, rodamiento y un final de carrera para encontrar el punto cero.</li>
+                    <li><b>Rotatoria:</b> un plato de fabricación donde se atornilla el molde, un contador de vueltas y un motor de corriente continua de mucho par, modificado por mí.</li>
+                    <li><b>Electrónica:</b> un Arduino Nano que controla el proceso de hilado y la interfaz, con pantalla y cuatro pulsadores, más los drivers de los motores.</li>
+                    <li><b>Piezas impresas en 3D:</b> los moldes, las hojas y un adaptador para inductores pequeños.</li>
+                    <li><b>Alimentación:</b> de 12 a 24 V de continua.</li>
                 </ul>
 
                 <h2>Diseño y fabricación</h2>
-                <p class="pendiente">Cómo la diseñaste (programas, prototipos) y cómo la construiste.</p>
+                <p>El diseño prioriza que sea funcional, fácil de usar y fácil de mantener; en este prototipo la apariencia no era lo importante. El programa tiene unas 1600 líneas de código y es la parte de la que estoy más orgulloso. El menú tiene tres opciones: <b>Inicio</b> (empieza un hilado y pide los parámetros), <b>Config</b> (offset y margen de error de la máquina) y <b>Debug</b> (herramientas para diagnosticar problemas).</p>
+                <p>La pieza clave es el <b>molde</b>: es macizo, tiene la forma del núcleo donde irá el inductor y puede ser redondo o cuadrado. Solo los agujeros de fijación son fijos (tornillos M3 en un cuadrado de 10,6 mm de lado); el resto lo decides tú. Eso hace la máquina bastante universal: sirve para inductores de entre 10 y 80 mm de diámetro, y para los menores de 12 mm hay un adaptador.</p>
+                <p>Sobre el molde va una <b>hoja</b> muy fina (0,4 mm en mi impresora), separada 0,4 mm de la pared y con un poco de grasa en medio. El cobre se enrolla sobre la hoja; al terminar se pone cinta adhesiva para que no se deshaga, se saca el conjunto, se separa el molde y el inductor queda listo para montarlo con su hoja.</p>
 
                 <h2>Problemas y soluciones</h2>
-                <p class="pendiente">Lo que no salió a la primera y cómo lo arreglaste.</p>
+                <p>Los moldes son lo más versátil de la máquina, pero también lo más pesado: son un poco complicados de fabricar y de poner y quitar. Para poder sacar el bobinado sin romperlo se usa la hoja lubricada entre el molde y el cobre. A cambio, el inductor queda separado del núcleo alrededor de 1 mm, lo que sacrifica entre un 5 y un 20 % de eficiencia.</p>
+                <p>Y una lección práctica: en la demostración del vídeo me quedé sin cobre a mitad de hilado sin darme cuenta.</p>
 
                 <h2>Resultado</h2>
-                <p class="pendiente">Cómo funciona ahora: velocidad, calidad del hilo, lo que más te gusta.</p>
+                <p>La máquina funciona: le pides, por ejemplo, 2000 vueltas sobre un molde de 16 mm y las hila sola mientras miras. Casi no necesita mantenimiento: cambiar la grasa de la gantría cada un par de años y apretar alguna tuerca de vez en cuando. Le he dedicado desde noviembre, entre exámenes finales, y estoy muy contento con cómo ha quedado.</p>
 
                 <h2>Próximos pasos</h2>
-                <p class="pendiente">Mejoras que te gustaría hacerle.</p>
+                <ul>
+                    <li>Añadir un contador de vueltas visible para saber cuántas lleva hechas.</li>
+                    <li>Hacer los moldes más fáciles de fabricar, poner y quitar.</li>
+                </ul>
             </article>
+
 
             <footer class="status-bar article-nav">
                 <a href="cachibaches.html">◄ Cachibaches</a>
@@ -95,7 +103,7 @@
 
     </div>
 
-    <script src="../assets/js/articulo.js?v=2026121119268"></script>
-    <script src="../assets/js/menus.js?v=2026121119268"></script>
+    <script src="../assets/js/articulo.js?v=2026121120571"></script>
+    <script src="../assets/js/menus.js?v=2026121120571"></script>
 </body>
 </html>
