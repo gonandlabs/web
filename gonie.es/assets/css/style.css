@@ -2172,3 +2172,8 @@ a.start-button {
     font-size: 11px;
     color: #404040;
 }
+
+/* Icono de cada medio junto a su noticia, como en los Favoritos de Internet Explorer */
+.prensa-lista li { display: grid; grid-template-columns: 16px 1fr; column-gap: 6px; align-items: start; }
+.prensa-lista .prensa-icono { grid-row: 1 / span 2; width: 16px; height: 16px; margin-top: 1px; }
+.prensa-lista li a, .prensa-lista li span { grid-column: 2; }
