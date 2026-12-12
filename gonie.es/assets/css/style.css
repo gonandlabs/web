@@ -2139,3 +2139,36 @@ a.start-button {
 }
 
 
+
+/* Ventana «En la prensa» (artículos): lista de noticias con enlace */
+.premio.prensa {
+    text-align: left;
+}
+
+.prensa-lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.prensa-lista li {
+    padding: 6px 8px;
+    background: #fff;
+    box-shadow: var(--campo);
+}
+
+.prensa-lista a {
+    display: block;
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+.prensa-lista span {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: #404040;
+}
