@@ -154,8 +154,9 @@ document.querySelectorAll(".ficha-window").forEach((ventana) => {
 // Las ventanas del premio (si las hay) van apiladas debajo de la ficha,
 // cada una debajo de la anterior, mientras no se muevan a mano.
 // Las que llevan data-lado="izquierda" van a la izquierda del artículo, más grandes:
-// al lado de los iconos del escritorio si caben, si no debajo de ellos.
-function colocarIzquierda(premio) {
+// al lado de los iconos del escritorio si caben, si no debajo de ellos; si hay
+// varias, cada una debajo de la anterior.
+function colocarIzquierda(premio, debajoDe) {
     const articulo = document.querySelector(".article-window");
     if (!articulo) return false;
     const borde = articulo.offsetLeft;
@@ -179,6 +180,7 @@ function colocarIzquierda(premio) {
     } else {
         return false;
     }
+    if (debajoDe) y = debajoDe.offsetTop + debajoDe.offsetHeight + 10;
     premio.style.width = ancho + "px";
     premio.style.left = x + "px";
     premio.style.top = y + "px";
@@ -190,13 +192,15 @@ function colocarPremio() {
     let anterior = document.querySelector(".ficha-window");
     let fondo = 0;
     let alguna = null;
+    let izquierdaAnterior = null;
     document.querySelectorAll(".premio-window").forEach((premio) => {
         const absoluta = getComputedStyle(premio).position === "absolute";
         alguna = premio;
         if (premio.dataset.lado === "izquierda") {
             if (!premio.dataset.movida) {
                 premio.style.width = premio.style.left = premio.style.right = premio.style.top = "";
-                if (absoluta && colocarIzquierda(premio)) {
+                if (absoluta && colocarIzquierda(premio, izquierdaAnterior)) {
+                    izquierdaAnterior = premio;
                     fondo = Math.max(fondo, premio.offsetTop + premio.offsetHeight);
                     return;
                 }
