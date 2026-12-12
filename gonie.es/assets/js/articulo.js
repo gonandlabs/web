@@ -168,8 +168,9 @@ function colocarIzquierda(premio) {
     const alLado = borde - 10 - (iconosDer + 10);
     let ancho, x, y;
     if (alLado >= 300) {
-        ancho = Math.min(440, alLado);
-        x = borde - 10 - ancho;
+        ancho = Math.min(440, alLado - 30);
+        // Centrada en el hueco entre los iconos y el artículo
+        x = iconosDer + 10 + Math.round((alLado - ancho) / 2);
         y = 16;
     } else if (borde - 20 >= 260) {
         ancho = Math.min(440, borde - 20);
