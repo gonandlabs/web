@@ -2132,3 +2132,15 @@ a.start-button {
 }
 
 
+
+/* Botón «Guardar contacto» (vCard) de la ventana Contacto */
+.contacto-descarga {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 6px;
+}
+
+.contacto-descarga .boton-95 {
+    color: black;
+    text-decoration: none;
+}

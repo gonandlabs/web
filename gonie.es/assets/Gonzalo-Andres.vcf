@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Andrés;Gonzalo;;;
+FN:Gonzalo Andrés
+ORG:GTL - Gon Technical Laboratories
+TITLE:Electrónica · Robótica · Maker
+EMAIL;TYPE=INTERNET:gonandlabs@gmail.com
+TEL;TYPE=CELL:+34640305736
+URL:https://gonlabs.es
+X-SOCIALPROFILE;TYPE=github:https://github.com/gonandlabs
+END:VCARD
