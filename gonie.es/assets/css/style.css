@@ -1405,10 +1405,17 @@ a.start-button {
 /* Ventana «Descargar Curriculum»: icono, nombre del archivo y botón en fila */
 .content.descarga {
     display: flex;
-    align-items: center;
-    gap: 10px;
+    flex-direction: column;
+    gap: 8px;
     min-height: 0;
     padding: 10px 12px;
+}
+
+/* Cada archivo: icono, nombre y botón en fila */
+.descarga-fila {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 .descarga-icono {
@@ -2132,15 +2139,3 @@ a.start-button {
 }
 
 
-
-/* Botón «Tarjeta de presentación» de la ventana Contacto */
-.contacto-descarga {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 6px;
-}
-
-.contacto-descarga .boton-95 {
-    color: black;
-    text-decoration: none;
-}
