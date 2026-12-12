@@ -184,7 +184,7 @@ function colocarIzquierda(premio, debajoDe) {
     } else {
         return false;
     }
-    if (debajoDe) y = debajoDe.offsetTop + debajoDe.offsetHeight + 10;
+    if (debajoDe) y = debajoDe.offsetTop + debajoDe.offsetHeight + 10 + (Number(premio.dataset.separacion) || 0);
     premio.style.width = ancho + "px";
     premio.style.left = x + "px";
     premio.style.top = y + "px";
