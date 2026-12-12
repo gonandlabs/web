@@ -151,28 +151,47 @@ document.querySelectorAll(".ficha-window").forEach((ventana) => {
    mover por la barra de título. La posición se recuerda en la sesión;
    doble clic en la barra la devuelve a su sitio. */
 
-// La ventana del premio (si la hay) va debajo de la ficha mientras no se mueva a mano
+// Las ventanas del premio (si las hay) van apiladas debajo de la ficha,
+// cada una debajo de la anterior, mientras no se muevan a mano
 function colocarPremio() {
-    const premio = document.querySelector(".premio-window");
-    const ficha = document.querySelector(".ficha-window");
-    if (!premio || premio.dataset.movida) return;
-    if (!ficha || getComputedStyle(premio).position !== "absolute") {
-        premio.style.top = "";
-        return;
+    let anterior = document.querySelector(".ficha-window");
+    document.querySelectorAll(".premio-window").forEach((premio) => {
+        if (!premio.dataset.movida) {
+            premio.style.top = anterior && getComputedStyle(premio).position === "absolute"
+                ? (anterior.offsetTop + anterior.offsetHeight + 10) + "px"
+                : "";
+        }
+        anterior = premio;
+    });
+
+    // Hueco invisible bajo la última ventana: al desplazar el escritorio, la barra
+    // de tareas no la tapa (el margen de un elemento absoluto no cuenta para el scroll)
+    const ultima = anterior;
+    if (!ultima || !ultima.classList.contains("premio-window")) return;
+    let hueco = document.querySelector(".premio-hueco");
+    if (!hueco) {
+        hueco = document.createElement("div");
+        hueco.className = "premio-hueco";
+        hueco.setAttribute("aria-hidden", "true");
+        hueco.style.cssText = "position:absolute;left:0;width:1px;pointer-events:none;visibility:hidden";
+        ultima.parentElement.append(hueco);
     }
-    premio.style.top = (ficha.offsetTop + ficha.offsetHeight + 10) + "px";
+    const absoluta = getComputedStyle(ultima).position === "absolute";
+    hueco.style.display = absoluta ? "" : "none";
+    hueco.style.top = (ultima.offsetTop + ultima.offsetHeight) + "px";
+    hueco.style.height = "48px";
 }
 if (window.ResizeObserver && document.querySelector(".premio-window")) {
-    const ficha = document.querySelector(".ficha-window");
-    if (ficha) new ResizeObserver(colocarPremio).observe(ficha);
+    const observador = new ResizeObserver(colocarPremio);
+    document.querySelectorAll(".ficha-window, .premio-window").forEach((v) => observador.observe(v));
 }
 window.addEventListener("resize", colocarPremio);
 colocarPremio();
 
-document.querySelectorAll(".ficha-window, .premio-window").forEach((ventana) => {
+document.querySelectorAll(".ficha-window, .premio-window").forEach((ventana, i) => {
     const barra = ventana.querySelector(".title-bar");
     const escritorio = ventana.parentElement;
-    const clave = (ventana.classList.contains("premio-window") ? "gtl-premio:" : "gtl-ficha:") + location.pathname;
+    const clave = (ventana.classList.contains("premio-window") ? `gtl-premio${i}:` : "gtl-ficha:") + location.pathname;
     const suelta = () => getComputedStyle(ventana).position === "absolute";
 
     function colocar(x, y) {
