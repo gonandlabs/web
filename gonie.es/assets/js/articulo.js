@@ -146,51 +146,6 @@ document.querySelectorAll(".ficha-window").forEach((ventana) => {
 });
 
 
-/* ---------- Ventana «Siguiente artículo» ----------
-   Se crea sola a partir del enlace ► de la barra de abajo del artículo.
-   Animación de «copiando archivos» de Win95: una hoja vuela de una carpeta
-   a otra y la barra de progreso se llena. Va en la columna de la ficha
-   (colocarPremio) y se puede cerrar con la ×. */
-
-(() => {
-    const enlace = [...document.querySelectorAll(".article-nav a")].find((a) => a.textContent.includes("►"));
-    const escritorio = document.querySelector(".article-window")?.parentElement;
-    if (!enlace || !escritorio || sessionStorage.getItem("gtl-siguiente-cerrada")) return;
-
-    const titulo = enlace.textContent.replace("►", "").trim();
-    const ventana = elemento("aside", "window premio-window siguiente-window");
-    ventana.setAttribute("aria-label", "Siguiente artículo");
-    ventana.innerHTML = `
-        <div class="title-bar">
-            <span class="title-bar-text"><img src="../assets/img/icons/carpeta_abierta.ico" alt="">Siguiente artículo</span>
-            <div class="window-buttons"><button class="btn-close" type="button" title="Cerrar">×</button></div>
-        </div>
-        <div class="siguiente">
-            <div class="siguiente-animacion" aria-hidden="true">
-                <img class="siguiente-carpeta" src="../assets/img/icons/carpeta_abierta.ico" alt="">
-                <img class="siguiente-hoja" src="../assets/img/icons/hoja.svg" alt="">
-                <img class="siguiente-carpeta" src="../assets/img/icons/carpeta.ico" alt="">
-            </div>
-            <p class="siguiente-texto">Abriendo <b></b>…</p>
-            <div class="progress siguiente-progreso" aria-hidden="true"><div></div></div>
-            <div class="siguiente-botones"><a class="boton-95" href=""></a></div>
-        </div>`;
-    ventana.querySelector(".siguiente-texto b").textContent = titulo;
-    const boton = ventana.querySelector(".siguiente-botones a");
-    boton.href = enlace.getAttribute("href");
-    boton.textContent = "Abrir ►";
-    boton.title = titulo;
-    ventana.querySelector(".btn-close").addEventListener("click", () => {
-        ventana.remove();
-        document.querySelector(".premio-hueco")?.remove();
-        sessionStorage.setItem("gtl-siguiente-cerrada", "1");
-        if (typeof colocarPremio === "function") colocarPremio();
-    });
-    const ultima = [...escritorio.querySelectorAll(":scope > .ficha-window, :scope > .premio-window")].pop();
-    if (ultima) ultima.after(ventana);
-    else document.querySelector(".article-window").after(ventana);
-})();
-
 
 /* ---------- Ficha técnica arrastrable ----------
    Con sitio al lado del artículo (ventana con position: absolute) se puede
