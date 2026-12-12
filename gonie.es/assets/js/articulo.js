@@ -151,10 +151,28 @@ document.querySelectorAll(".ficha-window").forEach((ventana) => {
    mover por la barra de título. La posición se recuerda en la sesión;
    doble clic en la barra la devuelve a su sitio. */
 
-document.querySelectorAll(".ficha-window").forEach((ventana) => {
+// La ventana del premio (si la hay) va debajo de la ficha mientras no se mueva a mano
+function colocarPremio() {
+    const premio = document.querySelector(".premio-window");
+    const ficha = document.querySelector(".ficha-window");
+    if (!premio || premio.dataset.movida) return;
+    if (!ficha || getComputedStyle(premio).position !== "absolute") {
+        premio.style.top = "";
+        return;
+    }
+    premio.style.top = (ficha.offsetTop + ficha.offsetHeight + 10) + "px";
+}
+if (window.ResizeObserver && document.querySelector(".premio-window")) {
+    const ficha = document.querySelector(".ficha-window");
+    if (ficha) new ResizeObserver(colocarPremio).observe(ficha);
+}
+window.addEventListener("resize", colocarPremio);
+colocarPremio();
+
+document.querySelectorAll(".ficha-window, .premio-window").forEach((ventana) => {
     const barra = ventana.querySelector(".title-bar");
     const escritorio = ventana.parentElement;
-    const clave = "gtl-ficha:" + location.pathname;
+    const clave = (ventana.classList.contains("premio-window") ? "gtl-premio:" : "gtl-ficha:") + location.pathname;
     const suelta = () => getComputedStyle(ventana).position === "absolute";
 
     function colocar(x, y) {
@@ -164,6 +182,7 @@ document.querySelectorAll(".ficha-window").forEach((ventana) => {
         ventana.style.left = x + "px";
         ventana.style.top = y + "px";
         ventana.style.right = "auto";
+        ventana.dataset.movida = "1";
         return { x, y };
     }
 
@@ -211,11 +230,16 @@ document.querySelectorAll(".ficha-window").forEach((ventana) => {
     barra.addEventListener("dblclick", () => {
         sessionStorage.removeItem(clave);
         ventana.style.left = ventana.style.top = ventana.style.right = "";
+        delete ventana.dataset.movida;
+        colocarPremio();
     });
 
     // Si la ventana se estrecha y la ficha pasa debajo del artículo, quita la posición manual
     window.matchMedia("(min-width: 1000px)").addEventListener("change", (m) => {
-        if (!m.matches) ventana.style.left = ventana.style.top = ventana.style.right = "";
-        else restaurar();
+        if (!m.matches) {
+            ventana.style.left = ventana.style.top = ventana.style.right = "";
+            delete ventana.dataset.movida;
+        } else restaurar();
+        colocarPremio();
     });
 });

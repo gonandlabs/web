@@ -868,6 +868,36 @@ button:focus-visible {
     margin: 10px auto 0;
 }
 
+/* Ventana «Segundo puesto»: debajo de la ficha (en pantallas anchas la coloca articulo.js) */
+.window.premio-window {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(780px, calc(100% - 24px));
+    max-width: none;
+    margin: 10px auto 0;
+}
+
+.premio {
+    padding: 8px;
+    text-align: center;
+}
+
+.premio img {
+    display: block;
+    max-width: 100%;
+    max-height: 360px;
+    margin: 0 auto;
+    border: 2px solid;
+    border-color: var(--gris-oscuro) #fff #fff var(--gris-oscuro);
+}
+
+.premio p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.35;
+}
+
 /* Sin sitio al lado: la ficha va debajo del artículo y el escritorio se desplaza */
 @media (max-width: 999px) {
     .desktop:has(> .ficha-window) {
@@ -886,6 +916,20 @@ button:focus-visible {
         left: auto;
         width: 230px;
         margin: 0;
+    }
+
+    .window.premio-window {
+        position: absolute;
+        top: 16px;
+        right: calc(max(250px, 50% - 390px) - 240px);
+        left: auto;
+        width: 230px;
+        margin: 0 0 calc(var(--taskbar-alto) + 10px);
+    }
+
+    /* Si ficha + premio no caben en alto, el escritorio se desplaza */
+    .desktop:has(> .premio-window) {
+        overflow-y: auto;
     }
 
     .desktop:has(> .ficha-window) .window.article-window {
@@ -2060,12 +2104,16 @@ a.start-button {
 
 /* La ficha, mientras se arrastra, por encima del artículo */
 @media (min-width: 1000px) {
-    .ficha-window .title-bar { cursor: grab; touch-action: none; }
-    .ficha-window.arrastrando { z-index: 50; }
-    .ficha-window.arrastrando .title-bar { cursor: grabbing; }
+    .ficha-window .title-bar,
+    .premio-window .title-bar { cursor: grab; touch-action: none; }
+    .ficha-window.arrastrando,
+    .premio-window.arrastrando { z-index: 50; }
+    .ficha-window.arrastrando .title-bar,
+    .premio-window.arrastrando .title-bar { cursor: grabbing; }
 }
 
 @media (max-width: 999px) {
-    .ficha-window .title-bar { cursor: default; }
+    .ficha-window .title-bar,
+    .premio-window .title-bar { cursor: default; }
 }
 
