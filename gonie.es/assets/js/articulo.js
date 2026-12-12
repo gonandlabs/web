@@ -116,7 +116,7 @@ document.querySelectorAll(".ficha-window").forEach((ventana) => {
 
     const tiempo = filaFicha(ficha, "tiempo", "Tiempo");
     // Aclaración junto al título: los proyectos se hacen a ratos
-    tiempo.previousElementSibling.append(elemento("span", "ficha-aclaracion", "(soy estudiante: a tiempo parcial o en mi tiempo libre)"));
+    tiempo.previousElementSibling.append(elemento("span", "ficha-aclaracion", "(trabajando después de clase)"));
     tiempo.append(d.tiempo ? d.tiempo : porRellenar());
 
     const estado = elemento("div", "ficha-fila ficha-estado");
