@@ -8,7 +8,7 @@ sus valores van en los atributos `data-*` del `<aside class="ficha-window">`.
 | ✔ | Artículo | Archivo | Vídeos del canal (@GonieAn) |
 |---|----------|---------|------------------------------|
 | [x] | Hiladora GTL V2 | `hiladora.html` | Vídeo alojado en la web (`assets/video/hiladora.mp4`) + enlace a [Haciendo una máquina casera para fabricar inductores](https://www.youtube.com/watch?v=Iura1YJ3_aM) |
-| [x] | Robot sumo 2025: Little Kira | `robot-sumo-2025.html` | 2 fotos (sin vídeo) · Repo: [Sumo2025_Lttle_Kira](https://github.com/GonieAnima/Sumo2025_Lttle_Kira) |
+| [x] | Robot sumo 2025: Little Kira | `robot-sumo-2025.html` | Foto principal + 2 fotos (sin vídeo) · Repo: [Sumo2025_Lttle_Kira](https://github.com/GonieAnima/Sumo2025_Lttle_Kira) |
 | [x] | Robot sumo 2026: DANA | `robot-sumo-2026.html` | Sin vídeo · Repo: [Sumo2026_DANA](https://github.com/GonieAnima/Sumo2026_DANA) |
 | [ ] | Alcoholímetro | `alcoholimetro.html` | — |
 | [ ] | Lidar | `lidar.html` | Short: [Lidar?](https://www.youtube.com/shorts/J6IXDVZEzaQ) · ¿relacionado?: [VL53L0X en Arduino](https://www.youtube.com/watch?v=OIdGnSGsh_w) |
