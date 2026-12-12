@@ -176,6 +176,8 @@ function colocarIzquierda(premio, debajoDe) {
         ancho = Math.min(440, alLado - 30);
         // Centrada en el hueco entre los iconos y el artículo
         x = iconosDer + 10 + Math.round((alLado - ancho) / 2);
+        // data-desplazar: mueve la ventana a la izquierda (negativo) o a la derecha
+        x = Math.max(10, x + (Number(premio.dataset.desplazar) || 0));
         y = 16;
     } else if (borde - 20 >= 260) {
         ancho = Math.min(440, borde - 20);
@@ -201,7 +203,7 @@ function colocarDerecha(premio) {
     if (sitio < 260) return false;
     premio.style.width = Math.min(440, sitio) + "px";
     premio.style.left = x + "px";
-    premio.style.top = ficha.offsetTop + "px";
+    premio.style.top = ficha.offsetTop + (Number(premio.dataset.separacion) || 0) + "px";
     premio.style.right = "auto";
     return true;
 }
