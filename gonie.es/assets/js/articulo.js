@@ -114,7 +114,10 @@ document.querySelectorAll(".ficha-window").forEach((ventana) => {
         });
 
 
-    filaFicha(ficha, "tiempo", "Tiempo").append(d.tiempo ? d.tiempo : porRellenar());
+    const tiempo = filaFicha(ficha, "tiempo", "Tiempo");
+    // Aclaración junto al título: los proyectos se hacen a ratos
+    tiempo.previousElementSibling.append(elemento("span", "ficha-aclaracion", "(soy estudiante: a tiempo parcial o en mi tiempo libre)"));
+    tiempo.append(d.tiempo ? d.tiempo : porRellenar());
 
     const estado = elemento("div", "ficha-fila ficha-estado");
     estado.append(elemento("div", "ficha-titulo", "Estado"));

@@ -964,6 +964,14 @@ button:focus-visible {
     font-weight: bold;
 }
 
+/* «(soy estudiante: …)» a la derecha de «Tiempo» */
+.ficha-aclaracion {
+    font-weight: normal;
+    font-size: 10px;
+    line-height: 1.2;
+    color: var(--gris-oscuro);
+}
+
 .ficha-titulo img {
     width: 16px;
     height: 16px;
