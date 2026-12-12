@@ -6,7 +6,7 @@
     <title>Robot sumo 2026: DANA - GTL</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="../favicon.ico?v=2">
-    <link rel="stylesheet" href="../assets/css/style.css?v=2026121201024">
+    <link rel="stylesheet" href="../assets/css/style.css?v=2026121201096">
 </head>
 <body>
 
@@ -140,6 +140,28 @@
 
                 <h2>Resultado</h2>
                 <p>Subcampeón de Desafío Robot 2026. El código aún no está terminado del todo (el bucle principal se hizo con muy poco tiempo), pero aun así el robot llegó a la final.</p>
+                <!-- Cuadro del torneo. Cada .bracket-combate tiene dos robots:
+                     .ganador = el que pasa de ronda, .nuestro = mi robot.
+                     Para añadir una ronda, pon otra .bracket-ronda delante con
+                     el doble de combates (agrupados de dos en dos en .bracket-par). -->
+                <figure class="bracket-ventana" aria-label="Cuadro de Desafío Robot 2026">
+                    <div class="title-bar"><span class="title-bar-text"><img src="../assets/img/icons/hoja.svg" alt=""> Cuadro de Desafío Robot 2026</span></div>
+                    <div class="bracket">
+                        <div class="bracket-ronda" data-ronda="Semifinal">
+                            <div class="bracket-par">
+                            <div class="bracket-combate"><span class="bracket-robot nuestro ganador">DANA</span> <span class="bracket-robot"><span class="pendiente">Por rellenar</span></span></div>
+                            <div class="bracket-combate"><span class="bracket-robot"><span class="pendiente">Por rellenar</span></span> <span class="bracket-robot"><span class="pendiente">Por rellenar</span></span></div>
+                            </div>
+                        </div>
+                        <div class="bracket-ronda" data-ronda="Final">
+                            <div class="bracket-combate"><span class="bracket-robot ganador"><span class="pendiente">Por rellenar</span></span> <span class="bracket-robot nuestro">DANA</span></div>
+                        </div>
+                        <div class="bracket-ronda bracket-campeon" data-ronda="Campeón">
+                            <div class="bracket-combate"><span class="bracket-robot ganador"><span class="pendiente">Por rellenar</span></span></div>
+                        </div>
+                    </div>
+                </figure>
+
                 <p>Los modelos 3D (Fusion 360), las fotos y el código están en el repositorio <a href="https://github.com/GonieAnima/Sumo2026_DANA" target="_blank" rel="noopener">Sumo2026_DANA en GitHub</a>.</p>
 
                 <h2>Próximos pasos</h2>
@@ -194,7 +216,7 @@
 
     </div>
 
-    <script src="../assets/js/articulo.js?v=2026121201024"></script>
-    <script src="../assets/js/menus.js?v=2026121201024"></script>
+    <script src="../assets/js/articulo.js?v=2026121201096"></script>
+    <script src="../assets/js/menus.js?v=2026121201096"></script>
 </body>
 </html>

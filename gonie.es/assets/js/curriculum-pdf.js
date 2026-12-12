@@ -272,7 +272,9 @@
             nivel: parseFloat(s.querySelector(".progress").style.getPropertyValue("--nivel")) || 0,
             texto: limpio(s.querySelector(".skill-valor")),
         }));
-        const parrafo = (secciones["Sobre mí"] || []).find((n) => n.tagName === "P");
+        // El PDF usa su propio perfil (p[data-cv-pdf]); si no hay, el «Sobre mí» de la web
+        const parrafo = cv.querySelector("[data-cv-pdf]")
+            || (secciones["Sobre mí"] || []).find((n) => n.tagName === "P");
 
         return {
             nombre: limpio(cv.querySelector(".cv-header h1")),
@@ -310,7 +312,7 @@
         // Cada sección empieza con una barra azul, como una barra de título
         function seccion(titulo) {
             doc.sitio(60);
-            doc.bajar(22);
+            doc.bajar(18);
             doc.rect(izq, doc.y - 5, anchoUtil, 17, AZUL);
             doc.texto(izq + 7, doc.y, titulo, { fuente: "F2", tam: 10.5, rgb: BLANCO });
             doc.bajar(23);
@@ -354,7 +356,7 @@
                 doc.sitio(17);
                 if (b.grupo) {                            // título de grupo, sin barra
                     doc.texto(izq, doc.y, b.grupo, { fuente: "F2", tam: 10 });
-                    doc.bajar(16.5);
+                    doc.bajar(16);
                     return;
                 }
                 doc.texto(b.sub ? izq + 14 : izq, doc.y, b.nombre, { tam: 10 });
@@ -366,13 +368,13 @@
                     doc.rect(xBarra + 3 + i * (BLOQUE + HUECO), yBarra + 2.5, BLOQUE, 7, AZUL);
                 }
                 doc.texto(der - anchoTexto(b.texto, "F2", 9.5), doc.y, b.texto, { fuente: "F2", tam: 9.5 });
-                doc.bajar(16.5);
+                doc.bajar(16);
             });
         }
 
         if (datos.sobreMi) {
-            seccion("Sobre mí");
-            parrafo(datos.sobreMi, izq, anchoUtil, { interlinea: 15 });
+            seccion("Perfil");
+            parrafo(datos.sobreMi, izq, anchoUtil, { interlinea: 14 });
         }
         if (datos.experiencia.length) {
             seccion("Experiencia");
