@@ -928,7 +928,7 @@ button:focus-visible {
     }
 
     /* La que va a la izquierda del artículo, con la foto más grande */
-    .premio-window[data-lado="izquierda"] .premio img {
+    .premio-window[data-lado] .premio img {
         max-height: none;
         width: 100%;
     }

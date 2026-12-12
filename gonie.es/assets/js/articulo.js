@@ -188,6 +188,20 @@ function colocarIzquierda(premio, debajoDe) {
     return true;
 }
 
+// data-lado="derecha": a la derecha de la ficha técnica, si cabe
+function colocarDerecha(premio) {
+    const ficha = document.querySelector(".ficha-window");
+    if (!ficha) return false;
+    const x = ficha.offsetLeft + ficha.offsetWidth + 10;
+    const sitio = premio.parentElement.clientWidth - x - 10;
+    if (sitio < 260) return false;
+    premio.style.width = Math.min(440, sitio) + "px";
+    premio.style.left = x + "px";
+    premio.style.top = ficha.offsetTop + "px";
+    premio.style.right = "auto";
+    return true;
+}
+
 function colocarPremio() {
     let anterior = document.querySelector(".ficha-window");
     let fondo = 0;
@@ -196,11 +210,14 @@ function colocarPremio() {
     document.querySelectorAll(".premio-window").forEach((premio) => {
         const absoluta = getComputedStyle(premio).position === "absolute";
         alguna = premio;
-        if (premio.dataset.lado === "izquierda") {
+        if (premio.dataset.lado) {
             if (!premio.dataset.movida) {
                 premio.style.width = premio.style.left = premio.style.right = premio.style.top = "";
-                if (absoluta && colocarIzquierda(premio, izquierdaAnterior)) {
-                    izquierdaAnterior = premio;
+                const colocada = absoluta && (premio.dataset.lado === "derecha"
+                    ? colocarDerecha(premio)
+                    : colocarIzquierda(premio, izquierdaAnterior));
+                if (colocada) {
+                    if (premio.dataset.lado === "izquierda") izquierdaAnterior = premio;
                     fondo = Math.max(fondo, premio.offsetTop + premio.offsetHeight);
                     return;
                 }
