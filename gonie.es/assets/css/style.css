@@ -2133,7 +2133,7 @@ a.start-button {
 
 
 
-/* Botón «Guardar contacto» (vCard) de la ventana Contacto */
+/* Botón «Tarjeta de presentación» de la ventana Contacto */
 .contacto-descarga {
     display: flex;
     justify-content: flex-end;
