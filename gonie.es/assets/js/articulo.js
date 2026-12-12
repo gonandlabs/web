@@ -152,33 +152,80 @@ document.querySelectorAll(".ficha-window").forEach((ventana) => {
    doble clic en la barra la devuelve a su sitio. */
 
 // Las ventanas del premio (si las hay) van apiladas debajo de la ficha,
-// cada una debajo de la anterior, mientras no se muevan a mano
+// cada una debajo de la anterior, mientras no se muevan a mano.
+// Las que llevan data-lado="izquierda" van a la izquierda del artículo, más grandes:
+// al lado de los iconos del escritorio si caben, si no debajo de ellos.
+function colocarIzquierda(premio) {
+    const articulo = document.querySelector(".article-window");
+    if (!articulo) return false;
+    const borde = articulo.offsetLeft;
+    let iconosDer = 0;
+    let iconosAbajo = 0;
+    document.querySelectorAll(".desktop-icons").forEach((g) => {
+        iconosDer = Math.max(iconosDer, g.offsetLeft + g.offsetWidth);
+        iconosAbajo = Math.max(iconosAbajo, g.offsetTop + g.offsetHeight);
+    });
+    const alLado = borde - 10 - (iconosDer + 10);
+    let ancho, x, y;
+    if (alLado >= 300) {
+        ancho = Math.min(440, alLado);
+        x = borde - 10 - ancho;
+        y = 16;
+    } else if (borde - 20 >= 260) {
+        ancho = Math.min(440, borde - 20);
+        x = Math.round((borde - ancho) / 2);
+        y = iconosAbajo + 14;
+    } else {
+        return false;
+    }
+    premio.style.width = ancho + "px";
+    premio.style.left = x + "px";
+    premio.style.top = y + "px";
+    premio.style.right = "auto";
+    return true;
+}
+
 function colocarPremio() {
     let anterior = document.querySelector(".ficha-window");
+    let fondo = 0;
+    let alguna = null;
     document.querySelectorAll(".premio-window").forEach((premio) => {
+        const absoluta = getComputedStyle(premio).position === "absolute";
+        alguna = premio;
+        if (premio.dataset.lado === "izquierda") {
+            if (!premio.dataset.movida) {
+                premio.style.width = premio.style.left = premio.style.right = premio.style.top = "";
+                if (absoluta && colocarIzquierda(premio)) {
+                    fondo = Math.max(fondo, premio.offsetTop + premio.offsetHeight);
+                    return;
+                }
+            } else if (absoluta) {
+                fondo = Math.max(fondo, premio.offsetTop + premio.offsetHeight);
+                return;
+            }
+        }
         if (!premio.dataset.movida) {
-            premio.style.top = anterior && getComputedStyle(premio).position === "absolute"
+            premio.style.top = anterior && absoluta
                 ? (anterior.offsetTop + anterior.offsetHeight + 10) + "px"
                 : "";
         }
+        if (absoluta) fondo = Math.max(fondo, premio.offsetTop + premio.offsetHeight);
         anterior = premio;
     });
 
-    // Hueco invisible bajo la última ventana: al desplazar el escritorio, la barra
+    // Hueco invisible bajo la ventana más baja: al desplazar el escritorio, la barra
     // de tareas no la tapa (el margen de un elemento absoluto no cuenta para el scroll)
-    const ultima = anterior;
-    if (!ultima || !ultima.classList.contains("premio-window")) return;
+    if (!alguna) return;
     let hueco = document.querySelector(".premio-hueco");
     if (!hueco) {
         hueco = document.createElement("div");
         hueco.className = "premio-hueco";
         hueco.setAttribute("aria-hidden", "true");
         hueco.style.cssText = "position:absolute;left:0;width:1px;pointer-events:none;visibility:hidden";
-        ultima.parentElement.append(hueco);
+        alguna.parentElement.append(hueco);
     }
-    const absoluta = getComputedStyle(ultima).position === "absolute";
-    hueco.style.display = absoluta ? "" : "none";
-    hueco.style.top = (ultima.offsetTop + ultima.offsetHeight) + "px";
+    hueco.style.display = fondo ? "" : "none";
+    hueco.style.top = fondo + "px";
     hueco.style.height = "48px";
 }
 if (window.ResizeObserver && document.querySelector(".premio-window")) {

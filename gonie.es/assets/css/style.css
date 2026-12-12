@@ -927,6 +927,12 @@ button:focus-visible {
         margin: 0 0 calc(var(--taskbar-alto) + 10px);
     }
 
+    /* La que va a la izquierda del artículo, con la foto más grande */
+    .premio-window[data-lado="izquierda"] .premio img {
+        max-height: none;
+        width: 100%;
+    }
+
     /* Si ficha + premio no caben en alto, el escritorio se desplaza */
     .desktop:has(> .premio-window) {
         overflow-y: auto;
