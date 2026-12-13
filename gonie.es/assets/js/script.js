@@ -171,6 +171,7 @@ function activarIcono(icono) {
     }
     const ventana = document.getElementById(icono.dataset.window);
     if (!ventana) return;
+    if (icono.hasAttribute("data-tarjeta") && !icono.dataset.imagen) return;   // la tarjeta aún se está dibujando
     if (icono.dataset.imagen) cargarEnVisor(ventana, icono);
     abrir(ventana);
 }
@@ -491,6 +492,8 @@ function decir(texto) {
 
 // Reproduce una animación fotograma a fotograma (corta la que estuviera en curso)
 function animar(nombre) {
+    // De incógnito no se mueve: si no, las gafas se le caerían de la cara
+    if (asistente.classList.contains("incognito")) return;
     const fotogramas = CLIPPY_ANIMACIONES[nombre];
     if (!fotogramas || asistente.hidden) return;
     clearTimeout(temporizador);
@@ -531,9 +534,37 @@ asistente.querySelector(".asistente-siguiente").addEventListener("click", () => 
 
 clippy.addEventListener("click", () => animar(alAzar(ANIM_TOQUE)));
 
+// Easter egg: si lo cierras 3 veces, vuelve «de incógnito» (gafas de sol y bigote).
+// Si lo cierras estando de incógnito, se va de verdad y la cuenta empieza de nuevo.
+const FRASES_INCOGNITO = [
+    "¿Clippy? No conozco a ningún Clippy. Yo soy… Clipo. Un clip cualquiera.",
+    "Shhh, que me van a reconocer.",
+    "Estas gafas son para el sol. Nada más.",
+    "Yo solo pasaba por aquí. ¿Necesitas ayuda con algo? Digo… ¿qué es la ayuda?",
+];
+let cierres = 0;
+
 asistente.querySelector(".asistente-cerrar").addEventListener("click", () => {
     clearTimeout(temporizador);
     asistente.hidden = true;
+    if (asistente.classList.contains("incognito")) {
+        asistente.classList.remove("incognito");
+        cierres = 0;
+        return;
+    }
+    cierres += 1;
+    if (cierres < 3) return;
+    setTimeout(() => {
+        asistente.classList.add("incognito");
+        asistente.hidden = false;
+        clippy.style.visibility = "visible";
+        clippy.style.backgroundPosition = "0 0";
+        decir(FRASES_INCOGNITO[0]);
+    }, 2500);
+});
+
+clippy.addEventListener("click", () => {
+    if (asistente.classList.contains("incognito")) decir(alAzar(FRASES_INCOGNITO.slice(1)));
 });
 
 // Si nadie toca nada, de vez en cuando hace algo por su cuenta
@@ -849,5 +880,39 @@ animar("Greeting");
             curar();
             decir("Parece que Mi PC se ha recuperado. Menos mal.");
         }, 20000);
+    });
+})();
+
+
+/* ---------- Easter egg: bombilla en mi foto ----------
+   5 clics seguidos (con menos de 1,5 s entre uno y otro) en la foto
+   del visor yo_con_mi_sudadera_favorita.jpg: se enciende una bombilla
+   encima de la cabeza, como cuando se te ocurre una idea. */
+(function bombillaFoto() {
+    const foto = document.querySelector("#photoWindow .photo");
+    if (!foto) return;
+    const vista = foto.parentElement;
+    let clics = 0;
+    let espera = null;
+
+    foto.addEventListener("click", () => {
+        clics += 1;
+        clearTimeout(espera);
+        espera = setTimeout(() => { clics = 0; }, 1500);
+        if (clics < 5 || vista.querySelector(".bombilla")) return;
+        clics = 0;
+
+        const bombilla = document.createElement("span");
+        bombilla.className = "bombilla";
+        bombilla.setAttribute("aria-hidden", "true");
+        // Encima de la cabeza: en la foto, el pelo empieza hacia el 54 % de ancho y el 18 % de alto
+        bombilla.style.left = `${foto.offsetLeft + foto.offsetWidth * 0.54}px`;
+        bombilla.style.top = `${foto.offsetTop + foto.offsetHeight * 0.18}px`;
+        bombilla.addEventListener("animationend", (e) => {
+            if (e.animationName === "bombilla-vida") bombilla.remove();
+        });
+        vista.append(bombilla);
+        animar("GetWizardy");
+        decir("¡Anda! Parece que se le ha ocurrido una idea. Seguro que es otro robot.");
     });
 })();

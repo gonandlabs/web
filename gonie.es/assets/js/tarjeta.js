@@ -187,3 +187,17 @@
     // Para revisar el diseño desde la consola: GTL_tarjeta().then(c => document.body.append(c))
     window.GTL_tarjeta = dibujar;
 })();
+
+/* Misceláneo › Tarjeta-Gonzalo-Andres.png: se dibuja al cargar y el icono
+   (data-tarjeta) la abre en el visor de imágenes como cualquier otra imagen */
+(function () {
+    "use strict";
+    const iconos = document.querySelectorAll(".file-icon[data-tarjeta]");
+    if (!iconos.length || !window.GTL_tarjeta) return;
+    window.GTL_tarjeta()
+        .then((lienzo) => new Promise((ok) => lienzo.toBlob(ok, "image/png")))
+        .then((blob) => {
+            const url = URL.createObjectURL(blob);
+            iconos.forEach((icono) => { icono.dataset.imagen = url; });
+        });
+})();
