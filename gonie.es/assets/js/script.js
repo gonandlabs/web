@@ -164,7 +164,12 @@ function hacerArrastrable(ventana, barraTitulo) {
 // Doble clic (o un toque en pantallas táctiles, o Enter) activa el icono:
 //   data-window="id"  → abre esa ventana
 //   data-href="url"   → abre esa página (p. ej. el artículo de un proyecto)
+//   data-recargar     → recarga la página (la Papelera: «vacía» la web entera)
 function activarIcono(icono) {
+    if (icono.hasAttribute("data-recargar")) {
+        location.reload();
+        return;
+    }
     if (icono.dataset.href) {
         window.location.href = icono.dataset.href;
         return;
