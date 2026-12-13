@@ -11,8 +11,8 @@ cd "$(dirname "$0")/.."
 
 echo "== Trayendo las entradas del blog de la web =="
 ssh -o BatchMode=yes gonie@raspgon 'cd /var/www/gonie.es && tar -cf - blog/entradas.json blog/img' | tar -xf - -C gonie.es
-if [ -n "$(git status --porcelain -- gonie.es/blog)" ]; then
-    git add -A gonie.es/blog
+git add -A gonie.es/blog
+if ! git diff --cached --quiet -- gonie.es/blog; then
     git commit -q -m "Blog: copia de las entradas publicadas en la web"
     echo "Entradas nuevas guardadas en git."
 else
