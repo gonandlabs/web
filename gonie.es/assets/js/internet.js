@@ -274,7 +274,7 @@
     function gugel(zona) {
         const troll = document.createElement("img");
         troll.className = "ie-troll";
-        troll.src = "assets/img/efectos/trollface.svg";
+        troll.src = "assets/img/efectos/trollface.png";
         troll.alt = "Una cara de troll sonriendo de oreja a oreja";
         zona.append(parrafo("¿«Gugel»? No me suena de nada."),
             parrafo("Aquí solo existe GTL Busca. Además, en esta web todavía es 1998."), troll);
