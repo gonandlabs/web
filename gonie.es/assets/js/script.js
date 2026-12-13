@@ -534,7 +534,8 @@ asistente.querySelector(".asistente-siguiente").addEventListener("click", () => 
 
 clippy.addEventListener("click", () => animar(alAzar(ANIM_TOQUE)));
 
-// Easter egg: si lo cierras 3 veces, vuelve «de incógnito» (gafas de sol y bigote).
+// Easter egg: cada vez que lo cierras vuelve solo, subiendo poco a poco desde
+// abajo; a la 3.ª vuelve «de incógnito» (gafas de sol y bigote).
 // Si lo cierras estando de incógnito, se va de verdad y la cuenta empieza de nuevo.
 const FRASES_INCOGNITO = [
     "¿Clippy? No conozco a ningún Clippy. Yo soy… Clipo. Un clip cualquiera.",
@@ -542,25 +543,45 @@ const FRASES_INCOGNITO = [
     "Estas gafas son para el sol. Nada más.",
     "Yo solo pasaba por aquí. ¿Necesitas ayuda con algo? Digo… ¿qué es la ayuda?",
 ];
+// Lo que dice al volver tras el 1.º y el 2.º cierre
+const VUELTAS = [
+    "¡Je! No te vas a librar de mí tan fácilmente.",
+    "¿Otra vez? Que sepas que siempre vuelvo.",
+];
 let cierres = 0;
 
 asistente.querySelector(".asistente-cerrar").addEventListener("click", () => {
     clearTimeout(temporizador);
     asistente.hidden = true;
+    asistente.classList.remove("subiendo");
     if (asistente.classList.contains("incognito")) {
         asistente.classList.remove("incognito");
         cierres = 0;
         return;
     }
     cierres += 1;
-    if (cierres < 3) return;
+    const vez = cierres;
     setTimeout(() => {
-        asistente.classList.add("incognito");
+        if (!asistente.hidden) return;          // ya ha vuelto por otro lado (Ayuda)
+        if (vez >= 3) {
+            asistente.classList.add("incognito");
+            clippy.style.visibility = "visible";
+            clippy.style.backgroundPosition = "0 0";
+            decir(FRASES_INCOGNITO[0]);
+        } else {
+            decir(VUELTAS[vez - 1]);
+        }
         asistente.hidden = false;
-        clippy.style.visibility = "visible";
-        clippy.style.backgroundPosition = "0 0";
-        decir(FRASES_INCOGNITO[0]);
-    }, 2500);
+        // Sube poco a poco desde debajo de la barra de tareas
+        asistente.classList.remove("subiendo");
+        void asistente.offsetWidth;            // reinicia la animación
+        asistente.classList.add("subiendo");
+        if (vez < 3) animar("GetAttention");
+    }, 1500);
+});
+
+asistente.addEventListener("animationend", (e) => {
+    if (e.animationName === "clippy-sube") asistente.classList.remove("subiendo");
 });
 
 clippy.addEventListener("click", () => {

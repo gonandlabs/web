@@ -2585,3 +2585,21 @@ a.start-button {
 @media (prefers-reduced-motion: reduce) {
     .bombilla, .bombilla::before { animation-name: bombilla-vida; animation-duration: 4s; }
 }
+
+
+/* Clippy vuelve tras cerrarlo (script.js): sube poco a poco desde abajo,
+   como si saliera del suelo justo encima de la barra de tareas
+   (el clip-path esconde la parte que aún está «bajo tierra») */
+.asistente.subiendo {
+    animation: clippy-sube 2s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes clippy-sube {
+    0%   { translate: 0 100%; clip-path: inset(0 -20px 100% -20px); }
+    70%  { translate: 0 -4%;  clip-path: inset(-40px -20px 0 -20px); }
+    100% { translate: 0 0;    clip-path: inset(-40px -20px 0 -20px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .asistente.subiendo { animation: none; }
+}
