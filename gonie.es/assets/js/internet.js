@@ -1,7 +1,7 @@
 /* ---------- Internet: un navegador tipo Explorer con el «Buscador GTL» ----------
    No sale a internet de verdad: busca dentro de esta web (proyectos y ventanas).
-   - Portada: logo, caja de búsqueda y «Páginas recomendadas»: mis proyectos en
-     miniatura, primero los que has visitado (se guardan en localStorage).
+   - Portada: logo, caja de búsqueda y «Páginas recomendadas»: Mis blogs y
+     Mis proyectos (las páginas de blog/), en miniatura.
    - Al pinchar en la caja salen búsquedas easter egg que se pueden pulsar.
    - Barra de estado de módem: marca, conecta a 56,6 Kbps y parpadea al descargar.
    - Los resultados de un proyecto llevan a su artículo; los de una ventana la abren.
@@ -425,18 +425,12 @@
         url.value = INICIO;
         if (conectado) descargar(INICIO, 4);
 
-        // Páginas recomendadas: todos mis proyectos en miniatura,
-        // primero los que has visitado hace poco
+        // Páginas recomendadas: solo mis blogs y mis proyectos (las páginas de blog/)
         const bloque = document.createElement("div");
         bloque.className = "ie-recomendadas";
         bloque.append(parrafo("Páginas recomendadas:"));
         const vistos = leerVisitadas().filter((v) => v.h);
-        // Las dos primeras siempre: mis blogs y mis proyectos (las páginas de blog/)
-        const orden = [
-            ...PAGINAS_BLOG,
-            ...vistos.map((v) => proyectos.find((p) => p.href === v.h)).filter(Boolean),
-            ...proyectos.filter((p) => !vistos.some((v) => v.h === p.href)),
-        ];
+        const orden = PAGINAS_BLOG;
         const rejilla = document.createElement("div");
         rejilla.className = "ie-miniaturas";
         orden.forEach((p) => {

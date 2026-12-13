@@ -3172,3 +3172,10 @@ body.fondo-arcoiris .desktop {
 }
 
 .ie-mini-marco.portada-proyectos::after { color: white; }
+
+/* Con solo dos recomendadas (Mis blogs y Mis proyectos), miniaturas más grandes */
+.ie-miniaturas:has(> .ie-mini:nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 180px));
+    justify-content: center;
+    gap: 24px;
+}
