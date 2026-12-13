@@ -2437,3 +2437,66 @@ a.start-button {
         animation: none;
     }
 }
+
+
+/* Mi PC roto: chispas, humo y explosiones (script.js, miPcRoto).
+   Viven en .capa-efectos, por encima de las ventanas y sin capturar clics */
+.capa-efectos {
+    position: fixed;
+    inset: 0;
+    z-index: 99998;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.chispa {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    margin: -2px 0 0 -2px;
+    background: #FFF6A0;
+    box-shadow: 0 0 3px 1px #FFB000, 0 0 6px 2px rgba(255, 80, 0, 0.6);
+    animation: chispa-vuela ease-out forwards;
+}
+
+@keyframes chispa-vuela {
+    0%   { translate: 0 0; opacity: 1; }
+    70%  { opacity: 1; }
+    100% { translate: var(--dx) calc(var(--dy) + var(--cae)); opacity: 0; scale: 0.4; }
+}
+
+.humo {
+    position: absolute;
+    width: var(--t);
+    height: var(--t);
+    margin: calc(var(--t) / -2) 0 0 calc(var(--t) / -2);
+    border-radius: 50%;
+    background: radial-gradient(circle,
+        rgba(var(--gris), var(--gris), var(--gris), 0.75) 0%,
+        rgba(var(--gris), var(--gris), var(--gris), 0.35) 55%,
+        transparent 72%);
+    animation: humo-sube ease-out forwards;
+}
+
+@keyframes humo-sube {
+    0%   { translate: 0 0; scale: 0.5; opacity: 0; }
+    15%  { opacity: 1; }
+    100% { translate: var(--dx) calc(var(--sube) * -1); scale: 2.6; opacity: 0; }
+}
+
+/* Explosión: tira de 17 fotogramas (175×249) que se recorre con steps() */
+.explosion {
+    --alto: calc(var(--ancho) * 249 / 175);
+    position: absolute;
+    width: var(--ancho);
+    height: var(--alto);
+    margin: calc(var(--alto) * -0.55) 0 0 calc(var(--ancho) / -2);
+    background: url("../img/efectos/explosion.png") 0 0 / calc(var(--ancho) * 17) 100% no-repeat;
+    image-rendering: pixelated;
+    animation: explosion-fotogramas 1.7s steps(17) forwards;
+}
+
+@keyframes explosion-fotogramas {
+    from { background-position-x: 0; }
+    to   { background-position-x: calc(var(--ancho) * -17); }
+}

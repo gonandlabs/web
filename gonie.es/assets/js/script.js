@@ -627,6 +627,92 @@ animar("Greeting");
     let curacion = null;
     let reloj = null;
     let horaGuardada = "";
+
+    /* Chispas, humo y explosiones (más cuanto más roto). La explosión es
+       assets/img/efectos/explosion.png: 17 fotogramas de 175×249 en fila,
+       animados con steps() en style.css (.explosion). */
+    const sinMovimientoPc = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const capa = document.createElement("div");
+    capa.className = "capa-efectos";
+    capa.setAttribute("aria-hidden", "true");
+    document.body.append(capa);
+    let humareda = null;
+    const azar = (min, max) => min + Math.random() * (max - min);
+
+    function centroIcono() {
+        const r = icono.querySelector("img").getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    }
+
+    function particula(clase, x, y, vars, duracion) {
+        const p = document.createElement("span");
+        p.className = clase;
+        p.style.left = x + "px";
+        p.style.top = y + "px";
+        p.style.animationDuration = duracion + "ms";
+        Object.entries(vars).forEach(([k, v]) => p.style.setProperty(k, v));
+        p.addEventListener("animationend", () => p.remove());
+        capa.append(p);
+    }
+
+    function chispas(cuantas) {
+        const { x, y } = centroIcono();
+        for (let i = 0; i < cuantas; i++) {
+            const angulo = azar(-Math.PI, 0);          // hacia arriba y a los lados
+            const fuerza = azar(30, 70 + nivel * 12);
+            particula("chispa", x + azar(-8, 8), y + azar(-8, 8), {
+                "--dx": `${Math.cos(angulo) * fuerza}px`,
+                "--dy": `${Math.sin(angulo) * fuerza}px`,
+                "--cae": `${azar(20, 60)}px`,
+            }, azar(450, 800));
+        }
+    }
+
+    function humo(cuantos) {
+        const { x, y } = centroIcono();
+        for (let i = 0; i < cuantos; i++) {
+            const t = azar(18, 26 + nivel * 3);
+            particula("humo", x + azar(-14, 14), y + azar(-10, 4), {
+                "--t": `${t}px`,
+                "--dx": `${azar(-30, 30)}px`,
+                "--sube": `${azar(70, 140)}px`,
+                "--gris": Math.round(azar(60, 140)),
+            }, azar(1400, 2400));
+        }
+    }
+
+    function explosion(x, y, ancho) {
+        // Que no se salga de la pantalla (Mi PC está en la esquina)
+        const alto = ancho * 249 / 175;
+        x = Math.min(Math.max(x, ancho / 2), window.innerWidth - ancho / 2);
+        y = Math.min(Math.max(y, alto * 0.55), window.innerHeight - alto * 0.45);
+        const e = document.createElement("span");
+        e.className = "explosion";
+        e.style.setProperty("--ancho", `${Math.round(ancho)}px`);
+        e.style.left = x + "px";
+        e.style.top = y + "px";
+        e.addEventListener("animationend", () => e.remove());
+        capa.append(e);
+    }
+
+    function efectos() {
+        if (sinMovimientoPc) return;
+        chispas(4 + nivel * 3);
+        if (nivel >= 2) humo(nivel - 1);
+        const { x, y } = centroIcono();
+        if (nivel >= 4) explosion(x + azar(-30, 30), y + azar(-30, 20), 50 + nivel * 10);
+        if (nivel >= 7) explosion(azar(80, window.innerWidth - 80), azar(80, window.innerHeight - 120), azar(90, 150));
+        if (nivel === 9) {
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => explosion(azar(80, window.innerWidth - 80), azar(80, window.innerHeight - 120), azar(120, 200)), 150 + i * 220);
+            }
+        }
+        // Desde el 4, el icono echa humo sin parar (cada vez más seguido)
+        if (nivel >= 4) {
+            clearInterval(humareda);
+            humareda = setInterval(() => { humo(1); if (nivel >= 6) chispas(2); }, Math.max(250, 900 - nivel * 80));
+        }
+    }
     const relojEl = document.getElementById("clock");
 
     function errorFlotante(i, x, y) {
@@ -693,6 +779,9 @@ animar("Greeting");
         nivel = 0;
         delete document.body.dataset.pcRoto;
         delete asistente.dataset.grito;
+        clearInterval(humareda);
+        capa.replaceChildren();
+        humareda = null;
         clearInterval(reloj);
         reloj = null;
         document.querySelectorAll(".error-pc").forEach((d) => d.remove());
@@ -746,10 +835,16 @@ animar("Greeting");
         nivel += 1;
         clearTimeout(curacion);
         if (nivel === 10) {
-            pantallazoAzul();
+            // Última explosión, grande, y luego el pantallazo azul
+            if (sinMovimientoPc) { pantallazoAzul(); return; }
+            const { x, y } = centroIcono();
+            chispas(40);
+            explosion(x, y, 320);
+            setTimeout(pantallazoAzul, 700);
             return;
         }
         aplicar();
+        efectos();
         curacion = setTimeout(() => {
             curar();
             decir("Parece que Mi PC se ha recuperado. Menos mal.");
