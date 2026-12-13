@@ -454,7 +454,7 @@ const CONSEJOS = [
 const REACCIONES = {
     projectsWindow: ["Searching",     "Aquí están todos mis proyectos. Haz clic en una carpeta para abrir su página."],
     downloadWindow: ["Save",          "¿Te llevas mi Curriculum? Pulsa «Descargar» y lo tendrás en PDF."],
-    imagesWindow:   ["GetArtsy",      "Mis imágenes: fotos de gatos, pájaros, escarcha… ¡doble clic para verlas!"],
+    imagesWindow:   ["GetArtsy",      "Mis imágenes: mi foto, gatos, pájaros, escarcha… ¡doble clic para verlas!"],
     visorWindow:    ["LookUpLeft",    "En Ver puedes acercar o alejar la imagen."],
     miscWindow:     ["CheckingSomething", "Misceláneo: un poco de todo lo que no cabe en otro sitio."],
     photoWindow:    ["LookUpLeft",    "¡Esa foto es de quien hace esta web!"],
