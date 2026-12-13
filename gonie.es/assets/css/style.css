@@ -3179,3 +3179,144 @@ body.fondo-arcoiris .desktop {
     justify-content: center;
     gap: 24px;
 }
+
+
+/* =========================================================
+   Zona de desarrollador (dev/index.html, dev.js)
+   ========================================================= */
+.zona-dev .dev-entrar {
+    top: 50%;
+    left: 50%;
+    width: min(420px, calc(100% - 20px));
+    translate: -50% -60%;
+}
+
+.dev-login {
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    gap: 12px;
+    padding: 14px;
+    font-size: 13px;
+}
+
+.dev-login-icono { width: 32px; image-rendering: pixelated; }
+.dev-login p { margin: 0 0 8px; }
+
+.dev-login label {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.dev-login input,
+.dev-formulario input,
+.dev-formulario textarea {
+    padding: 3px 5px;
+    border: 0;
+    background: white;
+    box-shadow: var(--hundido);
+    font: inherit;
+}
+
+.dev-login input:disabled { background: var(--gris); color: var(--gris-oscuro); }
+
+.dev-login-botones { display: flex; flex-direction: column; gap: 6px; }
+
+.dev-login-botones button,
+.dev-login-botones a,
+.dev-barra button,
+.dev-barra a,
+.dev-con-boton button {
+    padding: 3px 12px;
+    border: 0;
+    background: var(--gris);
+    box-shadow: var(--relieve);
+    color: inherit;
+    font: inherit;
+    text-align: center;
+    text-decoration: none;
+}
+
+.dev-login-botones button:active,
+.dev-barra button:active,
+.dev-con-boton button:active { box-shadow: var(--hundido); }
+
+.dev-barra button:disabled,
+.dev-formulario button:disabled { color: var(--gris-oscuro); text-shadow: 1px 1px white; }
+
+.dev-error { min-height: 1.2em; color: #b00000; font-weight: bold; }
+
+.zona-dev .dev-editor {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: calc(var(--taskbar-alto) + 10px);
+    width: auto;
+    max-width: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.zona-dev .dev-editor[hidden] { display: none; }
+
+.dev-barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    font-size: 13px;
+}
+
+.dev-salir { margin-left: auto; }
+
+.dev-cuerpo {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 220px 1fr 1fr;
+    gap: 6px;
+    padding: 0 6px 6px;
+    font-size: 13px;
+}
+
+.dev-lista,
+.dev-vista {
+    min-height: 0;
+    overflow: auto;
+    margin: 0;
+    background: white;
+    box-shadow: var(--hundido);
+}
+
+.dev-lista { padding: 2px; list-style: none; }
+.dev-lista li { padding: 4px 6px; cursor: pointer; }
+.dev-lista li small { display: block; color: var(--gris-oscuro); }
+.dev-lista li.activa { background: var(--azul); color: white; }
+.dev-lista li.activa small { color: #ccc; }
+
+.dev-formulario {
+    min-height: 0;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dev-formulario label { display: flex; flex-direction: column; gap: 2px; }
+.dev-formulario textarea { flex: 1; min-height: 220px; resize: none; font-family: "Courier New", monospace; }
+.dev-fila { display: flex; gap: 6px; }
+.dev-fila > * { flex: 1; }
+.dev-con-boton { display: flex; gap: 4px; }
+.dev-con-boton input { flex: 1; }
+.dev-ayuda { margin: 0; color: #333; font-size: 11px; line-height: 1.4; }
+.dev-vista { padding: 10px 14px; }
+.dev-vista h1 { margin: 0; font-size: 24px; }
+.dev-aviso { color: #b00000; font-weight: bold; }
+
+@media (max-width: 900px) {
+    .dev-cuerpo { grid-template-columns: 1fr; overflow: auto; }
+    .dev-lista { max-height: 140px; }
+    .dev-vista { min-height: 200px; }
+}

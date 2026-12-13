@@ -2,47 +2,50 @@
 
 Este manual explica cómo publicar dos cosas:
 
-- **Entradas del blog** («Mis blogs»): con el editor, sin tocar código.
+- **Entradas del blog** («Mis blogs»): desde la **zona de desarrollador** de la
+  web, con contraseña, desde cualquier ordenador o el móvil. Sin tocar código.
 - **Proyectos**: cada proyecto es una página HTML, así que aquí sí hay que editar
-  un poco de código. Los pasos están más abajo.
+  un poco de código en tu PC. Los pasos están más abajo.
 
 Todo lo que se ve en la web está en la carpeta `gonie.es/`. La carpeta
-`herramientas/` es solo para tu PC: nunca se sube a la web.
+`herramientas/` no se sube a la web: tiene el script para publicar y el servidor
+de la zona de desarrollador.
 
 ---
 
-## 1. Entradas del blog
+## 1. Entradas del blog (zona de desarrollador)
 
-Las entradas se guardan en `gonie.es/blog/entradas.json` y sus fotos en
-`gonie.es/blog/img/`. No hace falta abrir esos archivos: el editor lo hace por ti.
+### Entrar
+
+- En la web: menú **Inicio → Zona de desarrollador**, o directamente
+  **https://gonlabs.es/dev/**.
+- Escribe tu contraseña y pulsa **Aceptar**.
+- La sesión dura 8 horas. **Cerrar sesión** (arriba a la derecha) la cierra antes;
+  hazlo siempre en un ordenador que no sea tuyo.
+- Si fallas la contraseña 5 veces, esa conexión queda bloqueada 15 minutos.
 
 ### Escribir una entrada
 
-1. Abre `herramientas/editor-blog.html` con **Chrome o Edge** (doble clic o
-   arrástralo al navegador). Con otros navegadores no funciona.
-2. Pulsa **📂 Abrir carpeta del blog** y elige
-   `C:\Users\gonie\web\gonie.es\blog`.
-   - La primera vez el navegador pide permiso para editar la carpeta: acéptalo.
-   - Después la recuerda; si vuelve a preguntar, acepta otra vez.
-3. Pulsa **Nueva entrada** y rellena:
+1. Pulsa **Nueva entrada** y rellena:
    - **Título** — la «dirección» (`?entrada=...`) se rellena sola a partir de él.
    - **Fecha** — sale por defecto la de hoy. Las entradas se ordenan por fecha, de
      la más nueva a la más vieja.
    - **Resumen** — una o dos frases; es lo que sale en la lista.
-   - **Imagen de portada** (opcional) — pulsa **Elegir…** y escoge una foto. El
-     editor la copia a `blog/img/` solo.
+   - **Imagen de portada** (opcional) — pulsa **Subir…** y elige una foto (JPG,
+     PNG, GIF o WEBP, hasta 8 MB).
    - **Texto** — lo que pone la entrada. A la derecha ves cómo quedará.
-4. Pulsa **💾 Guardar**.
-5. Haz doble clic en `herramientas/publicar.cmd` (ver el apartado 3).
+2. Pulsa **💾 Publicar cambios**. En ese momento ya se ve en gonlabs.es/blog.
 
 ### Cambiar o borrar una entrada
 
-- Elige la entrada en la lista de la izquierda, cámbiala y pulsa **Guardar**.
-- **Borrar entrada** la quita de la lista. No es definitivo hasta que pulsas
-  **Guardar**.
+- Elige la entrada en la lista de la izquierda, cámbiala y pulsa **Publicar cambios**.
+- **Borrar entrada** la quita de la lista. No se quita de la web hasta que pulsas
+  **Publicar cambios**.
 - Al cambiar el título de una entrada que ya existe, su dirección no cambia, para
   que no se rompan los enlaces. Si quieres cambiarla, edita el campo
   «Dirección» a mano.
+- Cada vez que publicas, la Raspberry guarda la versión anterior en
+  `~/gtl-dev/copias/` (las 30 últimas), por si te equivocas.
 
 ### Cómo dar formato al texto
 
@@ -170,31 +173,31 @@ HTML, fotos o el blog, no hace falta.
 
 ---
 
-## 3. Publicar en gonlabs.es
+## 3. Publicar proyectos y cambios de código en gonlabs.es
+
+(Las entradas del blog **no** necesitan esto: se publican desde la zona de
+desarrollador.)
 
 Haz doble clic en **`herramientas/publicar.cmd`**. Hace todo esto:
 
-1. Guarda en git los cambios del blog (un commit local).
+1. Se trae a git las entradas del blog publicadas desde la web, como copia (un
+   commit local).
 2. Hace una copia de seguridad de la web en la Raspberry
    (`~/backup-web-FECHA.tar.gz`).
-3. Copia la web a la Raspberry.
+3. Copia la web a la Raspberry **sin tocar** las entradas ni las imágenes del
+   blog que hay allí. Las de la web siempre mandan.
 4. Comprueba que gonlabs.es responde.
 
 Al terminar debe poner «Copia de seguridad: OK», «Web copiada: OK» y «responde: 200».
 
 > **Ojo:** `publicar.cmd` sube lo último que hay guardado en git (el último
-> commit). El blog lo guarda solo, pero si has cambiado proyectos u otros archivos,
-> antes haz un commit:
+> commit). Si has cambiado proyectos u otros archivos, antes haz un commit:
 > ```
 > git add -A
 > git commit -m "Qué he cambiado"
 > ```
 > Desde VS Code: pestaña «Control de código fuente», escribe el mensaje y pulsa
 > «Confirmar».
-
-**Por qué solo tú puedes publicar:** la web no tiene ningún panel de edición ni
-contraseña. Para cambiarla hacen falta tu PC, con el editor y el repositorio, y tu
-clave SSH de la Raspberry (`gonie@raspgon`).
 
 ---
 
@@ -209,12 +212,46 @@ git push
 
 ---
 
+## 5. La zona de desarrollador por dentro
+
+- **Cómo funciona:**
+  - **Página:** `gonie.es/dev/index.html` (con `assets/js/dev.js`). Sin sesión no
+    puede cambiar nada.
+  - **Servidor:** `servidor.py`, en la Raspberry, en `~/gtl-dev/`. Es el que
+    comprueba la contraseña y escribe en `blog/`. Funciona como servicio
+    (`gtl-dev`), solo escucha dentro de la Raspberry, y nginx le pasa las
+    peticiones de `/dev/api/`.
+  - **Copia del código:** los archivos originales están en `herramientas/zona-dev/`.
+- **Instalarlo (una sola vez):** en la Raspberry
+  ```
+  bash ~/gtl-dev/instalar.sh
+  ```
+  Pide tu contraseña de `sudo` y luego la contraseña nueva de la zona de
+  desarrollador (mínimo 12 caracteres).
+- **Cambiar la contraseña:** en la Raspberry
+  ```
+  python3 ~/gtl-dev/servidor.py --cambiar-clave
+  sudo systemctl restart gtl-dev
+  ```
+- **Cómo se guarda la contraseña:** solo como hash (PBKDF2) en
+  `~/gtl-dev/config.json`, que solo puede leer tu usuario. Nadie, ni siquiera
+  Claude, la ve escrita.
+- **Si cambias `servidor.py`:** cópialo a la Raspberry y reinicia el servicio:
+  ```
+  scp herramientas/zona-dev/servidor.py gonie@raspgon:~/gtl-dev/
+  ssh gonie@raspgon sudo systemctl restart gtl-dev
+  ```
+
+---
+
 ## Si algo falla
 
 | Problema | Solución |
 |---|---|
-| El editor dice «Este navegador no puede editar archivos» | Ábrelo con Chrome o Edge. |
-| El editor dice que la carpeta no tiene `entradas.json` | Has elegido otra carpeta: elige `gonie.es\blog`. |
-| `publicar.cmd` falla en la copia de seguridad | La Raspberry está apagada o sin red, o no está tu clave SSH. Prueba `ssh gonie@raspgon`. |
+| La zona de desarrollador dice «El servidor … no responde» | El servicio está parado. En la Raspberry: `sudo systemctl restart gtl-dev` y mira `journalctl -u gtl-dev -n 30`. |
+| «Demasiados intentos» | Espera 15 minutos (o reinicia el servicio en la Raspberry). |
+| No recuerdo la contraseña | Ponla nueva con `--cambiar-clave` (apartado 5). |
+| He borrado una entrada sin querer | Las versiones anteriores están en `~/gtl-dev/copias/` en la Raspberry, y en git si habías publicado con `publicar.cmd`. |
+| `publicar.cmd` falla al empezar | La Raspberry está apagada o sin red, o no está tu clave SSH. Prueba `ssh gonie@raspgon`. |
 | Los cambios de CSS o JS no se ven | Sube el `?v=` (apartado 2) o espera unas horas. |
 | Algo se ha roto en la web | En la Raspberry hay una copia por cada publicación (`~/backup-web-*.tar.gz`). |

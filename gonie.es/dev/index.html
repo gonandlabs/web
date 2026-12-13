@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Zona de desarrollador - GTL</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+    <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="../favicon.ico?v=2">
+    <link rel="stylesheet" href="../assets/css/style.css?v=2026121320264">
+</head>
+<body class="zona-dev">
+
+    <div class="desktop">
+
+        <!-- INICIO DE SESIÓN (lo maneja assets/js/dev.js) -->
+        <div class="window dev-entrar active" id="devEntrar" hidden>
+            <div class="title-bar">
+                <span class="title-bar-text">
+                    <img src="../assets/img/icons/computer.ico" alt="">
+                    Zona de desarrollador
+                </span>
+                <div class="window-buttons">
+                    <a class="btn-close" href="../index.html" title="Cerrar y volver al escritorio">×</a>
+                </div>
+            </div>
+            <form class="dev-login" id="devLogin" autocomplete="on">
+                <img src="../assets/img/icons/computer.ico" alt="" class="dev-login-icono">
+                <div>
+                    <p>Escribe la contraseña para publicar en «Mis blogs».</p>
+                    <label>Usuario <input value="gonie" disabled></label>
+                    <label>Contraseña <input type="password" id="devClave" autocomplete="current-password" required></label>
+                    <p class="dev-error" id="devErrorLogin" role="alert"></p>
+                </div>
+                <div class="dev-login-botones">
+                    <button type="submit">Aceptar</button>
+                    <a href="../index.html">Cancelar</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- EDITOR DE ENTRADAS -->
+        <div class="window dev-editor active" id="devEditor" hidden>
+            <div class="title-bar">
+                <span class="title-bar-text">
+                    <img src="../assets/img/icons/hoja.svg" alt="">
+                    Zona de desarrollador - Editor de «Mis blogs»
+                </span>
+                <div class="window-buttons">
+                    <a class="btn-close" href="../index.html" title="Cerrar y volver al escritorio">×</a>
+                </div>
+            </div>
+
+            <div class="dev-barra">
+                <button id="devNueva">Nueva entrada</button>
+                <button id="devGuardar">💾 Publicar cambios</button>
+                <button id="devBorrar">Borrar entrada</button>
+                <a href="../blog/index.html" target="_blank">Ver el blog ↗</a>
+                <button id="devSalir" class="dev-salir">Cerrar sesión</button>
+            </div>
+
+            <div class="dev-cuerpo">
+                <ul class="dev-lista" id="devLista" aria-label="Entradas"></ul>
+
+                <form class="dev-formulario" id="devFormulario" autocomplete="off">
+                    <label>Título
+                        <input id="titulo">
+                    </label>
+                    <div class="dev-fila">
+                        <label>Fecha
+                            <input id="fecha" type="date">
+                        </label>
+                        <label>Dirección (se rellena sola)
+                            <input id="id" title="Solo minúsculas, números y guiones">
+                        </label>
+                    </div>
+                    <label>Resumen (lo que sale en la lista)
+                        <input id="resumen">
+                    </label>
+                    <label>Imagen de portada (opcional)
+                        <span class="dev-con-boton">
+                            <input id="imagen" placeholder="img/foto.jpg">
+                            <button type="button" id="devPortada">Subir…</button>
+                        </span>
+                    </label>
+                    <label>Texto
+                        <textarea id="texto" spellcheck="true"></textarea>
+                    </label>
+                    <span class="dev-con-boton">
+                        <button type="button" id="devMeterImagen">Meter una imagen en el texto…</button>
+                    </span>
+                    <p class="dev-ayuda">
+                        <b>## Subtítulo</b> · <b>**negrita**</b> · <i>*cursiva*</i> · [texto](https://enlace) ·
+                        ![descripción](img/foto.jpg) · «- » para listas · «&gt; » para citas ·
+                        una línea con solo un enlace de YouTube mete el vídeo.
+                    </p>
+                    <input type="file" id="devArchivo" accept="image/jpeg,image/png,image/gif,image/webp" hidden>
+                </form>
+
+                <div class="dev-vista blog-pagina" aria-label="Vista previa">
+                    <h1 id="vistaTitulo"></h1>
+                    <p class="blog-fecha" id="vistaFecha"></p>
+                    <div class="blog-texto" id="vistaTexto"></div>
+                </div>
+            </div>
+
+            <footer class="status-bar" id="devEstado">Cargando…</footer>
+        </div>
+
+        <div class="taskbar">
+            <a class="start-button" href="../index.html" aria-label="Inicio">
+                <img src="../assets/img/logos/win-logo.png" alt="Inicio" class="windows-logo">
+            </a>
+            <div class="taskbar-windows">
+                <span class="task-window active">
+                    <img src="../assets/img/icons/computer.ico" alt="">
+                    Zona de desarrollador
+                </span>
+            </div>
+            <span class="clock" id="clock">12:00</span>
+        </div>
+
+    </div>
+
+    <script src="../assets/js/articulo.js?v=2026121320264"></script>
+    <script src="../assets/js/blog.js?v=2026121320264"></script>
+    <script src="../assets/js/dev.js?v=2026121320264"></script>
+</body>
+</html>

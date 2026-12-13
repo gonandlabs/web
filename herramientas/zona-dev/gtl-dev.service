@@ -1,0 +1,25 @@
+# Servicio de la zona de desarrollador (servidor.py), como el usuario gonie.
+# Se instala con instalar.sh (ver el README de esta carpeta).
+[Unit]
+Description=GTL - Zona de desarrollador (publicar entradas del blog)
+After=network.target
+
+[Service]
+User=gonie
+Group=gonie
+WorkingDirectory=/home/gonie/gtl-dev
+ExecStart=/usr/bin/python3 /home/gonie/gtl-dev/servidor.py
+Restart=on-failure
+RestartSec=3
+# Endurecimiento: solo puede escribir en la carpeta del blog y en la suya
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/www/gonie.es/blog /home/gonie/gtl-dev
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target

@@ -259,6 +259,8 @@ ENTRADAS_INICIO.forEach(([id, texto]) => {
     if (ventana) opcionInicio(ventana.dataset.icon, texto, () => abrir(ventana));
 });
 listaInicio.append(Object.assign(document.createElement("hr"), { className: "menu-inicio-separador" }));
+// Zona de desarrollador: para publicar entradas del blog (pide contraseña; dev/index.html)
+opcionInicio("assets/img/icons/hoja.svg", "Zona de desarrollador", () => { location.href = "dev/index.html"; });
 opcionInicio("assets/img/icons/computer.ico", "Apagar...", apagar);
 document.querySelector(".taskbar").append(menuInicio);
 
