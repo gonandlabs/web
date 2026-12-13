@@ -2251,3 +2251,134 @@ a.start-button {
 @media (prefers-reduced-motion: reduce) {
     .carpeta-proyecto .foto-asoma { transition: none; }
 }
+
+
+/* =========================================================
+   EASTER EGG: Mi PC se rompe (script.js, miPcRoto)
+   <body data-pc-roto="1…9">: cuanto más alto, más roto
+   ========================================================= */
+
+/* 1+: el icono de Mi PC tiembla, cada vez más */
+[data-pc-roto] .desktop-icon[data-window="pcWindow"] img {
+    animation: pc-tiembla 0.12s infinite alternate;
+    --temblor: 3px;
+}
+[data-pc-roto="1"] .desktop-icon[data-window="pcWindow"] img,
+[data-pc-roto="2"] .desktop-icon[data-window="pcWindow"] img { --temblor: 1px; }
+
+@keyframes pc-tiembla {
+    from { translate: calc(var(--temblor) * -1) 0; }
+    to   { translate: var(--temblor) 0; }
+}
+
+/* 3+: reloj de arena */
+:is([data-pc-roto="3"], [data-pc-roto="4"], [data-pc-roto="5"], [data-pc-roto="6"],
+    [data-pc-roto="7"], [data-pc-roto="8"], [data-pc-roto="9"]),
+:is([data-pc-roto="3"], [data-pc-roto="4"], [data-pc-roto="5"], [data-pc-roto="6"],
+    [data-pc-roto="7"], [data-pc-roto="8"], [data-pc-roto="9"]) * {
+    cursor: wait !important;
+}
+
+/* 4+: el escritorio da sacudidas de vez en cuando */
+:is([data-pc-roto="4"], [data-pc-roto="5"], [data-pc-roto="6"], [data-pc-roto="7"], [data-pc-roto="8"]) .desktop {
+    animation: pc-sacudida 2.2s infinite;
+}
+[data-pc-roto="9"] .desktop {
+    animation: pc-sacudida 0.5s infinite;
+}
+
+@keyframes pc-sacudida {
+    0%, 80%, 100% { translate: 0 0; }
+    84% { translate: -4px 2px; }
+    88% { translate: 5px -2px; }
+    92% { translate: -3px -1px; }
+    96% { translate: 2px 2px; }
+}
+
+/* 6+: las ventanas se tuercen */
+:is([data-pc-roto="6"], [data-pc-roto="7"], [data-pc-roto="8"], [data-pc-roto="9"]) .window:not(.dialogo) {
+    rotate: var(--torcido, 0deg);
+    transition: rotate 0.4s ease-out;
+}
+
+/* 7+: los colores se estropean */
+:is([data-pc-roto="7"], [data-pc-roto="8"]) .desktop {
+    filter: hue-rotate(70deg) saturate(1.6);
+}
+[data-pc-roto="9"] .desktop {
+    filter: hue-rotate(160deg) saturate(2) contrast(1.3);
+}
+
+/* 8+: los iconos del escritorio se caen */
+:is([data-pc-roto="8"], [data-pc-roto="9"]) .desktop-icon {
+    translate: 0 var(--caida, 0);
+    rotate: var(--giro-caida, 0deg);
+    transition: translate 0.5s cubic-bezier(0.5, 0, 1, 0.6), rotate 0.5s;
+}
+
+/* Errores flotantes (niveles 5 y 9) */
+.window.dialogo.error-pc {
+    transform: none;
+}
+
+.icono-error {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #FF0000;
+    color: #fff;
+    font: bold 24px/1 Arial, sans-serif;
+    box-shadow: inset -2px -2px 0 #800000;
+}
+
+/* 10: pantallazo azul */
+.pantallazo-azul {
+    position: fixed;
+    inset: 0;
+    z-index: 100001;
+    display: grid;
+    place-items: center;
+    background: #0000AA;
+    color: #fff;
+    font: 16px/1.35 "Lucida Console", "Courier New", monospace;
+    cursor: none;
+}
+
+.pa-caja {
+    max-width: 640px;
+    padding: 20px;
+}
+
+.pa-caja p {
+    margin: 0 0 1.2em;
+    white-space: pre-wrap;
+}
+
+.pa-titulo,
+.pa-centro {
+    text-align: center;
+}
+
+.pa-titulo span {
+    padding: 0 6px;
+    background: #AAAAAA;
+    color: #0000AA;
+}
+
+.pa-cursor {
+    animation: pa-parpadeo 1s steps(1) infinite;
+}
+
+@keyframes pa-parpadeo {
+    50% { visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-pc-roto] .desktop,
+    [data-pc-roto] .desktop-icon[data-window="pcWindow"] img {
+        animation: none !important;
+    }
+}

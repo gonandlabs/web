@@ -591,3 +591,159 @@ animar("Greeting");
     pantalla.addEventListener("click", terminar);
     document.addEventListener("keydown", terminar);
 })();
+
+
+/* ---------- Easter egg: Mi PC se rompe ----------
+   Cada clic en el icono Mi PC lo estropea un poco más (niveles
+   1–9 en <body data-pc-roto>, con los efectos en style.css);
+   al décimo, pantallazo azul. Una tecla o clic lo reinicia todo.
+   Si se deja en paz 20 s, se recupera solo. */
+(function miPcRoto() {
+    const icono = document.querySelector('.desktop-icon[data-window="pcWindow"]');
+    if (!icono) return;
+
+    const FRASES = [
+        null,
+        ["LookDown",        "Eso es Mi PC. Todavía no hace nada… creo."],
+        ["IdleEyeBrowRaise","¿Por qué sigues pinchando ahí?"],
+        ["Processing",      "Mi PC está pensando. Dale un momento."],
+        ["Alert",           "Ehh, que se está calentando."],
+        ["GetAttention",    "¡Para! ¡Que lo vas a romper!"],
+        ["Searching",       "Estoy buscando el manual de instrucciones…"],
+        ["CheckingSomething","Esto ya no tiene buena pinta."],
+        ["Hide",            "Yo no he sido."],
+        ["GoodBye",         "Ha sido un placer…"],
+    ];
+    const ERRORES = [
+        "Mi PC ha provocado un error de protección general en el módulo GTL.EXE.",
+        "No se puede leer la unidad C:. ¿Desea Abortar, Reintentar o Ignorar?",
+        "Memoria insuficiente para mostrar este mensaje de memoria insuficiente.",
+        "El robot de sumo ha empujado al procesador fuera del dohyo.",
+        "Se ha detectado café en el teclado.",
+    ];
+
+    let nivel = 0;
+    let curacion = null;
+    let reloj = null;
+    let horaGuardada = "";
+    const relojEl = document.getElementById("clock");
+
+    function errorFlotante(i, x, y) {
+        const d = document.createElement("div");
+        d.className = "window dialogo active error-pc";
+        d.setAttribute("role", "alertdialog");
+        d.style.left = x + "px";
+        d.style.top = y + "px";
+        d.innerHTML =
+            '<div class="title-bar"><span class="title-bar-text">Mi PC</span>' +
+            '<div class="window-buttons"><button class="btn-close" title="Cerrar">×</button></div></div>' +
+            '<div class="dialogo-cuerpo"><span class="icono-error" aria-hidden="true">×</span>' +
+            '<div class="dialogo-texto"><p></p></div></div>' +
+            '<div class="dialogo-botones"><button class="boton-95">Aceptar</button></div>';
+        d.querySelector("p").textContent = ERRORES[i % ERRORES.length];
+        d.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => d.remove()));
+        document.body.append(d);
+    }
+
+    function aplicar() {
+        document.body.dataset.pcRoto = nivel;
+
+        // Nivel 6: cada ventana visible se tuerce un poco, a su manera
+        if (nivel === 6) {
+            document.querySelectorAll(".window:not([hidden])").forEach((v) => {
+                v.style.setProperty("--torcido", `${(Math.random() * 6 - 3).toFixed(1)}deg`);
+            });
+        }
+        // Nivel 7: el reloj se vuelve loco
+        if (nivel === 7 && relojEl && !reloj) {
+            horaGuardada = relojEl.textContent;
+            reloj = setInterval(() => {
+                relojEl.textContent = Math.random() < 0.5 ? "??:??"
+                    : `${Math.floor(Math.random() * 99)}:${String(Math.floor(Math.random() * 99)).padStart(2, "0")}`;
+            }, 180);
+        }
+        // Nivel 8: los iconos del escritorio se caen
+        if (nivel === 8) {
+            document.querySelectorAll(".desktop-icon").forEach((ic) => {
+                ic.style.setProperty("--caida", `${Math.round(Math.random() * 40 + 10)}px`);
+                ic.style.setProperty("--giro-caida", `${Math.round(Math.random() * 50 - 25)}deg`);
+            });
+        }
+        // Nivel 5: un error. Nivel 9: una cascada de errores
+        if (nivel === 5) errorFlotante(0, window.innerWidth / 2 - 180, window.innerHeight / 3);
+        if (nivel === 9) {
+            for (let i = 0; i < 14; i++) {
+                setTimeout(() => errorFlotante(i + 1, 40 + i * 26, 30 + i * 22), i * 70);
+            }
+        }
+
+        const frase = FRASES[nivel];
+        if (frase) { animar(frase[0]); decir(frase[1]); }
+    }
+
+    function curar() {
+        nivel = 0;
+        delete document.body.dataset.pcRoto;
+        clearInterval(reloj);
+        reloj = null;
+        document.querySelectorAll(".error-pc").forEach((d) => d.remove());
+        document.querySelectorAll(".window").forEach((v) => v.style.removeProperty("--torcido"));
+        document.querySelectorAll(".desktop-icon").forEach((ic) => {
+            ic.style.removeProperty("--caida");
+            ic.style.removeProperty("--giro-caida");
+        });
+        if (relojEl && horaGuardada) relojEl.textContent = horaGuardada;
+        horaGuardada = "";
+    }
+
+    function pantallazoAzul() {
+        clearTimeout(curacion);
+        const pantalla = document.createElement("div");
+        pantalla.className = "pantallazo-azul";
+        pantalla.setAttribute("role", "alert");
+        pantalla.innerHTML =
+            '<div class="pa-caja">' +
+            '<p class="pa-titulo"><span>GTL</span></p>' +
+            "<p>Se ha producido una excepción fatal 0E en 0028:C0FFEE42 en VxD MIPC(01) +\n" +
+            "00010E36. Se cerrará la aplicación actual.</p>" +
+            "<p>*  Pulse cualquier tecla para terminar la aplicación actual.\n" +
+            "*  Pulse CTRL+ALT+SUPR para reiniciar el equipo. Perderá\n" +
+            "   toda la información no guardada en todas las aplicaciones.\n" +
+            "*  Deje de hacer clic en Mi PC.</p>" +
+            '<p class="pa-centro">Pulse cualquier tecla para continuar <span class="pa-cursor">_</span></p>' +
+            "</div>";
+        document.body.append(pantalla);
+
+        function reiniciar() {
+            document.removeEventListener("keydown", reiniciar);
+            curar();
+            pantalla.style.background = "#000";
+            pantalla.textContent = "";
+            barridoCRT(pantalla, () => {
+                pantalla.remove();
+                animar("Wave");
+                decir("Uf. Ya está. Mejor no vuelvas a tocar Mi PC, ¿vale?");
+            });
+        }
+        // Un instante después, para que el propio clic no lo cierre
+        setTimeout(() => {
+            pantalla.addEventListener("click", reiniciar);
+            document.addEventListener("keydown", reiniciar);
+        }, 400);
+    }
+
+    icono.addEventListener("click", () => {
+        if (nivel >= 10) return;
+        nivel += 1;
+        clearTimeout(curacion);
+        if (nivel === 10) {
+            pantallazoAzul();
+            return;
+        }
+        aplicar();
+        curacion = setTimeout(() => {
+            curar();
+            decir("Parece que Mi PC se ha recuperado. Menos mal.");
+        }, 20000);
+    });
+})();
