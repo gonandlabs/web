@@ -2172,3 +2172,19 @@ a.start-button {
     font-size: 11px;
     color: #404040;
 }
+
+/* Mis proyectos: miniatura con la foto del proyecto (vista «Miniaturas» de Windows).
+   Los proyectos sin foto siguen con el icono de carpeta, centrado en el mismo hueco. */
+.folder-view .file-icon img {
+    margin: 8px 0;
+}
+.folder-view .file-icon img.miniatura {
+    width: 64px;
+    height: 64px;
+    margin: 0;
+    object-fit: cover;
+    image-rendering: auto;
+    background: #fff;
+    border: 2px solid #fff;
+    box-shadow: var(--campo);
+}
