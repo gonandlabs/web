@@ -337,3 +337,16 @@ document.querySelectorAll(".ficha-window, .premio-window").forEach((ventana, i) 
         colocarPremio();
     });
 });
+
+
+/* ---------- Historial de Internet ----------
+   Apunta este artículo en «Páginas visitadas recientemente» del navegador
+   del escritorio (internet.js lo lee de localStorage). */
+try {
+    const CLAVE = "gtl-visitadas";
+    const h = "proyectos/" + location.pathname.split("/").pop();
+    const t = (document.querySelector(".articulo h1, h1")?.textContent || document.title).trim();
+    const lista = (JSON.parse(localStorage.getItem(CLAVE)) || []).filter((v) => (v.h || v.w) !== h);
+    lista.unshift({ t, h, d: Date.now() });
+    localStorage.setItem(CLAVE, JSON.stringify(lista.slice(0, 12)));
+} catch { /* sin localStorage: no pasa nada */ }

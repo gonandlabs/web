@@ -38,7 +38,7 @@
         contactWindow:  "Pulsa el botón de copiar junto a cada dato y lo tendrás listo para pegar.",
         photoWindow:    "En Ver puedes acercar, alejar o volver al tamaño real de la foto.",
         visorWindow:    "En Ver puedes acercar, alejar o volver al tamaño real de la imagen.",
-        internetWindow: "Escribe en el Buscador GTL o pulsa una de las búsquedas sugeridas. Con ◄ y ► vuelves atrás y adelante.",
+        internetWindow: "Pincha en la caja de búsqueda y prueba alguna de las sugerencias… Abajo tienes las páginas que has visitado. Con ◄ y ► vuelves atrás y adelante.",
         trashWindow:    "La Papelera está vacía... de momento.",
     };
     const AYUDA_GENERAL = "Arrastra la ventana por su barra de título y usa _ □ × para minimizarla, maximizarla o cerrarla.";

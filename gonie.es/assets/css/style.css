@@ -2737,16 +2737,47 @@ a.start-button {
     color: white;
 }
 
-.ie-populares {
+/* Portada: páginas visitadas recientemente */
+.ie-recientes {
     margin-top: 18px;
-    width: min(100%, 400px);
+    width: min(100%, 420px);
     font-family: var(--fuente);
     font-size: 13px;
 }
 
-.ie-populares p { margin: 0 0 4px; color: var(--gris-oscuro); }
-.ie-populares ul { margin: 0; padding-left: 18px; }
-.ie-populares li { margin: 3px 0; }
+.ie-recientes > p { margin: 0 0 6px; color: var(--gris-oscuro); }
+
+.ie-recientes ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ie-recientes li {
+    display: grid;
+    grid-template-columns: 18px 1fr auto;
+    column-gap: 4px;
+    margin: 0 0 6px;
+}
+
+/* globito de página delante de cada una */
+.ie-recientes li::before {
+    content: "";
+    grid-row: span 2;
+    width: 16px;
+    height: 16px;
+    margin-top: 1px;
+    background: url("../img/icons/globo.ico") center / contain no-repeat;
+}
+
+.ie-recientes cite {
+    grid-column: 2 / 4;
+    color: #006621;
+    font-size: 11px;
+    font-style: normal;
+}
+
+.ie-fecha { color: var(--gris-oscuro); font-size: 11px; white-space: nowrap; }
 
 /* Resultados */
 .ie-cabecera {
@@ -2779,3 +2810,116 @@ a.start-button {
 .ie-resultados p { margin: 2px 0 0; font-size: 14px; line-height: 1.35; }
 
 .ie-vacio { margin-top: 14px; }
+
+/* Barra de estado de módem: a la derecha, dos lucecitas (TX/RX) y la velocidad.
+   Va en ::after para que no se borre cuando se cambia el texto de la barra. */
+#internetWindow .status-bar {
+    position: relative;
+    padding-right: 96px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#internetWindow .status-bar::after {
+    content: attr(data-modem);
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    right: 3px;
+    width: 84px;
+    padding-left: 26px;
+    box-sizing: border-box;
+    box-shadow: var(--hundido);
+    font-size: 11px;
+    line-height: 16px;
+    background:
+        radial-gradient(circle, #3c3 0 3px, transparent 3.5px) 5px 50% / 8px 8px no-repeat,
+        radial-gradient(circle, #3c3 0 3px, transparent 3.5px) 14px 50% / 8px 8px no-repeat,
+        var(--gris);
+}
+
+/* sin conexión: luces apagadas */
+#internetWindow .status-bar[data-modem=""]::after,
+#internetWindow .status-bar:not([data-modem])::after {
+    background:
+        radial-gradient(circle, #363 0 3px, transparent 3.5px) 5px 50% / 8px 8px no-repeat,
+        radial-gradient(circle, #363 0 3px, transparent 3.5px) 14px 50% / 8px 8px no-repeat,
+        var(--gris);
+}
+
+/* transmitiendo: las luces parpadean a destiempo */
+#internetWindow .status-bar.transmitiendo::after {
+    animation: modem-luces 0.24s steps(1) infinite;
+}
+
+@keyframes modem-luces {
+    0% {
+        background:
+            radial-gradient(circle, #6f6 0 3px, transparent 3.5px) 5px 50% / 8px 8px no-repeat,
+            radial-gradient(circle, #363 0 3px, transparent 3.5px) 14px 50% / 8px 8px no-repeat,
+            var(--gris);
+    }
+    50% {
+        background:
+            radial-gradient(circle, #363 0 3px, transparent 3.5px) 5px 50% / 8px 8px no-repeat,
+            radial-gradient(circle, #6f6 0 3px, transparent 3.5px) 14px 50% / 8px 8px no-repeat,
+            var(--gris);
+    }
+}
+
+/* Easter eggs del buscador */
+.ie-huevo { margin-top: 12px; }
+
+.ie-descarga { font-family: var(--fuente); font-size: 13px; }
+
+.ie-progreso {
+    height: 18px;
+    padding: 2px;
+    box-shadow: var(--hundido);
+    background: white;
+}
+
+.ie-progreso div {
+    width: 0;
+    height: 100%;
+    background: repeating-linear-gradient(90deg, var(--azul) 0 10px, transparent 10px 12px);
+    transition: width 0.3s;
+}
+
+.ie-progreso-texto { margin: 4px 0 0; color: var(--gris-oscuro); }
+
+.ie-error { color: #b00000; font-weight: bold; }
+
+.ie-gatos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ie-gatos button {
+    padding: 2px;
+    border: 0;
+    background: var(--gris);
+    box-shadow: var(--relieve);
+}
+
+.ie-gatos img {
+    display: block;
+    width: 140px;
+    height: 105px;
+    object-fit: cover;
+}
+
+.ie-barrel-roll {
+    animation: ie-barrel-roll 1.2s ease-in-out;
+}
+
+@keyframes ie-barrel-roll {
+    to { rotate: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ie-barrel-roll { animation: none; }
+    #internetWindow .status-bar.transmitiendo::after { animation: none; }
+}

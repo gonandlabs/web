@@ -1,7 +1,9 @@
 /* ---------- Internet: un navegador tipo Explorer con el «Buscador GTL» ----------
    No sale a internet de verdad: busca dentro de esta web (proyectos y ventanas).
-   - Página de inicio: logo, caja de búsqueda y búsquedas sugeridas.
-   - Al escribir (o al pinchar en la caja) salen sugerencias que se pueden pulsar.
+   - Portada: logo, caja de búsqueda y «Páginas visitadas recientemente»
+     (las que has abierto de verdad en esta web; se guardan en localStorage).
+   - Al pinchar en la caja salen búsquedas easter egg que se pueden pulsar.
+   - Barra de estado de módem: marca, conecta a 56,6 Kbps y parpadea al descargar.
    - Los resultados de un proyecto llevan a su artículo; los de una ventana la abren.
    - Atrás / Adelante / Inicio funcionan con un historial propio. */
 (function internet() {
@@ -36,8 +38,8 @@
           claves: "proyectos robots robotica electronica cacharros" },
     ];
 
-    // Búsquedas sugeridas: cada una con sus resultados elegidos a mano
-    const SUGERIDAS = [
+    // Búsquedas con resultados elegidos a mano (si alguien las escribe tal cual)
+    const ELEGIDAS = [
         { q: "proyectos de robótica de Gonzalo",
           hrefs: ["robot-sumo-2026", "robot-sumo-2025", "robot-cartesiano", "roomba-teledirigida", "lidar"] },
         { q: "quién es Gonzalo Andrés",
@@ -47,8 +49,222 @@
     ];
 
     const normal = (t) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
-    // Primer párrafo de cada artículo, para el texto de debajo de cada resultado
+    /* ---------- Módem (barra de estado) ----------
+       El texto va en la barra; las lucecitas y la velocidad las pinta el CSS
+       (::after), así no se pierden cuando menus.js escribe un aviso en la barra. */
+    let conectado = false;
+    let conectando = null;
+    const VELOCIDAD = "Conectado a 56,6 Kbps";
+
+    function modem(texto, transmitiendo = false) {
+        estado.textContent = texto;
+        estado.classList.toggle("transmitiendo", transmitiendo);
+    }
+
+    function conectar() {
+        if (conectado) return Promise.resolve();
+        if (conectando) return conectando;
+        estado.dataset.modem = "";
+        conectando = (async () => {
+            const pasos = [
+                ["Marcando… ☎ (piii-pooo-piii)", 1100],
+                ["Negociando con el módem… KRRRSHHHHH ¡bip-bop!", 1400],
+                ["Verificando nombre de usuario y contraseña…", 900],
+                ["Iniciando sesión en la red…", 700],
+            ];
+            for (const [texto, ms] of pasos) {
+                modem(texto, true);
+                await espera(ms);
+            }
+            conectado = true;
+            estado.dataset.modem = "56,6K";
+            modem(VELOCIDAD);
+        })();
+        return conectando;
+    }
+
+    // «Descarga» una página: unos instantes con las luces parpadeando
+    async function descargar(direccion, kb) {
+        await conectar();
+        modem(`Abriendo página ${direccion}…`, true);
+        await espera(350);
+        modem(`Descargando ${kb} KB (a 5,2 KB/s)…`, true);
+        await espera(Math.min(1200, 250 + kb * 60));
+        modem(VELOCIDAD);
+    }
+
+    // Conecta cada vez que se abre la ventana (si aún no lo estaba)
+    // (y si está en la portada, la repinta para que salgan las últimas visitas)
+    new MutationObserver(() => {
+        if (ventana.hidden) return;
+        conectar();
+        if (historial[pos] === null) pintarInicio();
+    })
+        .observe(ventana, { attributes: true, attributeFilter: ["hidden"] });
+    if (!ventana.hidden) conectar();
+    else modem("Sin conexión");
+
+    /* ---------- Páginas visitadas recientemente ----------
+       Los artículos se apuntan solos (articulo.js); las ventanas, aquí al abrirlas. */
+    const CLAVE = "gtl-visitadas";
+    const leerVisitadas = () => {
+        try { return JSON.parse(localStorage.getItem(CLAVE)) || []; } catch { return []; }
+    };
+    function apuntar(entrada) {
+        try {
+            const lista = leerVisitadas().filter((v) => (v.h || v.w) !== (entrada.h || entrada.w));
+            lista.unshift({ ...entrada, d: Date.now() });
+            localStorage.setItem(CLAVE, JSON.stringify(lista.slice(0, 12)));
+        } catch { /* sin localStorage: no pasa nada */ }
+    }
+    const APUNTABLES = ["mainWindow", "projectsWindow", "cvWindow", "contactWindow", "imagesWindow", "miscWindow", "langWindow"];
+    APUNTABLES.forEach((id) => {
+        const v = document.getElementById(id);
+        if (!v) return;
+        new MutationObserver(() => {
+            // solo si la ha abierto alguien (no las que se abren solas al cargar)
+            if (!v.hidden && navigator.userActivation?.isActive) apuntar({ t: v.dataset.taskLabel || id, w: id });
+        }).observe(v, { attributes: true, attributeFilter: ["hidden"] });
+    });
+
+    // Si aún no has visitado casi nada, se rellena con unas cuantas de la casa
+    const DE_LA_CASA = [
+        { t: "Robot sumo 2026", h: "proyectos/robot-sumo-2026.html" },
+        { t: "Curriculum", w: "cvWindow" },
+        { t: "Hiladora", h: "proyectos/hiladora.html" },
+        { t: "Mis imágenes", w: "imagesWindow" },
+        { t: "Cortadora láser", h: "proyectos/cortadora-laser.html" },
+    ];
+
+    function cuando(d) {
+        if (!d) return "hace tiempo";
+        const dias = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(d).setHours(0, 0, 0, 0)) / 864e5);
+        const hora = new Date(d).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+        if (dias <= 0) return `hoy, ${hora}`;
+        if (dias === 1) return `ayer, ${hora}`;
+        return new Date(d).toLocaleDateString("es-ES", { day: "numeric", month: "short" });
+    }
+
+    function visitadas() {
+        const lista = leerVisitadas();
+        DE_LA_CASA.forEach((c) => {
+            if (lista.length < 6 && !lista.some((v) => (v.h || v.w) === (c.h || c.w))) lista.push(c);
+        });
+        return lista.slice(0, 6);
+    }
+
+    /* ---------- Easter eggs del desplegable de búsqueda ---------- */
+    const EASTER_EGGS = [
+        { q: "descargar más RAM", accion: descargarRam },
+        { q: "haz un barrel roll", accion: barrelRoll },
+        { q: "cómo librarme de Clippy", accion: librarmeDeClippy },
+        { q: "fotos de gatos", accion: fotosDeGatos },
+        { q: "google", accion: gugel },
+        { q: "¿cuánto tarda en cargar esta página?", accion: cuantoTarda },
+    ];
+    const esEasterEgg = (q) => EASTER_EGGS.find((e) => normal(e.q) === normal(q.trim()));
+
+    function decirClippy(anim, texto) {
+        if (typeof asistente === "undefined") return;
+        asistente.hidden = false;
+        if (typeof decir === "function") decir(texto);
+        if (typeof animar === "function" && !asistente.classList.contains("incognito")) animar(anim);
+    }
+
+    function parrafo(texto, clase = "") {
+        const p = document.createElement("p");
+        p.className = clase;
+        p.textContent = texto;
+        return p;
+    }
+
+    async function descargarRam(zona) {
+        const caja = document.createElement("div");
+        caja.className = "ie-descarga";
+        caja.innerHTML = `<p>Descargando <b>RAM_extra_64MB.exe</b> desde ram-gratis.gtl…</p>
+            <div class="ie-progreso"><div></div></div><p class="ie-progreso-texto">0%</p>`;
+        zona.append(caja);
+        const barra = caja.querySelector(".ie-progreso div");
+        const texto = caja.querySelector(".ie-progreso-texto");
+        for (const pct of [3, 9, 17, 31, 46, 58, 71, 84, 93, 97, 99, 99, 99]) {
+            if (!caja.isConnected) return;
+            barra.style.width = pct + "%";
+            texto.textContent = `${pct}% — quedan ${Math.max(1, Math.round((100 - pct) * 1.7))} minutos`;
+            modem(`Descargando RAM… ${pct}%`, true);
+            await espera(380);
+        }
+        if (!caja.isConnected) return;
+        texto.textContent = "99% — calculando tiempo restante…";
+        await espera(1400);
+        if (!caja.isConnected) return;
+        caja.append(parrafo("⚠ Error 640K: la RAM no se descarga, se compra. Y 640 KB deberían bastarle a cualquiera.", "ie-error"));
+        modem(VELOCIDAD);
+        decirClippy("GetAttention", "¿Descargar RAM? Eso no funciona así… pero el intento ha sido bonito.");
+    }
+
+    function barrelRoll(zona) {
+        zona.append(parrafo("¿Así? 🛩"));
+        ventana.classList.remove("ie-barrel-roll");
+        void ventana.offsetWidth;
+        ventana.classList.add("ie-barrel-roll");
+        ventana.addEventListener("animationend", () => ventana.classList.remove("ie-barrel-roll"), { once: true });
+    }
+
+    function librarmeDeClippy(zona) {
+        zona.append(parrafo("No se han encontrado resultados para «cómo librarme de Clippy»."),
+            parrafo("Sugerencias:"), (() => {
+                const ul = document.createElement("ul");
+                ["Comprueba que no lo estás diciendo en serio.", "Prueba a ser más amable con los clips.",
+                 "Clippy ha visto tu búsqueda."].forEach((t) => {
+                    const li = document.createElement("li");
+                    li.textContent = t;
+                    ul.append(li);
+                });
+                return ul;
+            })());
+        setTimeout(() => decirClippy("LookDown", "…lo he visto, ¿eh? No pasa nada. Estoy bien. De verdad."), 900);
+    }
+
+    function fotosDeGatos(zona) {
+        const gatos = [...document.querySelectorAll("#imagesWindow .file-icon[data-imagen]")]
+            .filter((i) => /gat/i.test(i.textContent + " " + (i.dataset.alt || "")));
+        zona.append(parrafo(`${gatos.length} imágenes de gatos (las únicas que importan):`));
+        const rejilla = document.createElement("div");
+        rejilla.className = "ie-gatos";
+        gatos.forEach((icono) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.title = icono.textContent.trim();
+            const img = document.createElement("img");
+            img.src = icono.dataset.imagen;
+            img.alt = icono.dataset.alt || "";
+            img.loading = "lazy";
+            b.append(img);
+            b.addEventListener("click", () => {
+                const visor = document.getElementById("visorWindow");
+                cargarEnVisor(visor, icono);
+                abrir(visor);
+            });
+            rejilla.append(b);
+        });
+        zona.append(rejilla);
+    }
+
+    function gugel(zona) {
+        zona.append(parrafo("¿«Gugel»? No me suena de nada."),
+            parrafo("Aquí solo existe GTL Busca. Además, en esta web todavía es 1998."));
+    }
+
+    async function cuantoTarda(zona) {
+        const p = parrafo("Calculando con tu conexión de 56,6 Kbps…");
+        zona.append(p);
+        await espera(2500);
+        if (p.isConnected) p.textContent = "Un poco menos que antes de que preguntaras. Paciencia, que el módem hace lo que puede.";
+    }
+
+    /* ---------- Búsqueda normal ---------- */
     const resumenes = new Map();
     function resumen(href) {
         if (!resumenes.has(href)) {
@@ -70,11 +286,11 @@
     }
 
     function buscar(q) {
-        const sug = SUGERIDAS.find((s) => normal(s.q) === normal(q));
-        if (sug) {
+        const elegida = ELEGIDAS.find((s) => normal(s.q) === normal(q));
+        if (elegida) {
             return [
-                ...(sug.ventanas || []).map((id) => VENTANAS.find((v) => v.ventana === id)),
-                ...(sug.hrefs || []).map((h) => proyectos.find((p) => p.href.includes(h + ".html"))),
+                ...(elegida.ventanas || []).map((id) => VENTANAS.find((v) => v.ventana === id)),
+                ...(elegida.hrefs || []).map((h) => proyectos.find((p) => p.href.includes(h + ".html"))),
             ].filter(Boolean);
         }
         const palabras = normal(q).split(/\s+/).filter((w) => w.length > 2 && !["de", "del", "los", "las", "con", "para", "como"].includes(w));
@@ -102,7 +318,7 @@
         else pintarResultados(entrada);
     }
 
-    // ---------- Caja de búsqueda con sugerencias ----------
+    // ---------- Caja de búsqueda con el desplegable de easter eggs ----------
     function cajaBusqueda(valor = "") {
         const form = document.createElement("form");
         form.className = "ie-busca";
@@ -118,9 +334,10 @@
         const lista = form.querySelector(".ie-sugerencias");
         campo.value = valor;
 
-        function mostrar() {
-            const t = normal(campo.value.trim());
-            const opciones = SUGERIDAS.map((s) => s.q).filter((q) => !t || normal(q).includes(t) ||
+        // al pinchar salen todos; al escribir, solo los que encajan
+        function mostrar(e) {
+            const t = e?.type === "input" ? normal(campo.value.trim()) : "";
+            const opciones = EASTER_EGGS.map((s) => s.q).filter((q) => !t || normal(q).includes(t) ||
                 t.split(/\s+/).some((w) => w.length > 2 && normal(q).includes(w)));
             lista.replaceChildren(...opciones.map((q) => {
                 const li = document.createElement("li");
@@ -133,6 +350,7 @@
             lista.hidden = !opciones.length;
         }
         campo.addEventListener("focus", mostrar);
+        campo.addEventListener("click", mostrar);
         campo.addEventListener("input", mostrar);
         campo.addEventListener("blur", () => { lista.hidden = true; });
         campo.addEventListener("keydown", (e) => {
@@ -168,37 +386,60 @@
 
     function pintarInicio() {
         url.value = INICIO;
-        estado.textContent = "Listo";
-        const sugeridas = document.createElement("div");
-        sugeridas.className = "ie-populares";
-        sugeridas.innerHTML = "<p>Búsquedas sugeridas:</p>";
+        if (conectado) descargar(INICIO, 4);
+
+        const bloque = document.createElement("div");
+        bloque.className = "ie-recientes";
+        bloque.append(parrafo("Páginas visitadas recientemente:"));
         const ul = document.createElement("ul");
-        SUGERIDAS.forEach(({ q }) => {
+        visitadas().forEach((v) => {
             const li = document.createElement("li");
             const a = document.createElement("a");
-            a.href = "#";
-            a.textContent = q;
-            a.addEventListener("click", (e) => { e.preventDefault(); ir(q); });
-            li.append(a);
+            a.href = v.h || "#";
+            a.textContent = v.t;
+            const dir = "http://busca.gtl/" + (v.h || v.w.replace(/Window$/, ""));
+            a.addEventListener("click", (e) => {
+                if (!v.w) return;                       // artículo: sigue el enlace
+                e.preventDefault();
+                abrir(document.getElementById(v.w));
+            });
+            let antes = "";
+            a.addEventListener("mouseenter", () => { antes = estado.textContent; modem(dir); });
+            a.addEventListener("mouseleave", () => modem(conectado ? VELOCIDAD : antes));
+            const cite = document.createElement("cite");
+            cite.textContent = dir.replace("http://", "");
+            const fecha = document.createElement("span");
+            fecha.className = "ie-fecha";
+            fecha.textContent = cuando(v.d);
+            li.append(a, fecha, cite);
             ul.append(li);
         });
-        sugeridas.append(ul);
+        bloque.append(ul);
+
         const portada = document.createElement("div");
         portada.className = "ie-portada";
-        portada.append(logo(false), cajaBusqueda(), sugeridas);
+        portada.append(logo(false), cajaBusqueda(), bloque);
         pagina.replaceChildren(portada);
         pagina.scrollTop = 0;
     }
 
     function pintarResultados(q) {
         url.value = INICIO + "buscar?q=" + q.trim().replace(/\s+/g, "+");
-        const resultados = buscar(q);
-        estado.textContent = `${resultados.length} resultado(s)`;
-
         const cabecera = document.createElement("div");
         cabecera.className = "ie-cabecera";
         cabecera.append(logo(true), cajaBusqueda(q));
 
+        const huevo = esEasterEgg(q);
+        if (huevo) {
+            const zona = document.createElement("div");
+            zona.className = "ie-huevo";
+            pagina.replaceChildren(cabecera, zona);
+            pagina.scrollTop = 0;
+            descargar(url.value, 3).then(() => { if (zona.isConnected) huevo.accion(zona); });
+            return;
+        }
+
+        const resultados = buscar(q);
         const lista = document.createElement("ol");
         lista.className = "ie-resultados";
         resultados.forEach((r) => {
@@ -211,8 +452,8 @@
                 e.preventDefault();
                 abrir(document.getElementById(r.ventana));
             });
-            a.addEventListener("mouseenter", () => { estado.textContent = "http://" + r.dir; });
-            a.addEventListener("mouseleave", () => { estado.textContent = `${resultados.length} resultado(s)`; });
+            a.addEventListener("mouseenter", () => modem("http://" + r.dir));
+            a.addEventListener("mouseleave", () => modem(VELOCIDAD));
             const dir = document.createElement("cite");
             dir.textContent = r.dir;
             const texto = document.createElement("p");
@@ -222,12 +463,10 @@
             lista.append(li);
         });
 
-        const vacio = document.createElement("p");
-        vacio.className = "ie-vacio";
-        vacio.textContent = `No hay nada en GTL que coincida con «${q}». Prueba con otras palabras o con una de las búsquedas sugeridas.`;
-
+        const vacio = parrafo(`No hay nada en GTL que coincida con «${q}». Prueba con otras palabras.`, "ie-vacio");
         pagina.replaceChildren(cabecera, resultados.length ? lista : vacio);
         pagina.scrollTop = 0;
+        descargar(url.value, 6 + resultados.length * 3);
     }
 
     btnAtras.addEventListener("click", () => { if (pos > 0) ir(historial[--pos], false); });
