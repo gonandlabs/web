@@ -2539,54 +2539,6 @@ a.start-button {
 }
 
 
-/* Easter egg: bombilla sobre la cabeza en mi foto (script.js, bombillaFoto) */
-.photo-view {
-    position: relative;
-}
-
-.bombilla {
-    position: absolute;
-    width: 34px;
-    height: 46px;
-    margin: -46px 0 0 -17px;
-    pointer-events: none;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 46'%3E%3Cpath d='M17 2a13 13 0 0 0-8 23c2 2 3 4 3 7h10c0-3 1-5 3-7A13 13 0 0 0 17 2z' fill='%23FFE94A' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M12 9q-4 3-3 9' stroke='%23fff' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3Crect x='12' y='33' width='10' height='3' fill='%23999' stroke='%23000'/%3E%3Crect x='12' y='37' width='10' height='3' fill='%23999' stroke='%23000'/%3E%3Cpath d='M14 41h6l-1 3h-4z' fill='%23555'/%3E%3C/svg%3E") no-repeat center / contain;
-    filter: drop-shadow(0 0 6px #FFF36B) drop-shadow(0 0 12px #FFD000);
-    transform-origin: 50% 100%;
-    animation: bombilla-enciende 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) both,
-               bombilla-vida 4s steps(1) forwards;
-}
-
-/* Rayitos alrededor */
-.bombilla::before {
-    content: "";
-    position: absolute;
-    inset: -12px -14px 6px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 62 52'%3E%3Cg stroke='%23FFD000' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M31 2v6M8 10l5 4M54 10l-5 4M2 28h6M54 28h6'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
-    animation: bombilla-rayos 0.6s ease-in-out infinite alternate;
-}
-
-@keyframes bombilla-enciende {
-    from { scale: 0; opacity: 0; }
-    to   { scale: 1; opacity: 1; }
-}
-
-@keyframes bombilla-rayos {
-    from { opacity: 0.3; scale: 0.9; }
-    to   { opacity: 1; scale: 1.05; }
-}
-
-/* Dura 4 s y se apaga (la quita script.js al terminar) */
-@keyframes bombilla-vida {
-    0%   { visibility: visible; }
-    100% { visibility: hidden; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .bombilla, .bombilla::before { animation-name: bombilla-vida; animation-duration: 4s; }
-}
-
-
 /* Clippy vuelve tras cerrarlo (script.js): sube poco a poco desde abajo,
    como si saliera del suelo justo encima de la barra de tareas
    (el clip-path esconde la parte que aún está «bajo tierra») */

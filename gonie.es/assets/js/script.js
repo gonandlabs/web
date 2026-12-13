@@ -917,37 +917,3 @@ animar("Greeting");
         }, 20000);
     });
 })();
-
-
-/* ---------- Easter egg: bombilla en mi foto ----------
-   5 clics seguidos (con menos de 1,5 s entre uno y otro) en la foto
-   del visor yo_con_mi_sudadera_favorita.jpg: se enciende una bombilla
-   encima de la cabeza, como cuando se te ocurre una idea. */
-(function bombillaFoto() {
-    const foto = document.querySelector("#photoWindow .photo");
-    if (!foto) return;
-    const vista = foto.parentElement;
-    let clics = 0;
-    let espera = null;
-
-    foto.addEventListener("click", () => {
-        clics += 1;
-        clearTimeout(espera);
-        espera = setTimeout(() => { clics = 0; }, 1500);
-        if (clics < 5 || vista.querySelector(".bombilla")) return;
-        clics = 0;
-
-        const bombilla = document.createElement("span");
-        bombilla.className = "bombilla";
-        bombilla.setAttribute("aria-hidden", "true");
-        // Encima de la cabeza: en la foto, el pelo empieza hacia el 54 % de ancho y el 18 % de alto
-        bombilla.style.left = `${foto.offsetLeft + foto.offsetWidth * 0.54}px`;
-        bombilla.style.top = `${foto.offsetTop + foto.offsetHeight * 0.18}px`;
-        bombilla.addEventListener("animationend", (e) => {
-            if (e.animationName === "bombilla-vida") bombilla.remove();
-        });
-        vista.append(bombilla);
-        animar("GetWizardy");
-        decir("¡Anda! Parece que se le ha ocurrido una idea. Seguro que es otro robot.");
-    });
-})();
