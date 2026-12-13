@@ -216,7 +216,194 @@
         t.focus();
     }));
 
-    window.addEventListener("beforeunload", (e) => { if (cambios) e.preventDefault(); });
+    // ---------- Pestañas ----------
+    document.querySelectorAll(".dev-pestanas [role=tab]").forEach((tab) => {
+        tab.addEventListener("click", () => {
+            document.querySelectorAll(".dev-pestanas [role=tab]").forEach((t) => {
+                t.setAttribute("aria-selected", String(t === tab));
+                $(t.dataset.panel).hidden = t !== tab;
+            });
+            if (tab.dataset.panel === "panelProyectos" && !proyectos.length) cargarProyectos();
+        });
+    });
+
+    // ---------- Proyectos ----------
+    let proyectos = [];
+    let proActual = null;          // slug del que se está editando
+    let proCambios = false;
+    const FICHA = { dificultad: "fichaDificultad", complejidad: "fichaComplejidad", coste: "fichaCoste", tiempo: "fichaTiempo", estado: "fichaEstado" };
+    const escHtml = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    async function cargarProyectos(elegido) {
+        try {
+            const r = await api("proyectos");
+            proyectos = r.proyectos;
+            $("fichaAreas").replaceChildren(...r.areas.map((a) => {
+                const l = document.createElement("label");
+                const c = Object.assign(document.createElement("input"), { type: "checkbox", value: a });
+                c.addEventListener("change", marcarProyecto);
+                const img = Object.assign(document.createElement("img"), { src: `../assets/img/skills/${a}.svg`, alt: "" });
+                l.append(c, img, a);
+                return l;
+            }));
+            pintarProyectos();
+            await elegirProyecto(elegido || proActual || proyectos[0]?.slug);
+        } catch (e) {
+            estado("No se han podido cargar los proyectos: " + e.message, true);
+        }
+    }
+
+    function pintarProyectos() {
+        $("proLista").replaceChildren(...proyectos.map((p) => {
+            const li = document.createElement("li");
+            li.textContent = p.corto;
+            const s = document.createElement("small");
+            s.textContent = p.slug + ".html";
+            li.append(s);
+            li.classList.toggle("activa", p.slug === proActual);
+            li.addEventListener("click", () => elegirProyecto(p.slug));
+            return li;
+        }));
+    }
+
+    async function elegirProyecto(slug) {
+        if (!slug) return;
+        if (proCambios && slug !== proActual && !confirm("Hay cambios sin publicar en este proyecto. ¿Descartarlos?")) return;
+        try {
+            const p = await api("proyecto?slug=" + encodeURIComponent(slug));
+            proActual = slug;
+            $("proTitulo").value = p.titulo;
+            $("proSubtitulo").value = p.subtitulo;
+            $("proCuerpo").value = p.cuerpo;
+            for (const [c, id] of Object.entries(FICHA)) $(id).value = p.ficha[c] || "";
+            const areas = (p.ficha.areas || "").split(/\s+/);
+            $("fichaAreas").querySelectorAll("input").forEach((c) => { c.checked = areas.includes(c.value); });
+            $("proVer").href = `../proyectos/${slug}.html`;
+            proCambios = false;
+            pintarProyectos();
+            vistaProyecto();
+            estado(`Editando «${p.corto}». Los cambios se ven en la web al pulsar «Publicar cambios».`);
+        } catch (e) {
+            estado("No se ha podido abrir el proyecto: " + e.message, true);
+        }
+    }
+
+    function marcarProyecto() {
+        proCambios = true;
+        estado("Cambios sin publicar en el proyecto.");
+        vistaProyecto();
+    }
+    ["proTitulo", "proSubtitulo", "proCuerpo", ...Object.values(FICHA)].forEach((id) => $(id).addEventListener("input", marcarProyecto));
+
+    // Vista previa: la página del proyecto en un iframe aislado (sin scripts)
+    let temporizadorVista;
+    function vistaProyecto() {
+        clearTimeout(temporizadorVista);
+        temporizadorVista = setTimeout(() => {
+            const base = new URL("../proyectos/", location.href).href;
+            const sub = $("proSubtitulo").value ? `<p class="cv-subtitle">${escHtml($("proSubtitulo").value)}</p>` : "";
+            $("proVista").srcdoc = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><base href="${base}">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>body{margin:0;background:#c0c0c0}.window.article-window{position:static;inset:auto;width:auto;max-width:none;height:100vh;max-height:none;translate:none;margin:0;box-sizing:border-box}</style>
+</head><body><div class="window article-window active"><article class="content cv articulo">
+<header class="cv-header"><h1>${escHtml($("proTitulo").value)}</h1>${sub}</header>
+${$("proCuerpo").value}</article></div></body></html>`;
+        }, 300);
+    }
+
+    $("proGuardar").addEventListener("click", async () => {
+        if (!proActual) return;
+        const ficha = { areas: [...$("fichaAreas").querySelectorAll("input:checked")].map((c) => c.value).join(" ") };
+        for (const [c, id] of Object.entries(FICHA)) ficha[c] = $(id).value;
+        $("proGuardar").disabled = true;
+        estado("Publicando el proyecto…");
+        try {
+            await api("proyecto", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ slug: proActual, titulo: $("proTitulo").value, subtitulo: $("proSubtitulo").value, cuerpo: $("proCuerpo").value, ficha }),
+            });
+            proCambios = false;
+            estado(`Publicado ✔ Ya se ve en gonlabs.es/proyectos/${proActual}.html`);
+        } catch (e) {
+            estado("No se ha podido publicar: " + e.message, true);
+        } finally {
+            $("proGuardar").disabled = false;
+        }
+    });
+
+    $("proNuevo").addEventListener("click", async () => {
+        if (proCambios && !confirm("Hay cambios sin publicar en este proyecto. ¿Descartarlos?")) return;
+        const corto = prompt("Nombre del proyecto nuevo (el que sale debajo del icono):");
+        if (!corto?.trim()) return;
+        const slug = prompt("Dirección de la página (solo minúsculas, números y guiones):", aDireccion(corto));
+        if (!slug) return;
+        estado("Creando el proyecto…");
+        try {
+            await api("proyecto-nuevo", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ slug, corto: corto.trim(), titulo: corto.trim() }),
+            });
+            proCambios = false;
+            await cargarProyectos(slug);
+            estado(`Proyecto «${corto.trim()}» creado ✔ Ya sale en «Mis proyectos». Escribe su contenido y pulsa «Publicar cambios».`);
+        } catch (e) {
+            estado("No se ha podido crear: " + e.message, true);
+        }
+    });
+
+    // Trozos de HTML listos para rellenar, donde está el cursor
+    function meter(html) {
+        const t = $("proCuerpo");
+        const antes = t.value.slice(0, t.selectionStart);
+        const salto = antes && !antes.endsWith("\n") ? "\n" : "";
+        t.setRangeText(salto + html, t.selectionStart, t.selectionEnd, "end");
+        t.dispatchEvent(new Event("input"));
+        t.focus();
+    }
+    const TROZOS = {
+        apartado: "<h2>Título del apartado</h2>\n<p>Texto del apartado.</p>\n",
+        parrafo: "<p>Texto.</p>\n",
+        lista: "<ul>\n    <li>Una cosa.</li>\n    <li>Otra cosa.</li>\n</ul>\n",
+    };
+    document.querySelectorAll("[data-trozo]").forEach((b) => b.addEventListener("click", () => {
+        if (!proActual) return;
+        if (b.dataset.trozo !== "youtube") return meter(TROZOS[b.dataset.trozo]);
+        const url = prompt("Enlace del vídeo de YouTube:");
+        const id = url && (url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{6,})/) || [])[1];
+        if (!id) { if (url) estado("Ese enlace no parece de YouTube.", true); return; }
+        meter(`<iframe class="articulo-video" src="https://www.youtube-nocookie.com/embed/${id}" title="Vídeo" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>\n`);
+    }));
+
+    const figura = (ruta, dentro) => dentro
+        ? `    <figure><a href="${ruta}" target="_blank"><img src="${ruta}" alt="Descripción de la foto" loading="lazy"></a><figcaption>Pie de foto.</figcaption></figure>\n`
+        : `<figure class="articulo-figura">\n    <a href="${ruta}" target="_blank"><img src="${ruta}" alt="Descripción de la foto" loading="lazy"></a>\n    <figcaption>Pie de foto.</figcaption>\n</figure>\n`;
+
+    let modoFoto = "foto";
+    $("proFoto").addEventListener("click", () => { modoFoto = "foto"; $("proArchivo").multiple = false; $("proArchivo").value = ""; if (proActual) $("proArchivo").click(); });
+    $("proGaleria").addEventListener("click", () => { modoFoto = "galeria"; $("proArchivo").multiple = true; $("proArchivo").value = ""; if (proActual) $("proArchivo").click(); });
+    $("proArchivo").addEventListener("change", async () => {
+        const archivos = [...$("proArchivo").files];
+        const rutas = [];
+        for (const f of archivos) {
+            if (f.size > 8 * 1024 * 1024) { estado(`${f.name} pasa de 8 MB.`, true); return; }
+            estado(`Subiendo ${f.name}…`);
+            try {
+                const r = await api(`imagen?proyecto=${encodeURIComponent(proActual)}&nombre=${encodeURIComponent(f.name)}`, { method: "POST", body: f });
+                rutas.push(r.ruta);
+            } catch (e) {
+                estado(`No se ha podido subir ${f.name}: ${e.message}`, true);
+                return;
+            }
+        }
+        if (!rutas.length) return;
+        if (modoFoto === "foto") meter(figura(rutas[0]));
+        else meter(`<div class="articulo-galeria contener">\n${rutas.map((r) => figura(r, true)).join("")}</div>\n`);
+        estado(`${rutas.length} foto(s) subida(s). Cambia la descripción y el pie, y pulsa «Publicar cambios».`);
+    });
+
+    window.addEventListener("beforeunload", (e) => { if (cambios || proCambios) e.preventDefault(); });
 
     // ¿Ya hay sesión abierta?
     (async () => {

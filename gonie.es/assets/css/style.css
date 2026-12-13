@@ -280,16 +280,22 @@ button:focus-visible {
     color: var(--gris-claro);
 }
 
+/* Maximizada: ocupa todo el escritorio menos la barra de tareas. Con !important
+   porque cada ventana tiene su propio ancho (#projectsWindow, #cvWindow…). */
 .window.maximized {
     top: 0 !important;
     left: 0 !important;
-    width: 100%;
-    max-width: none;
-    height: calc(100% - var(--taskbar-alto));
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: calc(100% - var(--taskbar-alto)) !important;
+    max-height: none !important;
+    translate: none !important;
 }
 
 .window.maximized .content {
     flex: 1;
+    max-height: none;
     overflow: auto;
 }
 
@@ -3083,11 +3089,26 @@ body.fondo-arcoiris .desktop {
     object-fit: cover;
 }
 
+/* Sin foto: el logo de GTL (el icono de la web y las letras) */
 .blog-miniatura.sin-foto {
+    position: relative;
     background:
-        url("../img/icons/globo.ico") center 40% / 32px no-repeat,
+        url("../../favicon.svg") center 34% / 56px no-repeat,
         repeating-linear-gradient(-45deg, #f2c300 0 8px, #222 8px 16px) bottom / 100% 8px no-repeat,
         var(--gris-claro);
+}
+
+.blog-miniatura.sin-foto::after {
+    content: "GTL";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14%;
+    color: var(--azul);
+    font: bold 22px/1 Georgia, "Times New Roman", serif;
+    letter-spacing: 3px;
+    text-align: center;
+    text-shadow: 1px 1px white;
 }
 
 .blog-titulo { margin: 0; font-size: 20px; line-height: 1.2; }
@@ -3319,4 +3340,161 @@ body.fondo-arcoiris .desktop {
     .dev-cuerpo { grid-template-columns: 1fr; overflow: auto; }
     .dev-lista { max-height: 140px; }
     .dev-vista { min-height: 200px; }
+}
+
+/* Zona de desarrollador: pestañas y editor de proyectos */
+.dev-pestanas {
+    display: flex;
+    gap: 2px;
+    padding: 6px 6px 0;
+    border-bottom: 2px solid white;
+    font-size: 13px;
+}
+
+.dev-pestanas [role=tab] {
+    padding: 3px 14px;
+    border: 0;
+    background: var(--gris);
+    box-shadow: inset 1px 1px white, inset -1px 0 var(--gris-oscuro);
+    font: inherit;
+}
+
+.dev-pestanas [role=tab][aria-selected=true] {
+    position: relative;
+    top: 2px;
+    padding-bottom: 5px;
+    font-weight: bold;
+}
+
+.dev-pestanas .dev-salir {
+    margin-bottom: 4px;
+    padding: 3px 12px;
+    border: 0;
+    background: var(--gris);
+    box-shadow: var(--relieve);
+    font: inherit;
+}
+
+.dev-panel {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.dev-panel[hidden] { display: none; }
+
+iframe.dev-vista { width: 100%; height: 100%; padding: 0; border: 0; }
+
+.dev-ficha {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 8px;
+    margin: 0;
+    padding: 4px 8px 8px;
+    border: 1px solid var(--gris-oscuro);
+}
+
+.dev-ficha .dev-ancho { grid-column: 1 / -1; }
+.dev-ficha select { padding: 2px; font: inherit; }
+
+.dev-areas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    margin-top: 2px;
+}
+
+.dev-areas label { flex-direction: row; align-items: center; gap: 3px; font-size: 12px; }
+.dev-areas img { width: 14px; height: 14px; }
+.dev-trozos { flex-wrap: wrap; }
+.dev-trozos button { padding: 2px 8px; }
+#proCuerpo { min-height: 260px; }
+
+/* =========================================================
+   Pantallas pequeñas (móvil): iconos en dos filas, ventanas que caben
+   en la pantalla y Clippy más pequeño. --alto-iconos = hueco de arriba.
+   ========================================================= */
+@media (max-width: 600px) {
+    :root { --alto-iconos: 150px; }
+
+    .escritorio-iconos {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px 2px;
+        top: 6px;
+        left: 4px;
+        right: 4px;
+    }
+
+    .escritorio-iconos .desktop-icon {
+        width: auto;
+        gap: 2px;
+        font-size: 11px;
+    }
+
+    .escritorio-iconos .desktop-icon img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .escritorio-iconos .desktop-icon span {
+        overflow-wrap: anywhere;
+        hyphens: auto;
+    }
+
+    .window,
+    #projectsWindow,
+    #cvWindow,
+    #contactWindow,
+    #internetWindow,
+    #imagesWindow,
+    #miscWindow,
+    #photoWindow,
+    #visorWindow,
+    #langWindow,
+    #downloadWindow,
+    #trashWindow {
+        top: var(--alto-iconos);
+        max-height: calc(100dvh - var(--alto-iconos) - var(--taskbar-alto) - 6px);
+    }
+
+    .window > .content {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: auto;
+    }
+
+    .window.article-window { margin-top: var(--alto-iconos); max-height: none; }
+
+    .article-window .articulo {
+        max-height: calc(100dvh - var(--alto-iconos) - var(--taskbar-alto) - 90px);
+    }
+
+    /* Sin foto, el logo de GTL no necesita ocupar tanto */
+    .blog-miniatura.sin-foto { aspect-ratio: 5 / 2; background-position: 50% 30%, bottom, 0 0; background-size: 44px, 100% 8px, auto; }
+    .blog-miniatura.sin-foto::after { bottom: 18%; font-size: 18px; }
+
+    /* Las de «Mis blogs» y «Mis proyectos» tienen además la barra del navegador */
+    .blog-window .articulo {
+        max-height: calc(100dvh - var(--alto-iconos) - var(--taskbar-alto) - 160px);
+    }
+
+    .asistente { zoom: .8; }
+
+    /* Barra de tareas: los botones de ventana se encogen en vez de salirse */
+    .taskbar-windows { min-width: 0; overflow: hidden; }
+    .task-window { min-width: 0; }
+}
+
+/* Zona de desarrollador en pantallas pequeñas: todo en una columna que se desplaza */
+@media (max-width: 900px) {
+    .zona-dev .dev-editor { top: 4px; left: 4px; right: 4px; max-height: none; }
+    .zona-dev .dev-entrar { top: 40%; max-height: none; }
+    .dev-cuerpo { display: block; overflow: auto; }
+    .dev-cuerpo > * { margin-bottom: 6px; }
+    .dev-formulario { overflow: visible; min-height: auto; }
+    .dev-formulario textarea { min-height: 260px; }
+    .dev-vista, iframe.dev-vista { display: block; height: 420px; min-height: 0; }
+    .dev-ficha { grid-template-columns: 1fr; }
 }

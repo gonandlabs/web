@@ -4,8 +4,8 @@ Este manual explica cómo publicar dos cosas:
 
 - **Entradas del blog** («Mis blogs»): desde la **zona de desarrollador** de la
   web, con contraseña, desde cualquier ordenador o el móvil. Sin tocar código.
-- **Proyectos**: cada proyecto es una página HTML, así que aquí sí hay que editar
-  un poco de código en tu PC. Los pasos están más abajo.
+- **Proyectos**: también desde la zona de desarrollador (editar y añadir), o a
+  mano en el PC para cambios grandes.
 
 Todo lo que se ve en la web está en la carpeta `gonie.es/`. La carpeta
 `herramientas/` no se sube a la web: tiene el script para publicar y el servidor
@@ -81,9 +81,42 @@ Cada proyecto tiene tres partes:
   `gonie.es/index.html`.
 
 La página «Mis proyectos» (estilo blog) y el buscador GTL Busca **se actualizan
-solos** con lo que haya en la carpeta de proyectos.
+solos** con lo que haya en la carpeta de proyectos. Si un proyecto no tiene ninguna
+foto ni vídeo, en su tarjeta sale el logo de GTL.
 
-### Editar un proyecto que ya existe
+Hay dos formas de cambiarlos: desde la **zona de desarrollador** (lo más fácil, y
+sirve desde el móvil) o a mano en el PC.
+
+### Desde la zona de desarrollador
+
+Entra en **https://gonlabs.es/dev/** y abre la pestaña **Mis proyectos**.
+
+- **Editar uno:** elígelo en la lista de la izquierda y cambia el título, el
+  subtítulo, la ficha técnica o el contenido. A la derecha ves cómo quedará.
+  Pulsa **💾 Publicar cambios** y ya se ve en la web.
+- **Contenido:** es el HTML del artículo. Los botones de debajo meten trozos listos
+  para rellenar donde esté el cursor:
+  - **+ Apartado**, **+ Párrafo** y **+ Lista**;
+  - **+ Foto…** y **+ Galería…**: suben las fotos a la carpeta del proyecto y meten
+    el código; cambia «Descripción de la foto» y «Pie de foto»;
+  - **+ Vídeo de YouTube**: pide el enlace del vídeo.
+- **Añadir uno nuevo:** pulsa **Nuevo proyecto…**, escribe el nombre (el que sale
+  debajo del icono) y la dirección de la página. Se crea solo:
+  - la página;
+  - el icono al final de la carpeta «Mis proyectos»;
+  - las flechas ◄ ► con sus vecinos.
+
+  Luego escribe su contenido y publica.
+- **Por seguridad** no se aceptan scripts, formularios ni vídeos que no sean de
+  YouTube. Cada página que cambias se guarda antes en `~/gtl-dev/copias/proyectos/`.
+- **No se puede** borrar un proyecto ni cambiar el nombre corto de su icono desde
+  aquí: eso, a mano en el PC (abajo).
+
+> Lo que cambias desde la web se mezcla con git solo la próxima vez que publicas
+> desde el PC (apartado 3). Si has tocado lo mismo en el PC y en la web,
+> `publicar.cmd` se para y te avisa sin publicar nada.
+
+### Editar un proyecto a mano en el PC
 
 Abre su página en `gonie.es/proyectos/` con un editor de texto (VS Code, Notepad++…)
 y cambia lo que haya entre `<article class="content cv articulo">` y `</article>`.
@@ -138,7 +171,7 @@ etiqueta `<aside class="window ficha-window" ...>`:
 
 Si un atributo está vacío (`""`), sale «Por rellenar».
 
-### Añadir un proyecto nuevo
+### Añadir un proyecto nuevo a mano en el PC
 
 1. **Fotos:** crea la carpeta `gonie.es/assets/img/proyectos/mi-proyecto/` y mete
    ahí las fotos. Usa nombres sin espacios ni tildes (`foto-1.jpg`, `robot.jpg`…).
@@ -175,23 +208,28 @@ HTML, fotos o el blog, no hace falta.
 
 ## 3. Publicar proyectos y cambios de código en gonlabs.es
 
-(Las entradas del blog **no** necesitan esto: se publican desde la zona de
-desarrollador.)
+(Lo que cambias desde la zona de desarrollador **no** necesita esto: ya está en la
+web. Esto es para lo que cambias en el PC.)
 
 Haz doble clic en **`herramientas/publicar.cmd`**. Hace todo esto:
 
-1. Se trae a git las entradas del blog publicadas desde la web, como copia (un
-   commit local).
-2. Hace una copia de seguridad de la web en la Raspberry
+1. Bloquea un momento la zona de desarrollador, para que nadie cambie proyectos
+   mientras publica.
+2. Se trae a git lo hecho desde la web:
+   - las entradas del blog, como copia (un commit local);
+   - los proyectos y fotos cambiados, que mezcla (`git merge`) con lo tuyo. Si los
+     dos habéis tocado lo mismo, **para sin publicar** y te dice qué commit
+     tiene los cambios de la web para que los mezcles a mano.
+3. Hace una copia de seguridad de la web en la Raspberry
    (`~/backup-web-FECHA.tar.gz`).
-3. Copia la web a la Raspberry **sin tocar** las entradas ni las imágenes del
+4. Copia la web a la Raspberry **sin tocar** las entradas ni las imágenes del
    blog que hay allí. Las de la web siempre mandan.
-4. Comprueba que gonlabs.es responde.
+5. Comprueba que gonlabs.es responde.
 
 Al terminar debe poner «Copia de seguridad: OK», «Web copiada: OK» y «responde: 200».
 
 > **Ojo:** `publicar.cmd` sube lo último que hay guardado en git (el último
-> commit). Si has cambiado proyectos u otros archivos, antes haz un commit:
+> commit), y no arranca si tienes cambios sin guardar. Antes haz un commit:
 > ```
 > git add -A
 > git commit -m "Qué he cambiado"
@@ -218,7 +256,7 @@ git push
   - **Página:** `gonie.es/dev/index.html` (con `assets/js/dev.js`). Sin sesión no
     puede cambiar nada.
   - **Servidor:** `servidor.py`, en la Raspberry, en `~/gtl-dev/`. Es el que
-    comprueba la contraseña y escribe en `blog/`. Funciona como servicio
+    comprueba la contraseña y escribe en la web (blog, proyectos, fotos e `index.html`). Apunta en `~/gtl-dev/cambios.txt` qué archivos ha cambiado, para que `publicar.cmd` se los traiga. Funciona como servicio
     (`gtl-dev`), solo escucha dentro de la Raspberry, y nginx le pasa las
     peticiones de `/dev/api/`.
   - **Copia del código:** los archivos originales están en `herramientas/zona-dev/`.
@@ -236,10 +274,11 @@ git push
 - **Cómo se guarda la contraseña:** solo como hash (PBKDF2) en
   `~/gtl-dev/config.json`, que solo puede leer tu usuario. Nadie, ni siquiera
   Claude, la ve escrita.
-- **Si cambias `servidor.py`:** cópialo a la Raspberry y reinicia el servicio:
+- **Si cambias algo de `herramientas/zona-dev/`:** cópialo a la Raspberry y vuelve a
+  ejecutar el instalador (si pregunta por la contraseña, contesta que no):
   ```
-  scp herramientas/zona-dev/servidor.py gonie@raspgon:~/gtl-dev/
-  ssh gonie@raspgon sudo systemctl restart gtl-dev
+  scp herramientas/zona-dev/* gonie@raspgon:~/gtl-dev/
+  ssh -t gonie@raspgon bash ~/gtl-dev/instalar.sh
   ```
 
 ---
@@ -252,6 +291,8 @@ git push
 | «Demasiados intentos» | Espera 15 minutos (o reinicia el servicio en la Raspberry). |
 | No recuerdo la contraseña | Ponla nueva con `--cambiar-clave` (apartado 5). |
 | He borrado una entrada sin querer | Las versiones anteriores están en `~/gtl-dev/copias/` en la Raspberry, y en git si habías publicado con `publicar.cmd`. |
+| `publicar.cmd` dice CONFLICTO | Has cambiado lo mismo en el PC y en la web. Haz `git merge` del commit que te dice, arregla el conflicto, haz commit y vuelve a publicar. |
+| La web dice «Se está publicando la web desde el PC» | Espera a que acabe `publicar.cmd` (como mucho, unos minutos). |
 | `publicar.cmd` falla al empezar | La Raspberry está apagada o sin red, o no está tu clave SSH. Prueba `ssh gonie@raspgon`. |
 | Los cambios de CSS o JS no se ven | Sube el `?v=` (apartado 2) o espera unas horas. |
 | Algo se ha roto en la web | En la Raspberry hay una copia por cada publicación (`~/backup-web-*.tar.gz`). |

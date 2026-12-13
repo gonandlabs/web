@@ -428,12 +428,13 @@ setInterval(actualizarReloj, 1000);
 // Orden de apertura = orden de capas: Curriculum al fondo, la foto, Idiomas, Contacto
 // (contacto, asoma por detrás de los proyectos), los proyectos (solo en
 // pantallas grandes) y por último la bienvenida, que queda activa.
-abrir(document.getElementById("cvWindow"));
-abrir(document.getElementById("downloadWindow"));
-abrir(document.getElementById("photoWindow"));
-abrir(document.getElementById("langWindow"));
-abrir(document.getElementById("contactWindow"));
+// En el móvil solo se abre la bienvenida: las demás se amontonarían una encima de otra
 if (window.matchMedia("(min-width: 601px)").matches) {
+    abrir(document.getElementById("cvWindow"));
+    abrir(document.getElementById("downloadWindow"));
+    abrir(document.getElementById("photoWindow"));
+    abrir(document.getElementById("langWindow"));
+    abrir(document.getElementById("contactWindow"));
     abrir(ventanaProyectos);
 } else {
     ventanaProyectos.hidden = true;

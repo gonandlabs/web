@@ -7,7 +7,7 @@
     <title>Zona de desarrollador - GTL</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="../favicon.ico?v=2">
-    <link rel="stylesheet" href="../assets/css/style.css?v=2026121320264">
+    <link rel="stylesheet" href="../assets/css/style.css?v=2026121320555">
 </head>
 <body class="zona-dev">
 
@@ -44,19 +44,26 @@
             <div class="title-bar">
                 <span class="title-bar-text">
                     <img src="../assets/img/icons/hoja.svg" alt="">
-                    Zona de desarrollador - Editor de «Mis blogs»
+                    Zona de desarrollador
                 </span>
                 <div class="window-buttons">
                     <a class="btn-close" href="../index.html" title="Cerrar y volver al escritorio">×</a>
                 </div>
             </div>
 
+            <div class="dev-pestanas" role="tablist">
+                <button role="tab" data-panel="panelBlog" aria-selected="true">Mis blogs</button>
+                <button role="tab" data-panel="panelProyectos" aria-selected="false">Mis proyectos</button>
+                <button id="devSalir" class="dev-salir">Cerrar sesión</button>
+            </div>
+
+            <!-- PESTAÑA «MIS BLOGS» -->
+            <section class="dev-panel" id="panelBlog">
             <div class="dev-barra">
                 <button id="devNueva">Nueva entrada</button>
                 <button id="devGuardar">💾 Publicar cambios</button>
                 <button id="devBorrar">Borrar entrada</button>
                 <a href="../blog/index.html" target="_blank">Ver el blog ↗</a>
-                <button id="devSalir" class="dev-salir">Cerrar sesión</button>
             </div>
 
             <div class="dev-cuerpo">
@@ -104,6 +111,70 @@
                 </div>
             </div>
 
+            </section>
+
+            <!-- PESTAÑA «MIS PROYECTOS» -->
+            <section class="dev-panel" id="panelProyectos" hidden>
+            <div class="dev-barra">
+                <button id="proNuevo">Nuevo proyecto…</button>
+                <button id="proGuardar">💾 Publicar cambios</button>
+                <a id="proVer" href="../index.html#projectsWindow" target="_blank">Ver la página ↗</a>
+            </div>
+
+            <div class="dev-cuerpo">
+                <ul class="dev-lista" id="proLista" aria-label="Proyectos"></ul>
+
+                <form class="dev-formulario" id="proFormulario" autocomplete="off">
+                    <label>Título (el grande de arriba)
+                        <input id="proTitulo">
+                    </label>
+                    <label>Subtítulo (opcional)
+                        <input id="proSubtitulo">
+                    </label>
+                    <fieldset class="dev-ficha">
+                        <legend>Ficha técnica (vacío = por rellenar)</legend>
+                        <label>Dificultad
+                            <select id="fichaDificultad"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+                        </label>
+                        <label>Complejidad
+                            <select id="fichaComplejidad"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+                        </label>
+                        <label>Coste (1 a 5 o texto)
+                            <input id="fichaCoste" placeholder="100€ - 200€">
+                        </label>
+                        <label>Tiempo
+                            <input id="fichaTiempo" placeholder="Unos 4 meses">
+                        </label>
+                        <label class="dev-ancho">Estado
+                            <input id="fichaEstado" placeholder="Terminado">
+                        </label>
+                        <div class="dev-ancho">Áreas
+                            <div class="dev-areas" id="fichaAreas"></div>
+                        </div>
+                    </fieldset>
+                    <label>Contenido (HTML)
+                        <textarea id="proCuerpo" spellcheck="true"></textarea>
+                    </label>
+                    <span class="dev-con-boton dev-trozos">
+                        <button type="button" data-trozo="apartado">+ Apartado</button>
+                        <button type="button" data-trozo="parrafo">+ Párrafo</button>
+                        <button type="button" data-trozo="lista">+ Lista</button>
+                        <button type="button" id="proFoto">+ Foto…</button>
+                        <button type="button" id="proGaleria">+ Galería…</button>
+                        <button type="button" data-trozo="youtube">+ Vídeo de YouTube</button>
+                    </span>
+                    <p class="dev-ayuda">
+                        Los botones meten el código donde está el cursor. Las fotos se suben a
+                        <code>assets/img/proyectos/&lt;proyecto&gt;/</code>. Por seguridad no se permiten
+                        scripts, formularios ni vídeos que no sean de YouTube.
+                    </p>
+                    <input type="file" id="proArchivo" accept="image/jpeg,image/png,image/gif,image/webp" hidden multiple>
+                </form>
+
+                <iframe class="dev-vista" id="proVista" title="Vista previa del proyecto" sandbox="allow-same-origin"></iframe>
+            </div>
+            </section>
+
             <footer class="status-bar" id="devEstado">Cargando…</footer>
         </div>
 
@@ -122,8 +193,8 @@
 
     </div>
 
-    <script src="../assets/js/articulo.js?v=2026121320264"></script>
-    <script src="../assets/js/blog.js?v=2026121320264"></script>
-    <script src="../assets/js/dev.js?v=2026121320264"></script>
+    <script src="../assets/js/articulo.js?v=2026121320555"></script>
+    <script src="../assets/js/blog.js?v=2026121320555"></script>
+    <script src="../assets/js/dev.js?v=2026121320555"></script>
 </body>
 </html>

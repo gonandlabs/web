@@ -26,11 +26,14 @@ Seguridad:
 import getpass
 import hashlib
 import hmac
+import html as html_mod
 import json
 import os
 import re
 import secrets
 import sys
+import textwrap
+import unicodedata
 import threading
 import time
 from http import HTTPStatus
@@ -45,7 +48,15 @@ WEB = Path(os.environ.get("GTL_DEV_WEB", "/var/www/gonie.es"))
 BLOG = WEB / "blog"
 ENTRADAS = BLOG / "entradas.json"
 IMAGENES = BLOG / "img"
+PROYECTOS = WEB / "proyectos"
+INDICE = WEB / "index.html"
+IMG_PROYECTOS = WEB / "assets" / "img" / "proyectos"
+SKILLS = WEB / "assets" / "img" / "skills"
 COPIAS = Path(os.environ.get("GTL_DEV_COPIAS", AQUI / "copias"))
+# Archivos de la web cambiados desde aquí (publicar.sh se los trae a git y luego lo vacía)
+CAMBIOS = Path(os.environ.get("GTL_DEV_CAMBIOS", AQUI / "cambios.txt"))
+# Mientras publicar.sh sube la web, este archivo existe y no se dejan cambiar proyectos
+CANDADO = Path(os.environ.get("GTL_DEV_CANDADO", AQUI / "publicando"))
 ORIGENES = set(os.environ.get("GTL_DEV_ORIGENES", "https://gonlabs.es,https://www.gonlabs.es").split(","))
 PUERTO = int(os.environ.get("GTL_DEV_PUERTO", "8787"))
 COOKIE_SEGURA = os.environ.get("GTL_DEV_COOKIE_INSEGURA") != "1"     # solo para probar en http local
@@ -177,14 +188,225 @@ def tipo_imagen(datos):
     return None
 
 
-def nombre_imagen(original, ext):
-    base = re.sub(r"[^a-z0-9_-]+", "-", Path(original).stem.lower()).strip("-")[:60] or "imagen"
+def nombre_imagen(carpeta, original, ext):
+    sin_tildes = unicodedata.normalize("NFKD", Path(original).stem).encode("ascii", "ignore").decode()
+    base = re.sub(r"[^a-z0-9_-]+", "-", sin_tildes.lower()).strip("-")[:60] or "imagen"
     nombre = f"{base}.{ext}"
     n = 2
-    while (IMAGENES / nombre).exists():
+    while (carpeta / nombre).exists():
         nombre = f"{base}-{n}.{ext}"
         n += 1
     return nombre
+
+
+# ---------- Proyectos ----------
+# Cada proyecto es proyectos/<slug>.html (misma estructura en todos) y un icono en
+# la ventana «Mis proyectos» de index.html. Aquí se cambian solo las partes que
+# tocan: título, subtítulo, el cuerpo del artículo y la ficha técnica.
+SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,59}$")
+MAX_CUERPO = 1_000_000
+ICONO = re.compile(r'([ \t]*)<button class="file-icon" data-href="proyectos/([a-z0-9-]+)\.html">.*?<span>(.*?)</span></button>')
+P_CABECERA = re.compile(r'([ \t]*)<header class="cv-header">.*?</header>', re.S)
+P_CUERPO = re.compile(r"(</header>)(.*?)(\s*</article>)", re.S)
+P_FICHA = re.compile(r'<aside class="window ficha-window"[^>]*>', re.S)
+P_TITLE = re.compile(r"<title>.*?</title>", re.S)
+P_VENTANA = re.compile(r'(<div class="window article-window[^"]*">.*?<span class="title-bar-text">\s*<img[^>]*>\s*)(.*?)(\s*</span>)', re.S)
+P_TAREA = re.compile(r'(<span class="task-window active">\s*<img[^>]*>\s*)(.*?)(\s*</span>)', re.S)
+P_ANTERIOR = re.compile(r'<a href="[^"]*">◄[^<]*</a>')
+P_SIGUIENTE = re.compile(r'<a href="[^"]*">[^<]*►</a>')
+CAMPOS_FICHA = ["dificultad", "complejidad", "coste", "tiempo", "estado", "areas"]
+# Lo que no se deja meter en el cuerpo de un proyecto (código que se ejecuta, formularios…)
+PROHIBIDO = re.compile(
+    r"<\s*/?\s*(script|object|embed|form|base|meta|link|style|article|html|head|body|svg|math)\b"
+    r"|javascript\s*:|vbscript\s*:|data\s*:\s*text/html|\son[a-z]+\s*=|srcdoc\s*=", re.I)
+IFRAME = re.compile(r"<\s*iframe\b[^>]*>", re.I)
+IFRAME_OK = re.compile(r'\ssrc="https://www\.youtube(-nocookie)?\.com/embed/[A-Za-z0-9_?=&;.-]+"')
+
+
+def leer(p):
+    return p.read_bytes().decode("utf-8")
+
+
+def salto(t):
+    return "\r\n" if "\r\n" in t else "\n"
+
+
+def texto_plano(fragmento):
+    return html_mod.unescape(re.sub(r"<[^>]+>", "", fragmento)).strip()
+
+
+def esc(t):
+    return html_mod.escape(t, quote=False)
+
+
+def apuntar_cambio(*rutas):
+    with open(CAMBIOS, "a", encoding="utf-8") as f:
+        for r in rutas:
+            f.write(Path(r).relative_to(WEB).as_posix() + "\n")
+
+
+def publicando():
+    try:
+        return time.time() - CANDADO.stat().st_mtime < 600
+    except FileNotFoundError:
+        return False
+
+
+def copia_de(archivo, etiqueta):
+    carpeta = COPIAS / "proyectos"
+    carpeta.mkdir(parents=True, exist_ok=True)
+    (carpeta / f"{etiqueta}-{time.strftime('%Y%m%d-%H%M%S')}.html").write_bytes(archivo.read_bytes())
+    for v in sorted(carpeta.glob(f"{etiqueta}-*.html"))[:-COPIAS_A_GUARDAR]:
+        v.unlink(missing_ok=True)
+
+
+def guardar_html(archivo, texto, etiqueta):
+    if archivo.exists():
+        copia_de(archivo, etiqueta)
+    escribir_atomico(archivo, texto.encode("utf-8"))
+    apuntar_cambio(archivo)
+
+
+def lista_proyectos():
+    t = leer(INDICE)
+    return [{"slug": m[2], "corto": texto_plano(m[3])} for m in ICONO.finditer(t)]
+
+
+def areas_disponibles():
+    return sorted(p.stem for p in SKILLS.glob("*.svg"))
+
+
+def leer_proyecto(slug):
+    t = leer(PROYECTOS / f"{slug}.html").replace("\r\n", "\n")
+    cab = P_CABECERA.search(t).group(0)
+    h1 = re.search(r"<h1>(.*?)</h1>", cab, re.S)
+    sub = re.search(r'<p class="cv-subtitle">(.*?)</p>', cab, re.S)
+    cuerpo = textwrap.dedent(P_CUERPO.search(t).group(2).strip("\n")).strip()
+    atributos = dict(re.findall(r'data-([a-z]+)="([^"]*)"', P_FICHA.search(t).group(0)))
+    corto = next((p["corto"] for p in lista_proyectos() if p["slug"] == slug), slug)
+    return {
+        "slug": slug, "corto": corto,
+        "titulo": texto_plano(h1.group(1)) if h1 else "",
+        "subtitulo": texto_plano(sub.group(1)) if sub else "",
+        "cuerpo": cuerpo,
+        "ficha": {c: html_mod.unescape(atributos.get(c, "")) for c in CAMPOS_FICHA},
+    }
+
+
+def validar_proyecto(d):
+    if not isinstance(d, dict):
+        raise ValueError("Formato incorrecto.")
+    limpio = {}
+    for campo, maximo in (("titulo", 200), ("subtitulo", 400), ("cuerpo", MAX_CUERPO)):
+        v = d.get(campo, "")
+        if not isinstance(v, str) or len(v) > maximo:
+            raise ValueError(f"El campo «{campo}» no es válido o es demasiado largo.")
+        limpio[campo] = v.strip() if campo != "cuerpo" else v.replace("\r\n", "\n").strip()
+    if not limpio["titulo"]:
+        raise ValueError("Falta el título.")
+    malo = PROHIBIDO.search(limpio["cuerpo"])
+    if malo:
+        raise ValueError(f"El texto lleva algo que no se permite: «{malo.group(0).strip()}».")
+    for f in IFRAME.findall(limpio["cuerpo"]):
+        if not IFRAME_OK.search(f):
+            raise ValueError("Solo se pueden meter vídeos de YouTube (youtube-nocookie.com/embed/...).")
+    ficha = d.get("ficha") or {}
+    if not isinstance(ficha, dict):
+        raise ValueError("Ficha incorrecta.")
+    limpio["ficha"] = {}
+    for c in CAMPOS_FICHA:
+        v = ficha.get(c, "")
+        if not isinstance(v, str) or len(v) > 80:
+            raise ValueError(f"El dato «{c}» de la ficha no es válido.")
+        v = v.strip()
+        if c in ("dificultad", "complejidad") and v not in ("", "1", "2", "3", "4", "5"):
+            raise ValueError(f"«{c}» tiene que ser de 1 a 5.")
+        if c == "areas":
+            validas = set(areas_disponibles())
+            partes = v.split()
+            if any(p not in validas for p in partes):
+                raise ValueError("Hay un área de la ficha que no existe.")
+            v = " ".join(partes)
+        limpio["ficha"][c] = v
+    return limpio
+
+
+def aplicar(t, datos):
+    """Mete título, subtítulo, cuerpo y ficha en el HTML de una página de proyecto."""
+    nl = salto(t)
+    t = t.replace("\r\n", "\n")
+    m = P_CABECERA.search(t)
+    ind = m.group(1)
+    cab = [f'{ind}<header class="cv-header">', f"{ind}    <h1>{esc(datos['titulo'])}</h1>"]
+    if datos["subtitulo"]:
+        cab.append(f'{ind}    <p class="cv-subtitle">{esc(datos["subtitulo"])}</p>')
+    cab.append(f"{ind}</header>")
+    t = t[:m.start()] + "\n".join(cab) + t[m.end():]
+    cuerpo = textwrap.indent(datos["cuerpo"], ind, lambda linea: linea.strip() != "")
+    t = P_CUERPO.sub(lambda x: x.group(1) + ("\n\n" + cuerpo if cuerpo else "") + x.group(3), t, count=1)
+    t = P_TITLE.sub(lambda x: f"<title>{esc(datos['titulo'])} - GTL</title>", t, count=1)
+
+    def ficha(x):
+        tag = x.group(0)
+        for c in CAMPOS_FICHA:
+            valor = html_mod.escape(datos["ficha"][c], quote=True)
+            if f"data-{c}=" in tag:
+                tag = re.sub(rf'data-{c}="[^"]*"', lambda _: f'data-{c}="{valor}"', tag)
+            else:
+                tag = tag[:-1] + f' data-{c}="{valor}">'
+        return tag
+    t = P_FICHA.sub(ficha, t, count=1)
+    return t.replace("\n", nl)
+
+
+def nav(anterior, siguiente):
+    return (f'<a href="{anterior["slug"]}.html">◄ {esc(anterior["corto"])}</a>',
+            f'<a href="{siguiente["slug"]}.html">{esc(siguiente["corto"])} ►</a>')
+
+
+def crear_proyecto(slug, corto, titulo, subtitulo):
+    lista = lista_proyectos()
+    if not lista:
+        raise ValueError("No encuentro la lista de proyectos en index.html.")
+    if any(p["slug"] == slug for p in lista) or (PROYECTOS / f"{slug}.html").exists():
+        raise ValueError(f"Ya hay un proyecto «{slug}».")
+    primero, ultimo = lista[0], lista[-1]
+    nuevo = {"slug": slug, "corto": corto}
+
+    # La página nueva se hace a partir de la del primer proyecto (misma estructura)
+    t = leer(PROYECTOS / f"{primero['slug']}.html")
+    t = P_VENTANA.sub(lambda x: x.group(1) + esc(corto) + " - WordPad" + x.group(3), t, count=1)
+    t = P_TAREA.sub(lambda x: x.group(1) + esc(corto) + x.group(3), t, count=1)
+    ant, sig = nav(ultimo, primero)
+    t = P_ANTERIOR.sub(lambda _: ant, t, count=1)
+    t = P_SIGUIENTE.sub(lambda _: sig, t, count=1)
+    t = aplicar(t, {
+        "titulo": titulo, "subtitulo": subtitulo,
+        "cuerpo": "<h2>¿Qué es?</h2>\n<p>Pronto contaré más sobre este proyecto.</p>",
+        "ficha": {c: "" for c in CAMPOS_FICHA},
+    })
+
+    # Las flechas ◄ ► de los vecinos: el último apunta al nuevo, y el primero vuelve a él
+    t_ult = leer(PROYECTOS / f"{ultimo['slug']}.html")
+    t_ult = P_SIGUIENTE.sub(lambda _: nav(nuevo, nuevo)[1], t_ult, count=1)
+    if primero == ultimo:
+        t_ult = P_ANTERIOR.sub(lambda _: nav(nuevo, nuevo)[0], t_ult, count=1)
+    else:
+        t_pri = leer(PROYECTOS / f"{primero['slug']}.html")
+        t_pri = P_ANTERIOR.sub(lambda _: nav(nuevo, nuevo)[0], t_pri, count=1)
+
+    # El icono en la carpeta «Mis proyectos», detrás del último
+    t_ind = leer(INDICE)
+    m = list(ICONO.finditer(t_ind))[-1]
+    icono = (f'{salto(t_ind)}{m.group(1)}<button class="file-icon" data-href="proyectos/{slug}.html">'
+             f'<img src="assets/img/icons/carpeta.ico" alt=""><span>{esc(corto)}</span></button>')
+    t_ind = t_ind[:m.end()] + icono + t_ind[m.end():]
+
+    guardar_html(PROYECTOS / f"{slug}.html", t, slug)
+    guardar_html(PROYECTOS / f"{ultimo['slug']}.html", t_ult, ultimo["slug"])
+    if primero != ultimo:
+        guardar_html(PROYECTOS / f"{primero['slug']}.html", t_pri, primero["slug"])
+    guardar_html(INDICE, t_ind, "index")
 
 
 # ---------- Servidor ----------
@@ -261,6 +483,18 @@ class Manejador(BaseHTTPRequestHandler):
             except FileNotFoundError:
                 datos = {"entradas": []}
             return self.responder(200, datos)
+        if r in ("/dev/api/proyectos", "/dev/api/proyecto"):
+            if not self.con_sesion():
+                return self.error(401, "Tienes que iniciar sesión.")
+            if r == "/dev/api/proyectos":
+                return self.responder(200, {"proyectos": lista_proyectos(), "areas": areas_disponibles()})
+            slug = parse_qs(urlparse(self.path).query).get("slug", [""])[0]
+            if not SLUG.match(slug) or not (PROYECTOS / f"{slug}.html").exists():
+                return self.error(404, "Ese proyecto no existe.")
+            try:
+                return self.responder(200, leer_proyecto(slug))
+            except AttributeError:
+                return self.error(500, "Esta página no tiene la estructura de siempre; edítala en el PC.")
         self.error(404, "No existe.")
 
     def do_POST(self):
@@ -281,9 +515,52 @@ class Manejador(BaseHTTPRequestHandler):
                 return self.guardar_entradas()
             if r == "/dev/api/imagen":
                 return self.subir_imagen()
+            if r in ("/dev/api/proyecto", "/dev/api/proyecto-nuevo"):
+                if publicando():
+                    return self.error(423, "Se está publicando la web desde el PC. Espera un minuto y vuelve a probar.")
+                if r == "/dev/api/proyecto":
+                    return self.guardar_proyecto()
+                return self.nuevo_proyecto()
             self.error(404, "No existe.")
         except OverflowError:
             self.error(413, "Demasiado grande.")
+
+    def guardar_proyecto(self):
+        try:
+            d = json.loads(self.cuerpo(MAX_CUERPO + 100_000))
+            slug = d.get("slug", "") if isinstance(d, dict) else ""
+            if not isinstance(slug, str) or not SLUG.match(slug) or not (PROYECTOS / f"{slug}.html").exists():
+                return self.error(404, "Ese proyecto no existe.")
+            datos = validar_proyecto(d)
+        except ValueError as e:
+            return self.error(400, str(e))
+        with cerrojo:
+            archivo = PROYECTOS / f"{slug}.html"
+            try:
+                nuevo = aplicar(leer(archivo), datos)
+            except AttributeError:
+                return self.error(500, "Esta página no tiene la estructura de siempre; edítala en el PC.")
+            guardar_html(archivo, nuevo, slug)
+        self.responder(200, {"ok": True})
+
+    def nuevo_proyecto(self):
+        try:
+            d = json.loads(self.cuerpo(10_000))
+            if not isinstance(d, dict):
+                raise ValueError("Formato incorrecto.")
+            slug, corto = d.get("slug", ""), d.get("corto", "")
+            if not isinstance(slug, str) or not SLUG.match(slug):
+                raise ValueError("Dirección no válida: solo minúsculas, números y guiones.")
+            if not isinstance(corto, str) or not corto.strip() or len(corto) > 60:
+                raise ValueError("Falta el nombre del proyecto (máximo 60 caracteres).")
+            datos = validar_proyecto({"titulo": d.get("titulo") or corto, "subtitulo": d.get("subtitulo", "")})
+            with cerrojo:
+                crear_proyecto(slug, corto.strip(), datos["titulo"], datos["subtitulo"])
+        except ValueError as e:
+            return self.error(400, str(e))
+        except AttributeError:
+            return self.error(500, "Las páginas de proyecto no tienen la estructura de siempre.")
+        self.responder(200, {"ok": True, "slug": slug})
 
     def entrar(self):
         ip = self.ip()
@@ -327,9 +604,24 @@ class Manejador(BaseHTTPRequestHandler):
         ext = tipo_imagen(datos)
         if not ext:
             return self.error(400, "Solo se admiten imágenes JPG, PNG, GIF o WEBP.")
-        original = parse_qs(urlparse(self.path).query).get("nombre", ["imagen"])[0]
+        q = parse_qs(urlparse(self.path).query)
+        original = q.get("nombre", ["imagen"])[0]
+        proyecto = q.get("proyecto", [""])[0]
+        if proyecto:
+            # Foto de un proyecto: va a assets/img/proyectos/<slug>/
+            if not SLUG.match(proyecto) or not (PROYECTOS / f"{proyecto}.html").exists():
+                return self.error(404, "Ese proyecto no existe.")
+            if publicando():
+                return self.error(423, "Se está publicando la web desde el PC. Espera un minuto.")
+            carpeta = IMG_PROYECTOS / proyecto
+            with cerrojo:
+                carpeta.mkdir(parents=True, exist_ok=True)
+                nombre = nombre_imagen(carpeta, original, ext)
+                escribir_atomico(carpeta / nombre, datos)
+                apuntar_cambio(carpeta / nombre)
+            return self.responder(200, {"ok": True, "ruta": f"../assets/img/proyectos/{proyecto}/{nombre}"})
         with cerrojo:
-            nombre = nombre_imagen(original, ext)
+            nombre = nombre_imagen(IMAGENES, original, ext)
             escribir_atomico(IMAGENES / nombre, datos)
         self.responder(200, {"ok": True, "ruta": f"img/{nombre}"})
 

@@ -11,12 +11,12 @@ WorkingDirectory=/home/gonie/gtl-dev
 ExecStart=/usr/bin/python3 /home/gonie/gtl-dev/servidor.py
 Restart=on-failure
 RestartSec=3
-# Endurecimiento: solo puede escribir en la carpeta del blog y en la suya
+# Endurecimiento: solo puede escribir en la web y en su carpeta
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=read-only
-ReadWritePaths=/var/www/gonie.es/blog /home/gonie/gtl-dev
+ReadWritePaths=/var/www/gonie.es /home/gonie/gtl-dev
 ProtectKernelTunables=true
 ProtectControlGroups=true
 RestrictSUIDSGID=true
