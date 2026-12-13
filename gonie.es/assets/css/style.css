@@ -2172,3 +2172,68 @@ a.start-button {
     font-size: 11px;
     color: #404040;
 }
+
+/* Mis proyectos: la foto del proyecto asoma de su carpeta al pasar el ratón
+   (capas: carpeta abierta → foto → tapa delantera, como en el escritorio) */
+.carpeta-proyecto {
+    position: relative;
+}
+.carpeta-proyecto > img:first-child {
+    position: relative;
+    z-index: 0;
+}
+.carpeta-proyecto::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    z-index: 2;
+    display: none;
+    width: 48px;
+    height: 48px;
+    margin-left: -24px;
+    background: url("../img/icons/carpeta_abierta.ico") 0 0 / 48px 48px no-repeat;
+    image-rendering: pixelated;
+    clip-path: polygon(0 34%, 88% 34%, 97% 91%, 12% 91%, 0 50%);
+    pointer-events: none;
+}
+.carpeta-proyecto.abierta::after {
+    display: block;
+}
+.carpeta-proyecto:focus::after {
+    filter: brightness(0.6) sepia(1) hue-rotate(190deg) saturate(4);
+}
+.carpeta-proyecto .foto-asoma {
+    position: absolute;
+    top: 20px;                  /* dentro de la carpeta, tapada por la tapa */
+    left: 50%;
+    z-index: 1;
+    width: 34px;
+    height: 26px;
+    margin-left: -17px;
+    object-fit: cover;
+    background: #fff;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px #808080;
+    image-rendering: auto;
+    pointer-events: none;
+    visibility: hidden;
+    transition: transform 0.25s ease-out, visibility 0s 0.25s;
+}
+.carpeta-proyecto .foto-asoma.es-hoja {
+    width: 22px;
+    margin-left: -11px;
+    border: 0;
+    box-shadow: none;
+    background: none;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+.carpeta-proyecto.asomando .foto-asoma {
+    visibility: visible;
+    transform: translateY(-24px) rotate(-4deg);
+    transition: transform 0.25s ease-out, visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+    .carpeta-proyecto .foto-asoma { transition: none; }
+}

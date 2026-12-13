@@ -201,6 +201,48 @@
     ventanaProyectos.querySelector(".content").addEventListener("scroll", ocultar);
     window.addEventListener("blur", ocultar);
 
+    /* La foto del proyecto asoma de su carpeta al pasar el ratón.
+       Mismas capas que en el escritorio: carpeta abierta (fondo) → foto →
+       tapa delantera (::after). Sin foto, asoma una hoja. */
+    ventanaProyectos.querySelectorAll(".file-icon[data-href]").forEach((proyecto) => {
+        const img = proyecto.querySelector("img");
+        if (!img || !img.getAttribute("src").endsWith("carpeta.ico")) return;
+        proyecto.classList.add("carpeta-proyecto");
+        const foto = document.createElement("img");
+        foto.className = "foto-asoma";
+        foto.alt = "";
+        proyecto.append(foto);
+        let encima = false;
+
+        proyecto.addEventListener("mouseenter", () => {
+            encima = true;
+            img.src = CARPETA_ABIERTA;
+            proyecto.classList.add("abierta");
+            leerArticulo(proyecto.dataset.href).then((datos) => {
+                if (!encima) return;
+                const src = datos.imagen || HOJA;
+                foto.classList.toggle("es-hoja", !datos.imagen);
+                const asomar = () => { if (encima) proyecto.classList.add("asomando"); };
+                if (foto.src !== new URL(src, location.href).href) {
+                    foto.onload = asomar;
+                    foto.src = src;
+                } else {
+                    requestAnimationFrame(asomar);
+                }
+            });
+        });
+        // La foto vuelve a entrar y, cuando ya está dentro, se cierra la carpeta
+        proyecto.addEventListener("mouseleave", () => {
+            encima = false;
+            proyecto.classList.remove("asomando");
+            setTimeout(() => {
+                if (encima) return;
+                img.src = CARPETA;
+                proyecto.classList.remove("abierta");
+            }, 260);
+        });
+    });
+
 
     /* ---------- Escritorio: el resto de iconos también se animan ----------
        Cada uno a su manera, solo mientras el ratón está encima:
