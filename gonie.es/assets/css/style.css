@@ -2923,3 +2923,76 @@ a.start-button {
     .ie-barrel-roll { animation: none; }
     #internetWindow .status-bar.transmitiendo::after { animation: none; }
 }
+
+/* Easter egg «fotos de gatos»: Nyan cat cruzando la pantalla y fondo arcoíris */
+.ie-nyan {
+    display: block;
+    width: 102px;
+    margin: 0 0 8px;
+    image-rendering: pixelated;
+    animation: nyan-bota 0.4s steps(2) infinite;
+}
+
+body.fondo-arcoiris .desktop {
+    background-image: linear-gradient(90deg,
+        #ff0000, #ff9900, #ffff00, #33ff00, #0099ff, #6633ff, #ff00cc, #ff0000);
+    background-size: 400% 100%;
+    background-position: 0 0;
+    animation: fondo-arcoiris 6s linear infinite;
+}
+
+@keyframes fondo-arcoiris {
+    to { background-position: 400% 0; }
+}
+
+.nyan {
+    position: fixed;
+    left: 0;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+    animation: nyan-cruza 5s linear infinite;
+}
+
+.nyan img {
+    width: 102px;
+    image-rendering: pixelated;
+    animation: nyan-bota 0.4s steps(2) infinite;
+}
+
+/* estela de arcoíris: seis franjas que ondulan */
+.nyan-arcoiris {
+    width: 260px;
+    height: 42px;
+    margin-right: -14px;
+    background:
+        linear-gradient(#f00 0 16.6%, #f90 0 33.3%, #ff0 0 50%, #3f0 0 66.6%, #09f 0 83.3%, #63f 0);
+    animation: nyan-ola 0.4s steps(2) infinite;
+}
+
+@keyframes nyan-cruza {
+    from { translate: -400px 0; }
+    to   { translate: calc(100vw + 20px) 0; }
+}
+
+@keyframes nyan-bota {
+    50% { translate: 0 -3px; }
+}
+
+@keyframes nyan-ola {
+    50% { translate: 0 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.fondo-arcoiris .desktop,
+    .nyan, .nyan img, .nyan-arcoiris, .ie-nyan { animation: none; }
+    .nyan { left: 20px; }
+}
+
+/* Easter egg «google»: la trollface debajo */
+.ie-troll {
+    display: block;
+    width: 180px;
+    margin: 10px auto 0;
+}

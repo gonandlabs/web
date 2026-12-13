@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 110" width="260" height="220"
+     fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- cabeza -->
+  <path d="M18 34 Q22 8 62 6 Q104 4 114 32 Q124 58 108 84 Q88 106 58 102 Q26 98 14 74 Q6 52 18 34Z" fill="#fff"/>
+  <!-- cejas -->
+  <path d="M28 30 Q42 18 58 27"/>
+  <path d="M72 24 Q88 14 104 26"/>
+  <!-- ojos entornados con su puntito -->
+  <path d="M32 40 Q44 32 56 40 Q44 44 32 40Z"/>
+  <circle cx="47" cy="39" r="2" fill="#000"/>
+  <path d="M74 38 Q87 30 100 38 Q87 42 74 38Z"/>
+  <circle cx="90" cy="37" r="2" fill="#000"/>
+  <!-- arrugas de la sonrisa -->
+  <path d="M28 46 Q34 50 40 48"/>
+  <path d="M104 44 Q98 49 92 47"/>
+  <path d="M60 46 Q62 52 58 56"/>
+  <!-- sonrisa enorme -->
+  <path d="M20 56 Q24 92 64 92 Q104 92 112 52 Q100 66 64 68 Q34 68 20 56Z" fill="#fff"/>
+  <path d="M24 62 Q62 80 108 58"/>
+  <path d="M34 66 L36 82 M46 70 L47 88 M58 72 L58 91 M70 72 L70 91 M82 70 L81 88 M94 66 L92 82"/>
+  <!-- mofletes y barbilla -->
+  <path d="M14 58 Q10 66 16 72"/>
+  <path d="M116 54 Q120 62 114 70"/>
+  <path d="M50 98 Q64 104 78 98"/>
+</svg>

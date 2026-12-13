@@ -162,7 +162,6 @@
         { q: "cómo librarme de Clippy", accion: librarmeDeClippy },
         { q: "fotos de gatos", accion: fotosDeGatos },
         { q: "google", accion: gugel },
-        { q: "¿cuánto tarda en cargar esta página?", accion: cuantoTarda },
     ];
     const esEasterEgg = (q) => EASTER_EGGS.find((e) => normal(e.q) === normal(q.trim()));
 
@@ -202,14 +201,28 @@
         caja.append(parrafo("⚠ Error 640K: la RAM no se descarga, se compra. Y 640 KB deberían bastarle a cualquiera.", "ie-error"));
         modem(VELOCIDAD);
         decirClippy("GetAttention", "¿Descargar RAM? Eso no funciona así… pero el intento ha sido bonito.");
+        await espera(2200);
+        if (!caja.isConnected) return;
+        // …y al final, lo de siempre: te han rickrolleado
+        caja.append(parrafo("Redirigiendo a un servidor espejo…"));
+        modem("Abriendo página http://www.youtube.com/…", true);
+        await espera(1200);
+        if (caja.isConnected) location.href = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
     }
 
+    // Todas las ventanas abiertas dan la vuelta (un poco a destiempo)
     function barrelRoll(zona) {
         zona.append(parrafo("¿Así? 🛩"));
-        ventana.classList.remove("ie-barrel-roll");
-        void ventana.offsetWidth;
-        ventana.classList.add("ie-barrel-roll");
-        ventana.addEventListener("animationend", () => ventana.classList.remove("ie-barrel-roll"), { once: true });
+        document.querySelectorAll(".window:not([hidden])").forEach((v, i) => {
+            v.classList.remove("ie-barrel-roll");
+            void v.offsetWidth;
+            v.style.animationDelay = i * 90 + "ms";
+            v.classList.add("ie-barrel-roll");
+            v.addEventListener("animationend", () => {
+                v.classList.remove("ie-barrel-roll");
+                v.style.animationDelay = "";
+            }, { once: true });
+        });
     }
 
     function librarmeDeClippy(zona) {
@@ -250,19 +263,46 @@
             rejilla.append(b);
         });
         zona.append(rejilla);
+        const nyanito = document.createElement("img");
+        nyanito.className = "ie-nyan";
+        nyanito.src = "assets/img/efectos/nyan.svg";
+        nyanito.alt = "Nyan cat";
+        zona.prepend(nyanito);
+        empezarNyan();
     }
 
     function gugel(zona) {
+        const troll = document.createElement("img");
+        troll.className = "ie-troll";
+        troll.src = "assets/img/efectos/trollface.svg";
+        troll.alt = "Una cara de troll sonriendo de oreja a oreja";
         zona.append(parrafo("¿«Gugel»? No me suena de nada."),
-            parrafo("Aquí solo existe GTL Busca. Además, en esta web todavía es 1998."));
+            parrafo("Aquí solo existe GTL Busca. Además, en esta web todavía es 1998."), troll);
     }
 
-    async function cuantoTarda(zona) {
-        const p = parrafo("Calculando con tu conexión de 56,6 Kbps…");
-        zona.append(p);
-        await espera(2500);
-        if (p.isConnected) p.textContent = "Un poco menos que antes de que preguntaras. Paciencia, que el módem hace lo que puede.";
+    /* Nyan cat: cruza la pantalla una y otra vez y el fondo se vuelve arcoíris
+       mientras estés en la página de «fotos de gatos» */
+    let nyan = null;
+    function empezarNyan() {
+        if (nyan) return;
+        document.body.classList.add("fondo-arcoiris");
+        nyan = document.createElement("div");
+        nyan.className = "nyan";
+        nyan.setAttribute("aria-hidden", "true");
+        nyan.innerHTML = '<div class="nyan-arcoiris"></div><img src="assets/img/efectos/nyan.svg" alt="">';
+        const altura = () => { nyan.style.top = Math.round(40 + Math.random() * (innerHeight - 220)) + "px"; };
+        altura();
+        nyan.addEventListener("animationiteration", altura);
+        document.body.append(nyan);
     }
+    function pararNyan() {
+        if (!nyan) return;
+        nyan.remove();
+        nyan = null;
+        document.body.classList.remove("fondo-arcoiris");
+    }
+    new MutationObserver(() => { if (ventana.hidden) pararNyan(); })
+        .observe(ventana, { attributes: true, attributeFilter: ["hidden"] });
 
     /* ---------- Búsqueda normal ---------- */
     const resumenes = new Map();
@@ -307,6 +347,7 @@
     let pos = -1;
 
     function ir(entrada, nueva = true) {
+        pararNyan();                          // al salir de «fotos de gatos»
         if (nueva) {
             historial.splice(pos + 1);
             historial.push(entrada);
