@@ -2737,47 +2737,73 @@ a.start-button {
     color: white;
 }
 
-/* Portada: páginas visitadas recientemente */
-.ie-recientes {
+/* Portada: páginas recomendadas (mis proyectos en miniatura) */
+.ie-recomendadas {
     margin-top: 18px;
-    width: min(100%, 420px);
+    width: 100%;
     font-family: var(--fuente);
-    font-size: 13px;
+    font-size: 12px;
 }
 
-.ie-recientes > p { margin: 0 0 6px; color: var(--gris-oscuro); }
+.ie-recomendadas > p { margin: 0 0 6px; color: var(--gris-oscuro); font-size: 13px; }
 
-.ie-recientes ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.ie-recientes li {
+.ie-miniaturas {
     display: grid;
-    grid-template-columns: 18px 1fr auto;
-    column-gap: 4px;
-    margin: 0 0 6px;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 10px;
 }
 
-/* globito de página delante de cada una */
-.ie-recientes li::before {
-    content: "";
-    grid-row: span 2;
-    width: 16px;
-    height: 16px;
-    margin-top: 1px;
-    background: url("../img/icons/globo.ico") center / contain no-repeat;
+.ie-mini {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 3px;
+    text-decoration: none;
+    color: inherit;
 }
 
-.ie-recientes cite {
-    grid-column: 2 / 4;
-    color: #006621;
-    font-size: 11px;
-    font-style: normal;
+.ie-mini:hover,
+.ie-mini:focus-visible {
+    background: var(--azul);
+    color: white;
+    outline: none;
 }
 
-.ie-fecha { color: var(--gris-oscuro); font-size: 11px; white-space: nowrap; }
+.ie-mini:visited { color: inherit; }
+.ie-mini:hover .ie-fecha { color: white; }
+
+.ie-mini-marco {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--gris-claro);
+    box-shadow: var(--hundido);
+}
+
+.ie-mini-marco img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* proyecto sin foto ni vídeo: hueco «en construcción» con el globo */
+.ie-mini-marco.sin-foto {
+    background:
+        url("../img/icons/globo.ico") center 38% / 28px no-repeat,
+        repeating-linear-gradient(-45deg, #f2c300 0 8px, #222 8px 16px) bottom / 100% 8px no-repeat,
+        var(--gris-claro);
+}
+
+.ie-mini-titulo {
+    text-decoration: underline;
+    line-height: 1.25;
+    color: #0000EE;
+}
+
+.ie-mini:hover .ie-mini-titulo { color: white; }
+
+.ie-fecha { color: var(--gris-oscuro); font-size: 11px; }
 
 /* Resultados */
 .ie-cabecera {

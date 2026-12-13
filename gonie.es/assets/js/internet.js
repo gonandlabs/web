@@ -1,7 +1,7 @@
 /* ---------- Internet: un navegador tipo Explorer con el «Buscador GTL» ----------
    No sale a internet de verdad: busca dentro de esta web (proyectos y ventanas).
-   - Portada: logo, caja de búsqueda y «Páginas visitadas recientemente»
-     (las que has abierto de verdad en esta web; se guardan en localStorage).
+   - Portada: logo, caja de búsqueda y «Páginas recomendadas»: mis proyectos en
+     miniatura, primero los que has visitado (se guardan en localStorage).
    - Al pinchar en la caja salen búsquedas easter egg que se pueden pulsar.
    - Barra de estado de módem: marca, conecta a 56,6 Kbps y parpadea al descargar.
    - Los resultados de un proyecto llevan a su artículo; los de una ventana la abren.
@@ -106,38 +106,12 @@
     if (!ventana.hidden) conectar();
     else modem("Sin conexión");
 
-    /* ---------- Páginas visitadas recientemente ----------
-       Los artículos se apuntan solos (articulo.js); las ventanas, aquí al abrirlas. */
+    /* ---------- Proyectos visitados ----------
+       Los artículos se apuntan solos (articulo.js); en la portada salen primero. */
     const CLAVE = "gtl-visitadas";
     const leerVisitadas = () => {
         try { return JSON.parse(localStorage.getItem(CLAVE)) || []; } catch { return []; }
     };
-    function apuntar(entrada) {
-        try {
-            const lista = leerVisitadas().filter((v) => (v.h || v.w) !== (entrada.h || entrada.w));
-            lista.unshift({ ...entrada, d: Date.now() });
-            localStorage.setItem(CLAVE, JSON.stringify(lista.slice(0, 12)));
-        } catch { /* sin localStorage: no pasa nada */ }
-    }
-    const APUNTABLES = ["mainWindow", "projectsWindow", "cvWindow", "contactWindow", "imagesWindow", "miscWindow", "langWindow"];
-    APUNTABLES.forEach((id) => {
-        const v = document.getElementById(id);
-        if (!v) return;
-        new MutationObserver(() => {
-            // solo si la ha abierto alguien (no las que se abren solas al cargar)
-            if (!v.hidden && navigator.userActivation?.isActive) apuntar({ t: v.dataset.taskLabel || id, w: id });
-        }).observe(v, { attributes: true, attributeFilter: ["hidden"] });
-    });
-
-    // Si aún no has visitado casi nada, se rellena con unas cuantas de la casa
-    const DE_LA_CASA = [
-        { t: "Robot sumo 2026", h: "proyectos/robot-sumo-2026.html" },
-        { t: "Curriculum", w: "cvWindow" },
-        { t: "Hiladora", h: "proyectos/hiladora.html" },
-        { t: "Mis imágenes", w: "imagesWindow" },
-        { t: "Cortadora láser", h: "proyectos/cortadora-laser.html" },
-    ];
-
     function cuando(d) {
         if (!d) return "hace tiempo";
         const dias = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(d).setHours(0, 0, 0, 0)) / 864e5);
@@ -145,14 +119,6 @@
         if (dias <= 0) return `hoy, ${hora}`;
         if (dias === 1) return `ayer, ${hora}`;
         return new Date(d).toLocaleDateString("es-ES", { day: "numeric", month: "short" });
-    }
-
-    function visitadas() {
-        const lista = leerVisitadas();
-        DE_LA_CASA.forEach((c) => {
-            if (lista.length < 6 && !lista.some((v) => (v.h || v.w) === (c.h || c.w))) lista.push(c);
-        });
-        return lista.slice(0, 6);
     }
 
     /* ---------- Easter eggs del desplegable de búsqueda ---------- */
@@ -325,6 +291,28 @@
         return resumenes.get(href);
     }
 
+    // Miniatura de un proyecto: su primera foto; si no tiene, la de su vídeo
+    // de YouTube; y si tampoco, nada (sale un hueco «en construcción»)
+    const miniaturas = new Map();
+    function miniatura(href) {
+        if (!miniaturas.has(href)) {
+            const base = new URL(href, location.href);
+            miniaturas.set(href, fetch(base)
+                .then((r) => (r.ok ? r.text() : ""))
+                .then((html) => {
+                    const doc = new DOMParser().parseFromString(html, "text/html");
+                    const art = doc.querySelector(".articulo") || doc.body;
+                    const foto = [...art.querySelectorAll("img[src]")]
+                        .find((i) => /\/img\/proyectos\//.test(i.getAttribute("src")));
+                    if (foto) return new URL(foto.getAttribute("src"), base).href;
+                    const video = html.match(/youtube(?:-nocookie)?\.com\/(?:embed\/|watch\?v=)([\w-]{11})/);
+                    return video ? `https://i.ytimg.com/vi/${video[1]}/hqdefault.jpg` : null;
+                })
+                .catch(() => null));
+        }
+        return miniaturas.get(href);
+    }
+
     function buscar(q) {
         const elegida = ELEGIDAS.find((s) => normal(s.q) === normal(q));
         if (elegida) {
@@ -429,33 +417,50 @@
         url.value = INICIO;
         if (conectado) descargar(INICIO, 4);
 
+        // Páginas recomendadas: todos mis proyectos en miniatura,
+        // primero los que has visitado hace poco
         const bloque = document.createElement("div");
-        bloque.className = "ie-recientes";
-        bloque.append(parrafo("Páginas visitadas recientemente:"));
-        const ul = document.createElement("ul");
-        visitadas().forEach((v) => {
-            const li = document.createElement("li");
+        bloque.className = "ie-recomendadas";
+        bloque.append(parrafo("Páginas recomendadas:"));
+        const vistos = leerVisitadas().filter((v) => v.h);
+        const orden = [
+            ...vistos.map((v) => proyectos.find((p) => p.href === v.h)).filter(Boolean),
+            ...proyectos.filter((p) => !vistos.some((v) => v.h === p.href)),
+        ];
+        const rejilla = document.createElement("div");
+        rejilla.className = "ie-miniaturas";
+        orden.forEach((p) => {
             const a = document.createElement("a");
-            a.href = v.h || "#";
-            a.textContent = v.t;
-            const dir = "http://busca.gtl/" + (v.h || v.w.replace(/Window$/, ""));
-            a.addEventListener("click", (e) => {
-                if (!v.w) return;                       // artículo: sigue el enlace
-                e.preventDefault();
-                abrir(document.getElementById(v.w));
+            a.href = p.href;
+            a.className = "ie-mini";
+            const marco = document.createElement("span");
+            marco.className = "ie-mini-marco";
+            const titulo = document.createElement("span");
+            titulo.className = "ie-mini-titulo";
+            titulo.textContent = p.titulo;
+            a.append(marco, titulo);
+            const visita = vistos.find((v) => v.h === p.href);
+            if (visita) {
+                const fecha = document.createElement("span");
+                fecha.className = "ie-fecha";
+                fecha.textContent = "Visitada " + cuando(visita.d);
+                a.append(fecha);
+            }
+            miniatura(p.href).then((src) => {
+                if (!src) { marco.classList.add("sin-foto"); return; }
+                const img = document.createElement("img");
+                img.src = src;
+                img.alt = "";
+                img.loading = "lazy";
+                img.addEventListener("error", () => { img.remove(); marco.classList.add("sin-foto"); });
+                marco.append(img);
             });
             let antes = "";
-            a.addEventListener("mouseenter", () => { antes = estado.textContent; modem(dir); });
+            a.addEventListener("mouseenter", () => { antes = estado.textContent; modem("http://" + p.dir); });
             a.addEventListener("mouseleave", () => modem(conectado ? VELOCIDAD : antes));
-            const cite = document.createElement("cite");
-            cite.textContent = dir.replace("http://", "");
-            const fecha = document.createElement("span");
-            fecha.className = "ie-fecha";
-            fecha.textContent = cuando(v.d);
-            li.append(a, fecha, cite);
-            ul.append(li);
+            rejilla.append(a);
         });
-        bloque.append(ul);
+        bloque.append(rejilla);
 
         const portada = document.createElement("div");
         portada.className = "ie-portada";
