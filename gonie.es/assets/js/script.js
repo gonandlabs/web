@@ -602,17 +602,18 @@ animar("Greeting");
     const icono = document.querySelector('.desktop-icon[data-window="pcWindow"]');
     if (!icono) return;
 
+    // [animación, frase, grito]: grito 0 = habla normal, 1–3 = cada vez más fuerte
     const FRASES = [
         null,
-        ["LookDown",        "Eso es Mi PC. Todavía no hace nada… creo."],
-        ["IdleEyeBrowRaise","¿Por qué sigues pinchando ahí?"],
-        ["Processing",      "Mi PC está pensando. Dale un momento."],
-        ["Alert",           "Ehh, que se está calentando."],
-        ["GetAttention",    "¡Para! ¡Que lo vas a romper!"],
-        ["Searching",       "Estoy buscando el manual de instrucciones…"],
-        ["CheckingSomething","Esto ya no tiene buena pinta."],
-        ["Hide",            "Yo no he sido."],
-        ["GoodBye",         "Ha sido un placer…"],
+        ["LookDown",         "Eso es Mi PC. Todavía no hace nada… creo.", 0],
+        ["IdleEyeBrowRaise", "¿Por qué sigues pinchando ahí?", 0],
+        ["Processing",       "Oye… Mi PC va un poco lento, ¿no?", 0],
+        ["Alert",            "¡EH! ¡QUE SE ESTÁ CALENTANDO!", 1],
+        ["GetAttention",     "¡PARA! ¡QUE LO VAS A ROMPER!", 1],
+        ["Alert",            "¡¡LAS VENTANAS!! ¡¡¿QUÉ LE HAS HECHO A LAS VENTANAS?!!", 2],
+        ["GetAttention",     "¡¡¡DEJA DE TOCARLO!!! ¡¡¡QUE NO SÉ NI QUÉ HORA ES!!!", 2],
+        ["Alert",            "¡¡¡AAAAAAAAH!!! ¡¡¡SE ESTÁ CAYENDO TODO!!!", 3],
+        ["GetAttention",     "¡¡¡NOOOOOOOO!!! ¡¡¡SUELTA EL RATÓN AHORA MISMO!!!", 3],
     ];
     const ERRORES = [
         "Mi PC ha provocado un error de protección general en el módulo GTL.EXE.",
@@ -678,12 +679,20 @@ animar("Greeting");
         }
 
         const frase = FRASES[nivel];
-        if (frase) { animar(frase[0]); decir(frase[1]); }
+        if (frase) {
+            // Si estaba escondido, vuelve para gritar
+            if (frase[2] && asistente.hidden) asistente.hidden = false;
+            if (frase[2]) asistente.dataset.grito = frase[2];
+            else delete asistente.dataset.grito;
+            animar(frase[0]);
+            decir(frase[1]);
+        }
     }
 
     function curar() {
         nivel = 0;
         delete document.body.dataset.pcRoto;
+        delete asistente.dataset.grito;
         clearInterval(reloj);
         reloj = null;
         document.querySelectorAll(".error-pc").forEach((d) => d.remove());
