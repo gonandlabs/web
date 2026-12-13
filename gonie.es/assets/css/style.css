@@ -3022,3 +3022,153 @@ body.fondo-arcoiris .desktop {
     width: 180px;
     margin: 10px auto 0;
 }
+
+
+/* =========================================================
+   Mis blogs y Mis proyectos (blog/*.html, blog.js): una página
+   de internet de los 90 dentro de una ventana de navegador
+   ========================================================= */
+.blog-window {
+    width: min(760px, calc(100% - 20px));
+}
+
+.blog-window .ie-boton { text-decoration: none; color: inherit; }
+
+.blog-pagina {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 15px;
+}
+
+.blog-window .articulo {
+    max-height: calc(100vh - var(--taskbar-alto) - 190px);
+    overflow: auto;
+}
+
+.blog-cabecera {
+    margin: -12px -16px 14px;
+    padding: 14px 16px 10px;
+    color: white;
+    background: linear-gradient(90deg, var(--azul), var(--azul-claro));
+}
+
+.blog-cabecera h1 { margin: 0; color: white; font-size: 28px; letter-spacing: 1px; }
+.blog-cabecera p { margin: 2px 0 0; font-style: italic; opacity: 0.9; }
+
+.blog-pagina a { color: #0000EE; }
+.blog-pagina a:visited { color: #551A8B; }
+
+/* Tarjetas de la lista */
+.blog-tarjeta {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--gris-oscuro);
+}
+
+.blog-tarjeta:last-child { border-bottom: 0; }
+
+.blog-miniatura {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--gris-claro);
+    box-shadow: var(--hundido);
+}
+
+.blog-miniatura img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.blog-miniatura.sin-foto {
+    background:
+        url("../img/icons/globo.ico") center 40% / 32px no-repeat,
+        repeating-linear-gradient(-45deg, #f2c300 0 8px, #222 8px 16px) bottom / 100% 8px no-repeat,
+        var(--gris-claro);
+}
+
+.blog-titulo { margin: 0; font-size: 20px; line-height: 1.2; }
+.blog-fecha { margin: 3px 0 6px; color: var(--gris-oscuro); font-size: 13px; font-style: italic; }
+.blog-fecha:empty { display: none; }
+.blog-resumen { margin: 0 0 6px; line-height: 1.45; }
+.blog-leer { font-size: 14px; font-weight: bold; }
+
+.blog-vacio { margin: 20px 0; text-align: center; font-style: italic; color: var(--gris-oscuro); }
+
+/* Una entrada abierta */
+.blog-entrada-cabecera h1 { margin: 6px 0 0; font-size: 26px; line-height: 1.2; }
+
+.blog-portada {
+    display: block;
+    max-width: 100%;
+    max-height: 360px;
+    margin: 10px auto;
+    box-shadow: var(--hundido);
+}
+
+.blog-texto { line-height: 1.55; }
+.blog-texto img { display: block; max-width: 100%; margin: 10px auto; }
+.blog-texto h2 { font-size: 21px; margin: 18px 0 6px; }
+.blog-texto h3 { font-size: 18px; margin: 14px 0 4px; }
+.blog-texto h4 { font-size: 16px; margin: 12px 0 4px; }
+
+.blog-texto blockquote {
+    margin: 10px 0;
+    padding: 4px 12px;
+    border-left: 4px solid var(--azul-claro);
+    background: #f2f6ff;
+    font-style: italic;
+}
+
+.blog-texto pre {
+    overflow: auto;
+    padding: 8px;
+    background: var(--negro);
+    color: #3f3;
+    font: 13px/1.4 "Courier New", monospace;
+}
+
+.blog-texto code { font-family: "Courier New", monospace; }
+.blog-texto .articulo-video { display: block; width: 100%; aspect-ratio: 16 / 9; margin: 10px 0; border: 0; }
+.blog-volver { margin: 6px 0; font-size: 14px; }
+
+@media (max-width: 600px) {
+    .blog-tarjeta { grid-template-columns: 1fr; }
+    .blog-window .articulo { max-height: calc(100vh - var(--taskbar-alto) - 260px); }
+}
+
+/* Portadas de «Mis blogs» y «Mis proyectos» en las páginas recomendadas del buscador */
+.ie-mini-marco.portada-blog,
+.ie-mini-marco.portada-proyectos {
+    position: relative;
+}
+
+.ie-mini-marco.portada-blog {
+    background:
+        url("../img/icons/hoja.svg") center 42% / 34px no-repeat,
+        repeating-linear-gradient(#fff8b0 0 9px, #9fc3ff 9px 10px);
+}
+
+.ie-mini-marco.portada-proyectos {
+    background:
+        url("../img/icons/carpeta.ico") center 42% / 34px no-repeat,
+        linear-gradient(rgba(255,255,255,.18) 1px, transparent 1px) 0 0 / 10px 10px,
+        linear-gradient(90deg, rgba(255,255,255,.18) 1px, transparent 1px) 0 0 / 10px 10px,
+        #1f4f9c;
+}
+
+.ie-mini-marco.portada-blog::after,
+.ie-mini-marco.portada-proyectos::after {
+    content: attr(data-texto);
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    text-align: center;
+    font: bold 12px var(--fuente);
+}
+
+.ie-mini-marco.portada-proyectos::after { color: white; }

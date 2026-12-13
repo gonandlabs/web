@@ -23,6 +23,13 @@
         href: p.dataset.href,
         dir: "busca.gtl/" + p.dataset.href,
     }));
+    // Las páginas de blog/ (assets/js/blog.js): salen las primeras en la portada
+    const PAGINAS_BLOG = [
+        { titulo: "Mis blogs", href: "blog/index.html", dir: "busca.gtl/blog/", portada: "portada-blog",
+          texto: "Notas, ideas y avances de mis cacharros.", claves: "blog blogs entradas noticias notas diario" },
+        { titulo: "Mis proyectos", href: "blog/proyectos.html", dir: "busca.gtl/blog/proyectos.html", portada: "portada-proyectos",
+          texto: "Todos los cacharros que he hecho, con su artículo.", claves: "proyectos robots robotica electronica cacharros" },
+    ];
     const VENTANAS = [
         { titulo: "Curriculum de Gonzalo Andrés", ventana: "cvWindow", dir: "busca.gtl/curriculum",
           texto: "Formación, experiencia y habilidades. También se puede descargar en PDF.",
@@ -33,7 +40,7 @@
         { titulo: "Mis imágenes", ventana: "imagesWindow", dir: "busca.gtl/imagenes",
           texto: "Fotos y alguna que otra imagen, incluida una mía con mi sudadera favorita.",
           claves: "imagenes fotos foto quien gonzalo andres" },
-        { titulo: "Mis proyectos", ventana: "projectsWindow", dir: "busca.gtl/proyectos",
+        { titulo: "Carpeta «Mis proyectos»", ventana: "projectsWindow", dir: "busca.gtl/proyectos",
           texto: "La carpeta con todos los cacharros que he hecho.",
           claves: "proyectos robots robotica electronica cacharros" },
     ];
@@ -325,6 +332,7 @@
         if (!palabras.length) return [];
         const puntua = (texto) => palabras.filter((w) => texto.includes(w) || texto.includes(w.replace(/s$/, ""))).length;
         return [
+            ...PAGINAS_BLOG.map((v) => [v, puntua(normal(v.titulo + " " + v.claves))]),
             ...VENTANAS.map((v) => [v, puntua(normal(v.titulo + " " + v.claves))]),
             ...proyectos.map((p) => [p, puntua(normal(p.titulo + " " + p.href))]),
         ].filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).map(([r]) => r);
@@ -423,7 +431,9 @@
         bloque.className = "ie-recomendadas";
         bloque.append(parrafo("Páginas recomendadas:"));
         const vistos = leerVisitadas().filter((v) => v.h);
+        // Las dos primeras siempre: mis blogs y mis proyectos (las páginas de blog/)
         const orden = [
+            ...PAGINAS_BLOG,
             ...vistos.map((v) => proyectos.find((p) => p.href === v.h)).filter(Boolean),
             ...proyectos.filter((p) => !vistos.some((v) => v.h === p.href)),
         ];
@@ -446,7 +456,10 @@
                 fecha.textContent = "Visitada " + cuando(visita.d);
                 a.append(fecha);
             }
-            miniatura(p.href).then((src) => {
+            if (p.portada) {
+                marco.classList.add(p.portada);
+                marco.dataset.texto = p.titulo;
+            } else miniatura(p.href).then((src) => {
                 if (!src) { marco.classList.add("sin-foto"); return; }
                 const img = document.createElement("img");
                 img.src = src;
@@ -504,7 +517,7 @@
             dir.textContent = r.dir;
             const texto = document.createElement("p");
             texto.textContent = r.texto || "Cargando…";
-            if (r.href) resumen(r.href).then((t) => { texto.textContent = t || "Uno de mis proyectos."; });
+            if (r.href && !r.texto) resumen(r.href).then((t) => { texto.textContent = t || "Uno de mis proyectos."; });
             li.append(a, dir, texto);
             lista.append(li);
         });

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis proyectos - GTL</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+    <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="../favicon.ico?v=2">
+    <link rel="stylesheet" href="../assets/css/style.css?v=2026121319552">
+</head>
+<body data-pagina="proyectos">
+
+    <div class="desktop">
+
+        <!-- Iconos del escritorio (como en index.html): doble clic vuelve al
+             escritorio con esa ventana abierta (index.html#idVentana) -->
+        <div class="escritorio-iconos">
+            <div class="desktop-icons">
+                <button class="desktop-icon" data-href="../index.html#pcWindow">
+                    <img src="../assets/img/icons/computer.ico" alt="">
+                    <span>Mi PC</span>
+                </button>
+
+                <button class="desktop-icon" data-href="../index.html#projectsWindow">
+                    <img src="../assets/img/icons/carpeta.ico" alt="">
+                    <span>Mis proyectos</span>
+                </button>
+
+                <button class="desktop-icon" data-href="../index.html#imagesWindow">
+                    <img src="../assets/img/icons/carpeta.ico" alt="">
+                    <span>Mis imágenes</span>
+                </button>
+
+                <button class="desktop-icon" data-href="../index.html#miscWindow">
+                    <img src="../assets/img/icons/carpeta.ico" alt="">
+                    <span>Misceláneo</span>
+                </button>
+            </div>
+
+            <div class="desktop-icons desktop-icons-derecha">
+                <button class="desktop-icon" data-href="../index.html#contactWindow">
+                    <img src="../assets/img/icons/correo.png" alt="">
+                    <span>Contacto</span>
+                </button>
+
+                <button class="desktop-icon" data-href="../index.html#cvWindow">
+                    <img src="../assets/img/icons/w95_59.ico" alt="">
+                    <span>Curriculum</span>
+                </button>
+
+                <button class="desktop-icon" data-href="../index.html#internetWindow">
+                    <img src="../assets/img/icons/globo.ico" alt="">
+                    <span>Internet</span>
+                </button>
+
+                <button class="desktop-icon" data-href="../index.html#trashWindow">
+                    <img src="../assets/img/icons/basura.ico" alt="">
+                    <span>Papelera de reciclaje</span>
+                </button>
+            </div>
+        </div>
+
+
+        <!-- NAVEGADOR con la página (la rellena assets/js/blog.js) -->
+        <div class="window article-window blog-window active">
+
+            <div class="title-bar">
+                <span class="title-bar-text">
+                    <img src="../assets/img/icons/globo.ico" alt="">
+                    Mis proyectos - Internet
+                </span>
+                <div class="window-buttons">
+                    <a class="btn-close" href="../index.html" title="Cerrar y volver al escritorio">×</a>
+                </div>
+            </div>
+
+            <nav class="menu">
+                <span><u>A</u>rchivo</span>
+                <span><u>E</u>dición</span>
+                <span><u>V</u>er</span>
+                <span>Ay<u>u</u>da</span>
+            </nav>
+
+            <div class="ie-barra">
+                <button class="ie-boton" data-ie="atras" title="Atrás">◄<span>Atrás</span></button>
+                <button class="ie-boton" data-ie="adelante" title="Adelante">►<span>Adelante</span></button>
+                <a class="ie-boton" href="../index.html#internetWindow" title="Inicio">⌂<span>Inicio</span></a>
+            </div>
+            <div class="ie-direccion">
+                <span>Dirección</span>
+                <input class="ie-url" type="text" value="http://busca.gtl/blog/proyectos.html" readonly aria-label="Dirección">
+            </div>
+
+            <div class="content articulo blog-pagina">
+                <header class="blog-cabecera">
+                    <h1>Mis proyectos</h1>
+                    <p>Todos los cacharros que he hecho, con su artículo.</p>
+                </header>
+                <div id="blog" class="blog-lista" aria-live="polite"></div>
+            </div>
+
+            <footer class="status-bar article-nav">
+                <a href="index.html">◄ Mis blogs</a>
+                <a href="../index.html">Escritorio</a>
+                <a href="../index.html#projectsWindow">Carpeta de proyectos ►</a>
+            </footer>
+        </div>
+
+        <div class="taskbar">
+            <a class="start-button" href="../index.html" aria-label="Inicio">
+                <img src="../assets/img/logos/win-logo.png" alt="Inicio" class="windows-logo">
+            </a>
+
+            <div class="taskbar-windows">
+                <span class="task-window active">
+                    <img src="../assets/img/icons/globo.ico" alt="">
+                    Mis proyectos
+                </span>
+            </div>
+
+            <span class="clock" id="clock">12:00</span>
+        </div>
+
+    </div>
+
+    <script src="../assets/js/articulo.js?v=2026121319552"></script>
+    <script src="../assets/js/menus.js?v=2026121319552"></script>
+    <script src="../assets/js/blog.js?v=2026121319552"></script>
+</body>
+</html>
