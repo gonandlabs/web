@@ -462,7 +462,7 @@ const REACCIONES = {
     cvWindow:       ["Writing",       "Este es mi Curriculum: formación, experiencia y habilidades."],
     langWindow:     ["Explain",       "Estos son los idiomas que hablo."],
     contactWindow: ["SendMail",      "¿Quieres escribirme? Aquí tienes mis datos de contacto."],
-    internetWindow: ["Searching",     "Internet está en obras: pronto habrá algo aquí."],
+    internetWindow: ["Searching",     "¡El Buscador GTL! Pregúntale lo que quieras… de esta web, claro."],
     trashWindow:    ["EmptyTrash",    "La Papelera está vacía... de momento."],
     mainWindow:     ["Wave",          "¡Bienvenido otra vez a GTL!"],
 };

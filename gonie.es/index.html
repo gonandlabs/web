@@ -22,7 +22,7 @@
     </script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="favicon.ico?v=2">
-    <link rel="stylesheet" href="assets/css/style.css?v=2026121319027">
+    <link rel="stylesheet" href="assets/css/style.css?v=2026121319069">
 </head>
 <body>
 
@@ -628,7 +628,7 @@
             <footer class="status-bar">3 idiomas</footer>
         </div>
 
-        <!-- VENTANA: INTERNET (provisional, por diseñar; no se abre al cargar) -->
+        <!-- VENTANA: INTERNET: un navegador tipo Explorer con el buscador GTL (internet.js) -->
         <div class="window" id="internetWindow" hidden
              data-task-label="Internet"
              data-icon="assets/img/icons/globo.ico">
@@ -652,9 +652,18 @@
                 <span>Ay<u>u</u>da</span>
             </nav>
 
-            <div class="content">
-                <p>Próximamente: Internet</p>
+            <!-- Barra del navegador: atrás/adelante/inicio y dirección. Lo mueve internet.js -->
+            <div class="ie-barra">
+                <button class="ie-boton" data-ie="atras" disabled title="Atrás">◄<span>Atrás</span></button>
+                <button class="ie-boton" data-ie="adelante" disabled title="Adelante">►<span>Adelante</span></button>
+                <button class="ie-boton" data-ie="inicio" title="Inicio">⌂<span>Inicio</span></button>
             </div>
+            <div class="ie-direccion">
+                <span>Dirección</span>
+                <input class="ie-url" type="text" value="http://busca.gtl/" readonly aria-label="Dirección">
+            </div>
+
+            <div class="content ie-pagina" aria-live="polite"></div>
 
             <footer class="status-bar">Listo</footer>
         </div>
@@ -774,12 +783,13 @@
 
     </div>
 
-    <script src="assets/js/clippy-animaciones.js?v=2026121319027"></script>
-    <script src="assets/js/script.js?v=2026121319027"></script>
-    <script src="assets/js/escritorio.js?v=2026121319027"></script>
-    <script src="assets/js/menus.js?v=2026121319027"></script>
-    <script src="assets/js/carpetas.js?v=2026121319027"></script>
-    <script src="assets/js/curriculum-pdf.js?v=2026121319027"></script>
-    <script src="assets/js/tarjeta.js?v=2026121319027"></script>
+    <script src="assets/js/clippy-animaciones.js?v=2026121319069"></script>
+    <script src="assets/js/script.js?v=2026121319069"></script>
+    <script src="assets/js/escritorio.js?v=2026121319069"></script>
+    <script src="assets/js/menus.js?v=2026121319069"></script>
+    <script src="assets/js/carpetas.js?v=2026121319069"></script>
+    <script src="assets/js/internet.js?v=2026121319069"></script>
+    <script src="assets/js/curriculum-pdf.js?v=2026121319069"></script>
+    <script src="assets/js/tarjeta.js?v=2026121319069"></script>
 </body>
 </html>
