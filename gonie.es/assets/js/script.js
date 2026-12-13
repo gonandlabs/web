@@ -500,6 +500,8 @@ function decir(texto) {
 
 // Reproduce una animación fotograma a fotograma (corta la que estuviera en curso)
 function animar(nombre) {
+    // Si ha explotado solo queda la hoja, que no se mueve
+    if (asistente.classList.contains("explotado")) return;
     // De incógnito no se mueve: si no, las gafas se le caerían de la cara
     if (asistente.classList.contains("incognito")) return;
     const fotogramas = CLIPPY_ANIMACIONES[nombre];
@@ -599,6 +601,57 @@ asistente.addEventListener("animationend", (e) => {
 clippy.addEventListener("click", () => {
     if (asistente.classList.contains("incognito")) decir(alAzar(FRASES_INCOGNITO.slice(1)));
 });
+
+// Easter egg: 20 clics seguidos (menos de 1,2 s entre uno y otro) y Clippy explota.
+// Solo queda su hoja (un fotograma de «GoodBye» en el que ya no está el clip).
+const CLICS_PARA_EXPLOTAR = 20;
+const AVISOS_CLICS = {
+    6: "Eh… ¿me estás pinchando a propósito?",
+    11: "Oye, que eso duele un poco…",
+    15: "Para, por favor. Me estoy calentando.",
+    18: "¡En serio! ¡Que voy a explotar!",
+};
+const HOJA = "-2480px -2976px";
+let clicsSeguidos = 0;
+let ultimoClic = 0;
+
+clippy.addEventListener("click", () => {
+    if (asistente.classList.contains("explotado")) return;
+    const ahora = Date.now();
+    clicsSeguidos = ahora - ultimoClic < 1200 ? clicsSeguidos + 1 : 1;
+    ultimoClic = ahora;
+    if (AVISOS_CLICS[clicsSeguidos]) decir(AVISOS_CLICS[clicsSeguidos]);
+    asistente.style.setProperty("--calor", Math.min(clicsSeguidos / CLICS_PARA_EXPLOTAR, 1));
+    if (clicsSeguidos >= CLICS_PARA_EXPLOTAR) explotarClippy();
+});
+
+function explotarClippy() {
+    clearTimeout(temporizador);
+    asistente.classList.remove("incognito", ...ENTRADAS);
+    asistente.classList.add("explotado");
+    asistente.style.removeProperty("--calor");
+    clippy.title = "Lo que queda de Clippy";
+    clippy.setAttribute("aria-label", "La hoja de Clippy");
+
+    const r = clippy.getBoundingClientRect();
+    const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!sinMovimiento) {
+        const capa = document.querySelector(".capa-efectos") || document.body;
+        const e = document.createElement("span");
+        e.className = "explosion";
+        e.style.setProperty("--ancho", "220px");
+        e.style.left = r.left + r.width / 2 + "px";
+        e.style.top = Math.max(r.top + r.height / 2, 180) + "px";
+        e.addEventListener("animationend", () => e.remove());
+        capa.append(e);
+    }
+    // Mientras dura el fogonazo no se ve nada; luego aparece la hoja sola
+    clippy.style.visibility = "hidden";
+    setTimeout(() => {
+        clippy.style.backgroundPosition = HOJA;
+        clippy.style.visibility = "visible";
+    }, sinMovimiento ? 0 : 450);
+}
 
 // Si nadie toca nada, de vez en cuando hace algo por su cuenta
 setInterval(() => {

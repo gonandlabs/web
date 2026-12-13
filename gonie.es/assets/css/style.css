@@ -3498,3 +3498,12 @@ iframe.dev-vista { width: 100%; height: 100%; padding: 0; border: 0; }
     .dev-vista, iframe.dev-vista { display: block; height: 420px; min-height: 0; }
     .dev-ficha { grid-template-columns: 1fr; }
 }
+
+/* Clippy a punto de explotar (20 clics seguidos, script.js): se va poniendo rojo.
+   Al explotar solo queda su hoja, sin bocadillo. */
+.asistente .clippy {
+    filter: sepia(calc(var(--calor, 0) * 0.9)) saturate(calc(1 + var(--calor, 0) * 5)) hue-rotate(calc(var(--calor, 0) * -40deg));
+}
+
+.asistente.explotado .asistente-bocadillo { display: none; }
+.asistente.explotado .clippy { cursor: default; filter: none; }
