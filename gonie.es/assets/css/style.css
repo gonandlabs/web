@@ -2603,3 +2603,39 @@ a.start-button {
 @media (prefers-reduced-motion: reduce) {
     .asistente.subiendo { animation: none; }
 }
+
+/* 2.º cierre: entra arrastrándose desde fuera de la pantalla por la izquierda */
+.asistente.desde-izquierda {
+    animation: clippy-entra 2.2s cubic-bezier(0.25, 0.6, 0.35, 1) both;
+}
+
+@keyframes clippy-entra {
+    from { translate: calc(-100% - 30px) 0; }
+    to   { translate: 0 0; }
+}
+
+/* 3.º cierre (de incógnito): llega dando saltitos desde la izquierda */
+.asistente.saltando {
+    animation: clippy-saltitos 2.6s linear both;
+}
+
+@keyframes clippy-saltitos {
+    0%   { translate: calc(-100% - 30px) 0; animation-timing-function: ease-out; }
+    8%   { translate: calc(-88% - 26px) -26px; animation-timing-function: ease-in; }
+    16%  { translate: calc(-76% - 22px) 0; animation-timing-function: ease-out; }
+    24%  { translate: calc(-64% - 19px) -24px; animation-timing-function: ease-in; }
+    32%  { translate: calc(-52% - 16px) 0; animation-timing-function: ease-out; }
+    40%  { translate: calc(-40% - 12px) -20px; animation-timing-function: ease-in; }
+    48%  { translate: calc(-28% - 9px) 0; animation-timing-function: ease-out; }
+    56%  { translate: calc(-17% - 5px) -15px; animation-timing-function: ease-in; }
+    64%  { translate: -7% 0; animation-timing-function: ease-out; }
+    72%  { translate: -2% -9px; animation-timing-function: ease-in; }
+    80%  { translate: 0 0; animation-timing-function: ease-out; }
+    86%  { translate: 0 -4px; animation-timing-function: ease-in; }
+    92%, 100% { translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .asistente.desde-izquierda,
+    .asistente.saltando { animation: none; }
+}

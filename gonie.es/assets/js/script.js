@@ -534,54 +534,58 @@ asistente.querySelector(".asistente-siguiente").addEventListener("click", () => 
 
 clippy.addEventListener("click", () => animar(alAzar(ANIM_TOQUE)));
 
-// Easter egg: cada vez que lo cierras vuelve solo, subiendo poco a poco desde
-// abajo; a la 3.ª vuelve «de incógnito» (gafas de sol y bigote).
+// Easter egg: cada vez que lo cierras vuelve solo, cada vez más chafado:
+//   1.º cierre → sube poco a poco desde abajo
+//   2.º cierre → entra arrastrándose por la izquierda
+//   3.º cierre → llega a saltitos por la izquierda «de incógnito» (gafas y bigote)
 // Si lo cierras estando de incógnito, se va de verdad y la cuenta empieza de nuevo.
 const FRASES_INCOGNITO = [
-    "¿Clippy? No conozco a ningún Clippy. Yo soy… Clipo. Un clip cualquiera.",
-    "Shhh, que me van a reconocer.",
-    "Estas gafas son para el sol. Nada más.",
-    "Yo solo pasaba por aquí. ¿Necesitas ayuda con algo? Digo… ¿qué es la ayuda?",
+    "Hola… no soy Clippy, ¿eh? Soy otro clip. Uno que no molesta. Supongo.",
+    "Ya sé que no cuela… pero déjame quedarme un ratito, ¿vale?",
+    "Las gafas son para que no se note que he estado llorando.",
+    "No hace falta que me cierres otra vez… ya me voy yo solo si quieres.",
+    "Antes la gente me quería, ¿sabes? Bueno… no mucho. Pero algo.",
 ];
-// Lo que dice al volver tras el 1.º y el 2.º cierre
+// Lo que dice (y cómo) al volver tras el 1.º y el 2.º cierre
 const VUELTAS = [
-    "¡Je! No te vas a librar de mí tan fácilmente.",
-    "¿Otra vez? Que sepas que siempre vuelvo.",
+    ["LookDown", "Ah… vale. Ya veo que molesto. Solo venía a ver si necesitabas algo…"],
+    ["IdleHeadScratch", "Perdona, de verdad. Me quedo aquí en la esquinita sin hacer ruido."],
 ];
+const ENTRADAS = ["subiendo", "desde-izquierda", "saltando"];
 let cierres = 0;
 
 asistente.querySelector(".asistente-cerrar").addEventListener("click", () => {
     clearTimeout(temporizador);
     asistente.hidden = true;
-    asistente.classList.remove("subiendo");
+    asistente.classList.remove(...ENTRADAS);
     if (asistente.classList.contains("incognito")) {
         asistente.classList.remove("incognito");
         cierres = 0;
         return;
     }
     cierres += 1;
-    const vez = cierres;
+    const vez = Math.min(cierres, 3);
     setTimeout(() => {
         if (!asistente.hidden) return;          // ya ha vuelto por otro lado (Ayuda)
-        if (vez >= 3) {
+        if (vez === 3) {
             asistente.classList.add("incognito");
             clippy.style.visibility = "visible";
             clippy.style.backgroundPosition = "0 0";
             decir(FRASES_INCOGNITO[0]);
         } else {
-            decir(VUELTAS[vez - 1]);
+            decir(VUELTAS[vez - 1][1]);
         }
         asistente.hidden = false;
-        // Sube poco a poco desde debajo de la barra de tareas
-        asistente.classList.remove("subiendo");
-        void asistente.offsetWidth;            // reinicia la animación
-        asistente.classList.add("subiendo");
-        if (vez < 3) animar("GetAttention");
+        void asistente.offsetWidth;            // para que la animación empiece de cero
+        asistente.classList.add(ENTRADAS[vez - 1]);
+        if (vez < 3) animar(VUELTAS[vez - 1][0]);
     }, 1500);
 });
 
 asistente.addEventListener("animationend", (e) => {
-    if (e.animationName === "clippy-sube") asistente.classList.remove("subiendo");
+    if (["clippy-sube", "clippy-entra", "clippy-saltitos"].includes(e.animationName)) {
+        asistente.classList.remove(...ENTRADAS);
+    }
 });
 
 clippy.addEventListener("click", () => {
