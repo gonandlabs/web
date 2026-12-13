@@ -147,6 +147,8 @@
     /* ---------- Carpetas: vistas y orden ---------- */
 
     function tipoDe(icono) {
+        if (/\.gif$/i.test(icono.textContent.trim())) return "Imagen GIF";
+        if (/\.webp$/i.test(icono.textContent.trim())) return "Imagen WEBP";
         if (icono.dataset.href) return "Carpeta de archivos";
         if (/\.jpe?g$/i.test(icono.textContent.trim())) return "Imagen JPEG";
         if (/\.pdf$/i.test(icono.textContent.trim())) return "Documento PDF";
