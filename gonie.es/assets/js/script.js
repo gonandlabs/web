@@ -747,6 +747,15 @@ animar("Greeting");
     const relojEl = document.getElementById("clock");
 
     function errorFlotante(i, x, y) {
+        // Nunca encima de Mi PC (para poder seguir pinchando): a su derecha o,
+        // si no cabe (pantallas estrechas), por debajo
+        const r = icono.getBoundingClientRect();
+        const ancho = Math.min(360, window.innerWidth - 20);
+        const libre = r.right + 24;
+        if (x < libre) {
+            if (libre + ancho <= window.innerWidth - 10) x = libre;
+            else { x = Math.min(x, window.innerWidth - ancho - 10); y = Math.max(y, r.bottom + 24); }
+        }
         const d = document.createElement("div");
         d.className = "window dialogo active error-pc";
         d.setAttribute("role", "alertdialog");
@@ -790,8 +799,9 @@ animar("Greeting");
         // Nivel 5: un error. Nivel 9: una cascada de errores
         if (nivel === 5) errorFlotante(0, window.innerWidth / 2 - 180, window.innerHeight / 3);
         if (nivel === 9) {
+            const inicio = icono.getBoundingClientRect().right + 24;   // empieza a la derecha de Mi PC
             for (let i = 0; i < 14; i++) {
-                setTimeout(() => errorFlotante(i + 1, 40 + i * 26, 30 + i * 22), i * 70);
+                setTimeout(() => errorFlotante(i + 1, inicio + i * 26, 30 + i * 22), i * 70);
             }
         }
 
