@@ -650,6 +650,8 @@ button:focus-visible {
 .file-icon span {
     padding: 1px 2px;
     line-height: 1.2;
+    max-width: 100%;
+    overflow-wrap: anywhere;   /* nombres largos sin espacios: se parten, como en Windows */
 }
 
 .file-icon:focus {
