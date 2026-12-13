@@ -37,6 +37,7 @@
         downloadWindow: "Pulsa «Descargar» y se guardará mi Curriculum en PDF, ordenado y listo para imprimir.",
         contactWindow:  "Pulsa el botón de copiar junto a cada dato y lo tendrás listo para pegar.",
         photoWindow:    "En Ver puedes acercar, alejar o volver al tamaño real de la foto.",
+        visorWindow:    "En Ver puedes acercar, alejar o volver al tamaño real de la imagen.",
         internetWindow: "Internet está en obras; pronto habrá algo aquí.",
         trashWindow:    "La Papelera está vacía... de momento.",
     };

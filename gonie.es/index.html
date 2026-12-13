@@ -22,7 +22,7 @@
     </script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="favicon.ico?v=2">
-    <link rel="stylesheet" href="assets/css/style.css?v=2026121310519">
+    <link rel="stylesheet" href="assets/css/style.css?v=2026121317561">
 </head>
 <body>
 
@@ -402,9 +402,54 @@
                 <button class="file-icon" data-window="photoWindow">
                     <img src="assets/img/skills/imagen.svg" alt=""><span>yo.jpg</span>
                 </button>
+                <!-- data-imagen: se abre en el visor compartido (visorWindow); data-alt: su descripción -->
+                <button class="file-icon" data-window="visorWindow" data-imagen="assets/img/imagenes/cardenete.jpg"
+                        data-alt="Cartel de entrada al pueblo de Cardenete">
+                    <img src="assets/img/skills/imagen.svg" alt=""><span>cardenete.jpg</span>
+                </button>
+                <button class="file-icon" data-window="visorWindow" data-imagen="assets/img/imagenes/gato-acequia.jpg"
+                        data-alt="Un gato bebiendo en una acequia junto a los juncos">
+                    <img src="assets/img/skills/imagen.svg" alt=""><span>gato-acequia.jpg</span>
+                </button>
+                <button class="file-icon" data-window="visorWindow" data-imagen="assets/img/imagenes/urraca.jpg"
+                        data-alt="Una urraca caminando por la hierba">
+                    <img src="assets/img/skills/imagen.svg" alt=""><span>urraca.jpg</span>
+                </button>
+                <button class="file-icon" data-window="visorWindow" data-imagen="assets/img/imagenes/gatos-barca.jpg"
+                        data-alt="Dos gatos sentados en una barca amarrada entre cañas">
+                    <img src="assets/img/skills/imagen.svg" alt=""><span>gatos-barca.jpg</span>
+                </button>
+                <button class="file-icon" data-window="visorWindow" data-imagen="assets/img/imagenes/minecraft.jpg"
+                        data-alt="Una construcción en Minecraft">
+                    <img src="assets/img/skills/imagen.svg" alt=""><span>minecraft.jpg</span>
+                </button>
+                <button class="file-icon" data-window="visorWindow" data-imagen="assets/img/imagenes/minion.gif"
+                        data-alt="Un minion comiendo palomitas">
+                    <img src="assets/img/skills/imagen.svg" alt=""><span>minion.gif</span>
+                </button>
+                <button class="file-icon" data-window="visorWindow" data-imagen="assets/img/imagenes/bobina.jpg"
+                        data-alt="Una bobina de hilo de cobre enrollada sobre un soporte azul">
+                    <img src="assets/img/skills/imagen.svg" alt=""><span>bobina.jpg</span>
+                </button>
+                <button class="file-icon" data-window="visorWindow" data-imagen="assets/img/imagenes/escarcha.jpg"
+                        data-alt="Escarcha sobre hojas y bloques de hormigón">
+                    <img src="assets/img/skills/imagen.svg" alt=""><span>escarcha.jpg</span>
+                </button>
+                <button class="file-icon" data-window="visorWindow" data-imagen="assets/img/imagenes/musgo.jpg"
+                        data-alt="Musgo y líquenes sobre piedras, cruzados por una zarza">
+                    <img src="assets/img/skills/imagen.svg" alt=""><span>musgo.jpg</span>
+                </button>
+                <button class="file-icon" data-window="visorWindow" data-imagen="assets/img/imagenes/hongos-escarcha.jpg"
+                        data-alt="Hongos de repisa en un tocón, con escarcha en la hierba">
+                    <img src="assets/img/skills/imagen.svg" alt=""><span>hongos-escarcha.jpg</span>
+                </button>
+                <button class="file-icon" data-window="visorWindow" data-imagen="assets/img/imagenes/ejes-xyz.webp"
+                        data-alt="Esquema de los ejes x, y, z y los planos xy, xz e yz">
+                    <img src="assets/img/skills/imagen.svg" alt=""><span>ejes-xyz.webp</span>
+                </button>
             </div>
 
-            <footer class="status-bar">1 objeto(s)</footer>
+            <footer class="status-bar">12 objeto(s)</footer>
         </div>
 
         <!-- VENTANA: MISCELÁNEO (no se abre al cargar).
@@ -476,6 +521,38 @@
             </div>
 
             <footer class="status-bar">yo.jpg</footer>
+        </div>
+
+        <!-- VENTANA: VISOR DE IMÁGENES (compartido). Lo rellena script.js con la
+             imagen del icono (data-imagen) que se abre desde Mis imágenes. -->
+        <div class="window" id="visorWindow" hidden
+             data-task-label="Visor de imágenes"
+             data-icon="assets/img/skills/imagen.svg">
+
+            <div class="title-bar">
+                <span class="title-bar-text">
+                    <img src="assets/img/skills/imagen.svg" alt="">
+                    <span class="visor-titulo">Visor de imágenes</span>
+                </span>
+                <div class="window-buttons">
+                    <button class="btn-min" title="Minimizar">_</button>
+                    <button class="btn-max" title="Maximizar">□</button>
+                    <button class="btn-close" title="Cerrar">×</button>
+                </div>
+            </div>
+
+            <nav class="menu">
+                <span><u>A</u>rchivo</span>
+                <span><u>E</u>dición</span>
+                <span><u>V</u>er</span>
+                <span>Ay<u>u</u>da</span>
+            </nav>
+
+            <div class="content photo-view">
+                <img class="photo" alt="">
+            </div>
+
+            <footer class="status-bar"></footer>
         </div>
 
         <!-- VENTANA: IDIOMAS (abierta al cargar, abajo, bajo Contacto).
@@ -665,12 +742,12 @@
 
     </div>
 
-    <script src="assets/js/clippy-animaciones.js?v=2026121310519"></script>
-    <script src="assets/js/script.js?v=2026121310519"></script>
-    <script src="assets/js/escritorio.js?v=2026121310519"></script>
-    <script src="assets/js/menus.js?v=2026121310519"></script>
-    <script src="assets/js/carpetas.js?v=2026121310519"></script>
-    <script src="assets/js/curriculum-pdf.js?v=2026121310519"></script>
-    <script src="assets/js/tarjeta.js?v=2026121310519"></script>
+    <script src="assets/js/clippy-animaciones.js?v=2026121317561"></script>
+    <script src="assets/js/script.js?v=2026121317561"></script>
+    <script src="assets/js/escritorio.js?v=2026121317561"></script>
+    <script src="assets/js/menus.js?v=2026121317561"></script>
+    <script src="assets/js/carpetas.js?v=2026121317561"></script>
+    <script src="assets/js/curriculum-pdf.js?v=2026121317561"></script>
+    <script src="assets/js/tarjeta.js?v=2026121317561"></script>
 </body>
 </html>

@@ -209,6 +209,19 @@ button:focus-visible {
     width: 260px;
 }
 
+/* Visor de imágenes (Mis imágenes): centrado arriba */
+#visorWindow {
+    top: 30px;
+    left: calc(50% - 180px);
+    right: auto;
+    width: 360px;
+}
+
+#visorWindow .photo {
+    image-rendering: auto;
+    background: #fff;
+}
+
 /* Idiomas: abajo, a la izquierda del Curriculum, bajo Contacto */
 #langWindow {
     top: auto;
@@ -794,6 +807,7 @@ button:focus-visible {
     #imagesWindow,
     #miscWindow,
     #photoWindow,
+    #visorWindow,
     #langWindow,
     #downloadWindow,
     #trashWindow {

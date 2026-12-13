@@ -170,7 +170,31 @@ function activarIcono(icono) {
         return;
     }
     const ventana = document.getElementById(icono.dataset.window);
-    if (ventana) abrir(ventana);
+    if (!ventana) return;
+    if (icono.dataset.imagen) cargarEnVisor(ventana, icono);
+    abrir(ventana);
+}
+
+// Visor compartido: pone la imagen del icono (data-imagen), su nombre y
+// su descripción (data-alt), y vuelve al tamaño real
+function cargarEnVisor(ventana, icono) {
+    const nombre = icono.querySelector("span").textContent.trim();
+    const foto = ventana.querySelector(".photo");
+    foto.src = icono.dataset.imagen;
+    foto.alt = icono.dataset.alt || nombre;
+
+    ventana.querySelector(".visor-titulo").textContent = `${nombre} - Visor de imágenes`;
+    ventana.dataset.taskLabel = nombre;
+    const boton = botonesTarea.get(ventana);
+    if (boton) boton.lastChild.textContent = nombre;
+
+    const vista = ventana.querySelector(".photo-view");
+    vista.dataset.zoom = 1;
+    vista.style.removeProperty("--zoom");
+    vista.scrollTo(0, 0);
+    const barra = ventana.querySelector(".status-bar");
+    barra.dataset.nombre = nombre;
+    barra.textContent = nombre;
 }
 
 document.querySelectorAll(".desktop-icon, .file-icon").forEach((icono) => {
@@ -430,7 +454,8 @@ const CONSEJOS = [
 const REACCIONES = {
     projectsWindow: ["Searching",     "Aquí están todos mis proyectos. Haz clic en una carpeta para abrir su página."],
     downloadWindow: ["Save",          "¿Te llevas mi Curriculum? Pulsa «Descargar» y lo tendrás en PDF."],
-    imagesWindow:   ["GetArtsy",      "Mis imágenes: de momento solo hay una foto, pero vendrán más."],
+    imagesWindow:   ["GetArtsy",      "Mis imágenes: fotos de gatos, pájaros, escarcha… ¡doble clic para verlas!"],
+    visorWindow:    ["LookUpLeft",    "En Ver puedes acercar o alejar la imagen."],
     miscWindow:     ["CheckingSomething", "Misceláneo: un poco de todo lo que no cabe en otro sitio."],
     photoWindow:    ["LookUpLeft",    "¡Esa foto es de quien hace esta web!"],
     cvWindow:       ["Writing",       "Este es mi Curriculum: formación, experiencia y habilidades."],
