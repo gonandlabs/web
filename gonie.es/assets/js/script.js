@@ -259,6 +259,8 @@ ENTRADAS_INICIO.forEach(([id, texto]) => {
     if (ventana) opcionInicio(ventana.dataset.icon, texto, () => abrir(ventana));
 });
 listaInicio.append(Object.assign(document.createElement("hr"), { className: "menu-inicio-separador" }));
+// La portada (index.html), aunque hayas quitado «Mostrar esta pantalla la próxima vez»
+opcionInicio("assets/img/icons/computer.ico", "Portada de GTL", () => { location.href = "index.html?portada"; });
 // Zona de desarrollador: para publicar entradas del blog (pide contraseña; dev/index.html)
 opcionInicio("assets/img/icons/hoja.svg", "Zona de desarrollador", () => { location.href = "dev/index.html"; });
 opcionInicio("assets/img/icons/computer.ico", "Apagar...", apagar);
@@ -441,7 +443,7 @@ if (window.matchMedia("(min-width: 601px)").matches) {
 }
 abrir(document.getElementById("mainWindow"));
 
-// index.html#idVentana (desde los iconos de los artículos): abre esa ventana encima
+// escritorio.html#idVentana (desde los iconos de los artículos): abre esa ventana encima
 const ventanaPedida = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
 if (ventanaPedida && ventanaPedida.classList.contains("window")) abrir(ventanaPedida);
 

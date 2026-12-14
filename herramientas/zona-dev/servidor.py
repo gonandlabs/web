@@ -49,7 +49,7 @@ BLOG = WEB / "blog"
 ENTRADAS = BLOG / "entradas.json"
 IMAGENES = BLOG / "img"
 PROYECTOS = WEB / "proyectos"
-INDICE = WEB / "index.html"
+INDICE = WEB / "escritorio.html"          # el escritorio (index.html es la portada)
 IMG_PROYECTOS = WEB / "assets" / "img" / "proyectos"
 SKILLS = WEB / "assets" / "img" / "skills"
 COPIAS = Path(os.environ.get("GTL_DEV_COPIAS", AQUI / "copias"))
@@ -204,7 +204,7 @@ def nombre_imagen(carpeta, original, ext):
 
 # ---------- Proyectos ----------
 # Cada proyecto es proyectos/<slug>.html (misma estructura en todos) y un icono en
-# la ventana «Mis proyectos» de index.html. Aquí se cambian solo las partes que
+# la ventana «Mis proyectos» de escritorio.html. Aquí se cambian solo las partes que
 # tocan: título, subtítulo, el cuerpo del artículo y la ficha técnica.
 SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,59}$")
 MAX_CUERPO = 1_000_000
@@ -380,7 +380,7 @@ def nav(anterior, siguiente):
 def crear_proyecto(slug, corto, titulo, subtitulo):
     lista = lista_proyectos()
     if not lista:
-        raise ValueError("No encuentro la lista de proyectos en index.html.")
+        raise ValueError("No encuentro la lista de proyectos en escritorio.html.")
     if any(p["slug"] == slug for p in lista) or (PROYECTOS / f"{slug}.html").exists():
         raise ValueError(f"Ya hay un proyecto «{slug}».")
     primero, ultimo = lista[0], lista[-1]
@@ -433,7 +433,7 @@ def ordenar_proyectos(orden):
     por_slug = {p["slug"]: p for p in lista}
     nueva = [por_slug[s] for s in orden]
 
-    # index.html: los iconos se quedan en su sitio, pero cada hueco recibe el que toca
+    # escritorio.html: los iconos se quedan en su sitio, pero cada hueco recibe el que toca
     t_ind = leer(INDICE)
     marcas = list(ICONO.finditer(t_ind))
     iconos = {m.group(2): m.group(0) for m in marcas}

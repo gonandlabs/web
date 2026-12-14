@@ -4,12 +4,13 @@ Web personal con estética de **Windows 95**: un escritorio con iconos, una vent
 que se puede mover, minimizar, maximizar y cerrar, y una barra de tareas con reloj.
 Sirve como portfolio de proyectos de electrónica, robótica y fabricación.
 
-HTML + CSS + JS puros, sin dependencias ni build: basta con abrir `index.html`.
+HTML + CSS + JS puros, sin dependencias ni build: basta con abrir `index.html` (la portada) o `escritorio.html`.
 
 ## Estructura
 
 ```
-index.html              Página principal (escritorio)
+index.html              Portada (bienvenida, con portada.js)
+escritorio.html         El escritorio de Windows 95
 favicon.ico
 assets/
   css/style.css         Estilos (variables de color/bordes al principio)
@@ -35,7 +36,7 @@ docs/
 ## Al cambiar CSS o JS
 
 Cloudflare guarda en caché los .css y .js hasta 4 horas. Tras cambiarlos, sube el
-número `?v=` de sus enlaces en index.html y proyectos/*.html para que se descarguen
+número `?v=` de sus enlaces en index.html, escritorio.html y proyectos/*.html para que se descarguen
 los nuevos.
 
 ## Pendiente

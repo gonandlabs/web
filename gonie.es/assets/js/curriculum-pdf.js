@@ -4,7 +4,7 @@
    Monta un PDF A4 (sin librerías) con aspecto de ventana de
    Windows 95 y los datos que
    hay en la web: ventana Curriculum, Idiomas y Contacto.
-   Así, al cambiar el Curriculum en index.html, el PDF cambia
+   Así, al cambiar el Curriculum en escritorio.html, el PDF cambia
    solo. Formación y experiencia van de la más reciente a la
    más antigua, como en un CV normal.
    ========================================================= */

@@ -112,7 +112,7 @@
         if (enEscritorio && !esArticulo(ventana)) {
             cerrar(ventana);
         } else {
-            window.location.href = ventana.querySelector("a.btn-close")?.href || raiz + "index.html";
+            window.location.href = ventana.querySelector("a.btn-close")?.href || raiz + "escritorio.html";
         }
     }
 

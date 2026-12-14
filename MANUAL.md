@@ -7,7 +7,9 @@ Este manual explica cómo publicar dos cosas:
 - **Proyectos**: también desde la zona de desarrollador (editar y añadir), o a
   mano en el PC para cambios grandes.
 
-Todo lo que se ve en la web está en la carpeta `gonie.es/`. La carpeta
+Todo lo que se ve en la web está en la carpeta `gonie.es/`. La portada
+(gonlabs.es) es `index.html`, con `assets/js/portada.js`; el escritorio de
+Windows 95 está en `escritorio.html`. La carpeta
 `herramientas/` no se sube a la web: tiene el script para publicar y el servidor
 de la zona de desarrollador.
 
@@ -89,7 +91,7 @@ Cada proyecto tiene tres partes:
 - **Su página:** `gonie.es/proyectos/nombre-del-proyecto.html`.
 - **Sus fotos:** `gonie.es/assets/img/proyectos/nombre-del-proyecto/`.
 - **Su icono** en la carpeta «Mis proyectos» del escritorio, que está en
-  `gonie.es/index.html`.
+  `gonie.es/escritorio.html`.
 
 La página «Mis proyectos» (estilo blog) y el buscador GTL Busca **se actualizan
 solos** con lo que haya en la carpeta de proyectos. Si un proyecto no tiene ninguna
@@ -205,7 +207,7 @@ Si un atributo está vacío (`""`), sale «Por rellenar».
    article-nav">` con el proyecto anterior y el siguiente.
    - En la página nueva, apunta a sus vecinos.
    - En esos dos vecinos, cambia su flecha para que apunte al nuevo.
-4. **Icono en «Mis proyectos»:** en `gonie.es/index.html`, busca
+4. **Icono en «Mis proyectos»:** en `gonie.es/escritorio.html`, busca
    `id="projectsWindow"`. Copia una de las líneas `<button class="file-icon"
    data-href="proyectos/...">` y cámbiale el archivo y el nombre:
    ```html
@@ -220,8 +222,8 @@ Si un atributo está vacío (`""`), sale «Por rellenar».
 ### Si cambias un archivo .css o .js
 
 Cloudflare guarda los `.css` y `.js` en caché hasta 4 horas. Después de cambiarlos,
-sube el número `?v=...` de sus enlaces en `index.html`, `proyectos/*.html` y
-`blog/*.html`; si no, los visitantes seguirán viendo los viejos. Si solo cambias
+sube el número `?v=...` de sus enlaces en `index.html`, `escritorio.html`,
+`proyectos/*.html` y `blog/*.html`; si no, los visitantes seguirán viendo los viejos. Si solo cambias
 HTML, fotos o el blog, no hace falta.
 
 ---
@@ -276,7 +278,7 @@ git push
   - **Página:** `gonie.es/dev/index.html` (con `assets/js/dev.js`). Sin sesión no
     puede cambiar nada.
   - **Servidor:** `servidor.py`, en la Raspberry, en `~/gtl-dev/`. Es el que
-    comprueba la contraseña y escribe en la web (blog, proyectos, fotos e `index.html`). Apunta en `~/gtl-dev/cambios.txt` qué archivos ha cambiado, para que `publicar.cmd` se los traiga. Funciona como servicio
+    comprueba la contraseña y escribe en la web (blog, proyectos, fotos y `escritorio.html`). Apunta en `~/gtl-dev/cambios.txt` qué archivos ha cambiado, para que `publicar.cmd` se los traiga. Funciona como servicio
     (`gtl-dev`), solo escucha dentro de la Raspberry, y nginx le pasa las
     peticiones de `/dev/api/`.
   - **Copia del código:** los archivos originales están en `herramientas/zona-dev/`.

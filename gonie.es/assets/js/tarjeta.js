@@ -5,7 +5,7 @@
    unos 300 ppp: vale para imprimir) con aspecto de ventana de
    Windows 95 y la descarga como imagen. Los datos salen de la
    ventana Contacto y del Curriculum, así que si cambian en
-   index.html la tarjeta cambia sola.
+   escritorio.html la tarjeta cambia sola.
    ========================================================= */
 
 (function () {

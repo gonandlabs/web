@@ -3549,3 +3549,176 @@ iframe.dev-vista { width: 100%; height: 100%; padding: 0; border: 0; }
 .dev-muestra.generica { background-size: 26px, auto, auto; background-position: 50% 30%, 0 0, 0 0; }
 .dev-muestra.generica::after { font-size: 11px; bottom: 6px; }
 .dev-con-boton select { flex: 1; }
+
+/* =========================================================
+   Portada (index.html): la ventana de bienvenida, al estilo de la
+   de Windows 95, sobre el fondo del escritorio. El escritorio está
+   en escritorio.html.
+   ========================================================= */
+body.portada {
+    overflow: auto;
+    display: grid;
+    place-items: center;
+    min-height: 100%;
+    padding: 24px 12px;
+    background: var(--escritorio) url("../img/backgrounds/campo.jpg") center / cover no-repeat fixed;
+}
+
+.portada .portada-window {
+    position: relative;
+    top: auto;
+    left: auto;
+    max-height: none;
+    width: 100%;
+    max-width: 720px;
+}
+
+.portada-contenido {
+    display: grid;
+    max-height: none;
+    overflow: visible;
+    grid-template-columns: 1fr 190px;
+    gap: 14px;
+    padding: 14px;
+    background: var(--gris);
+    box-shadow: none;
+}
+
+.portada-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.portada-logo {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+}
+
+.portada-cabecera h1 {
+    margin: 0;
+    color: var(--azul);
+    font: bold 24px/1.15 Georgia, "Times New Roman", serif;
+}
+
+.portada-cabecera p {
+    margin: 2px 0 0;
+    font-style: italic;
+}
+
+.portada-principal > p {
+    margin: 0 0 12px;
+}
+
+/* «¿Sabías que…?»: el recuadro blanco con la bombilla */
+.portada-consejo {
+    display: flex;
+    gap: 10px;
+    min-height: 92px;
+    padding: 10px 12px;
+    background: white;
+    box-shadow: var(--hundido);
+}
+
+.portada-consejo img {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    image-rendering: pixelated;
+}
+
+.portada-consejo > div > b {
+    font: bold 15px Georgia, "Times New Roman", serif;
+}
+
+.portada-consejo p {
+    margin: 4px 0 0;
+}
+
+/* Botones de la derecha (como los del diálogo de bienvenida) */
+.portada-botones {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.portada-botones .boton-95 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    color: black;
+    text-align: left;
+    text-decoration: none;
+}
+
+.portada-botones .boton-95 img {
+    width: 16px;
+    height: 16px;
+    image-rendering: pixelated;
+}
+
+.portada-botones .portada-entrar {
+    margin-bottom: 6px;
+    padding: 10px;
+    font-weight: bold;
+    outline: 1px solid black;   /* el botón por defecto de Win95 */
+}
+
+.portada-botones #portadaOtro {
+    justify-content: center;
+    margin-top: auto;
+}
+
+/* Lo último: blog y proyectos */
+.portada-ultimo {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.portada-ultimo[hidden] { display: none; }
+
+.portada-lista {
+    padding: 8px 12px 10px;
+    background: white;
+    box-shadow: var(--hundido);
+}
+
+.portada-lista[hidden] { display: none; }
+
+.portada-lista h2 {
+    margin: 0 0 6px;
+    color: var(--azul);
+    font-size: 13px;
+}
+
+.portada-lista ul {
+    margin: 0 0 6px;
+    padding-left: 18px;
+}
+
+.portada-lista li span {
+    margin-left: 6px;
+    color: var(--gris-oscuro);
+    font-size: 11px;
+}
+
+.portada-recordar {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+@media (max-width: 600px) {
+    body.portada { padding: 8px; place-items: start center; }
+    .portada-contenido { grid-template-columns: 1fr; }
+    .portada-ultimo { grid-template-columns: 1fr; }
+    .portada-cabecera h1 { font-size: 19px; }
+    .portada-logo { width: 48px; height: 48px; }
+    .portada-botones #portadaOtro { margin-top: 0; }
+}

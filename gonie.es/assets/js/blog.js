@@ -5,7 +5,7 @@
      de desarrollador (dev/, con contraseña), en el orden que se ven.
    - El texto de cada entrada va en Markdown sencillo (lo convierte
      GTL_markdown, que también usa el editor para la vista previa).
-   - «Mis proyectos» lee la lista de index.html y cada artículo de proyectos/.
+   - «Mis proyectos» lee la lista de escritorio.html y cada artículo de proyectos/.
    ========================================================= */
 
 (function () {
@@ -221,7 +221,7 @@
     async function paginaProyectos() {
         let lista = [];
         try {
-            const html = await (await fetch("../index.html", { cache: "no-cache" })).text();
+            const html = await (await fetch("../escritorio.html", { cache: "no-cache" })).text();
             const doc = new DOMParser().parseFromString(html, "text/html");
             lista = [...doc.querySelectorAll("#projectsWindow .file-icon[data-href]")].map((p) => ({
                 href: "../" + p.dataset.href,
