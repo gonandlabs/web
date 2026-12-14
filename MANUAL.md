@@ -33,6 +33,8 @@ de la zona de desarrollador.
    - **Resumen** — una o dos frases; es lo que sale en la lista.
    - **Imagen de portada** (opcional) — pulsa **Subir…** y elige una foto (JPG,
      PNG, GIF o WEBP, hasta 8 MB).
+     Si no tienes foto, elige una **miniatura genérica** (Electrónica, Robótica,
+     Diseño 3D…: un color con el icono del tema). Sin nada, sale el logo de GTL.
    - **Texto** — lo que pone la entrada. A la derecha ves cómo quedará.
 2. Pulsa **💾 Publicar cambios**. En ese momento ya se ve en gonlabs.es/blog.
 
@@ -99,6 +101,9 @@ Entra en **https://gonlabs.es/dev/** y abre la pestaña **Mis proyectos**.
 - **Editar uno:** elígelo en la lista de la izquierda y cambia el título, el
   subtítulo, la ficha técnica o el contenido. A la derecha ves cómo quedará.
   Pulsa **💾 Publicar cambios** y ya se ve en la web.
+- **Miniatura si no hay fotos** (en la ficha técnica): la que sale en «Mis
+  proyectos» si el artículo no tiene ninguna foto. Puede ser el logo de GTL o una
+  genérica de un tema. Si la eliges, gana a la miniatura del vídeo de YouTube.
 - **Contenido:** es el HTML del artículo. Los botones de debajo meten trozos listos
   para rellenar donde esté el cursor:
   - **+ Apartado**, **+ Párrafo** y **+ Lista**;

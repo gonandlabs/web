@@ -113,6 +113,7 @@
 
     // En la vista previa, las rutas «img/...» son de la carpeta del blog
     function vista() {
+        sincronizarGenerica();
         $("vistaTitulo").textContent = $("titulo").value;
         $("vistaFecha").textContent = $("fecha").value;
         $("vistaTexto").innerHTML = window.GTL_markdown($("texto").value);
@@ -120,6 +121,30 @@
             img.src = "../blog/" + img.getAttribute("src");
         });
     }
+
+    // ---------- Miniaturas genéricas (blog.js: GTL_TEMAS y GTL_miniaturaGenerica) ----------
+    document.querySelectorAll("select[data-genericas]").forEach((sel) => {
+        for (const [tema, [nombre]] of Object.entries(window.GTL_TEMAS || {})) {
+            sel.append(new Option(nombre, tema));
+        }
+    });
+    function muestra(el, tema) {
+        el.className = "dev-muestra";
+        el.removeAttribute("data-texto");
+        if (tema) window.GTL_miniaturaGenerica(el, tema);
+    }
+    // Blog: la genérica se guarda como imagen "gtl:<tema>"
+    function sincronizarGenerica() {
+        const im = $("imagen").value;
+        $("devGenerica").value = im.startsWith("gtl:") ? im.slice(4) : "";
+        muestra($("muestraBlog"), $("devGenerica").value);
+    }
+    $("devGenerica").addEventListener("change", () => {
+        const v = $("devGenerica").value;
+        if (v) $("imagen").value = "gtl:" + v;
+        else if ($("imagen").value.startsWith("gtl:")) $("imagen").value = "";
+        $("imagen").dispatchEvent(new Event("input"));
+    });
 
     campos.forEach((c) => $(c).addEventListener("input", () => {
         if (actual < 0) return;
@@ -243,7 +268,7 @@
     let proyectos = [];
     let proActual = null;          // slug del que se está editando
     let proCambios = false;
-    const FICHA = { dificultad: "fichaDificultad", complejidad: "fichaComplejidad", coste: "fichaCoste", tiempo: "fichaTiempo", estado: "fichaEstado" };
+    const FICHA = { dificultad: "fichaDificultad", complejidad: "fichaComplejidad", coste: "fichaCoste", tiempo: "fichaTiempo", estado: "fichaEstado", miniatura: "fichaMiniatura" };
     const escHtml = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
     async function cargarProyectos(elegido) {
@@ -310,6 +335,7 @@
     // Vista previa: la página del proyecto en un iframe aislado (sin scripts)
     let temporizadorVista;
     function vistaProyecto() {
+        muestra($("muestraProyecto"), $("fichaMiniatura").value);
         clearTimeout(temporizadorVista);
         temporizadorVista = setTimeout(() => {
             const base = new URL("../proyectos/", location.href).href;

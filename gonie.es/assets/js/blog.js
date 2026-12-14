@@ -1,9 +1,8 @@
 /* =========================================================
    GTL — «Mis blogs» y «Mis proyectos» (blog/index.html y blog/proyectos.html)
 
-   - Las entradas del blog están en blog/entradas.json. Solo se cambian con el
-     editor de tu PC (herramientas/editor-blog.html) y se publican con
-     herramientas/publicar.cmd: en la web no hay nada que permita editarlas.
+   - Las entradas del blog están en blog/entradas.json. Se cambian desde la zona
+     de desarrollador (dev/, con contraseña), en el orden que se ven.
    - El texto de cada entrada va en Markdown sencillo (lo convierte
      GTL_markdown, que también usa el editor para la vista previa).
    - «Mis proyectos» lee la lista de index.html y cada artículo de proyectos/.
@@ -96,6 +95,38 @@
 
     window.GTL_markdown = markdown;
 
+    /* ---------- Miniaturas genéricas (para artículos sin foto) ----------
+       Un color y el icono de la habilidad (assets/img/skills/<tema>.svg) con su
+       nombre. En el blog se guardan como imagen "gtl:<tema>"; en los proyectos,
+       en data-miniatura de la ficha técnica. La misma lista está en servidor.py. */
+    const TEMAS = {
+        "electronica": ["Electrónica", "#0b6e4f"],
+        "robotica": ["Robótica", "#1a56db"],
+        "diseno-3d": ["Diseño 3D", "#7b2cbf"],
+        "programacion": ["Programación", "#2b2b2b"],
+        "fabricacion": ["Fabricación", "#b45309"],
+        "pcb": ["PCBs", "#2e7d32"],
+        "laser": ["Láser", "#b91c1c"],
+        "sensores": ["Sensores", "#0e7490"],
+        "cpp": ["C++", "#1e3a8a"],
+        "python": ["Python", "#305998"],
+        "pid": ["Control PID", "#4b5563"],
+    };
+    function miniaturaGenerica(marco, tema, raiz = "../") {
+        const t = TEMAS[tema];
+        if (!t) return false;
+        marco.replaceChildren();
+        marco.classList.remove("sin-foto");
+        marco.classList.add("generica");
+        marco.dataset.texto = t[0];
+        marco.style.setProperty("--color", t[1]);
+        // Dirección completa: dentro de una variable CSS, url() se resolvería respecto a style.css
+        marco.style.setProperty("--icono", `url("${new URL(`${raiz}assets/img/skills/${tema}.svg`, location.href).href}")`);
+        return true;
+    }
+    window.GTL_TEMAS = TEMAS;
+    window.GTL_miniaturaGenerica = miniaturaGenerica;
+
     function fechaBonita(iso) {
         const d = new Date(iso + "T12:00:00");
         return isNaN(d) ? iso : d.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
@@ -134,7 +165,7 @@
                 <p class="blog-volver"><a href="index.html">« Todas las entradas</a></p>`;
             zona.querySelector("h1").textContent = entrada.titulo;
             zona.querySelector(".blog-fecha").textContent = fechaBonita(entrada.fecha);
-            if (entrada.imagen) {
+            if (entrada.imagen && !entrada.imagen.startsWith("gtl:")) {
                 const img = Object.assign(document.createElement("img"), { src: entrada.imagen, alt: "", className: "blog-portada" });
                 zona.querySelector(".blog-entrada-cabecera").after(img);
             }
@@ -197,7 +228,10 @@
                 const estado = ficha?.dataset.estado?.trim();
                 t.querySelector(".blog-fecha").textContent = estado ? `Estado: ${estado}` : "";
 
+                // Miniatura: su primera foto; si no tiene, la genérica que elegiste
+                // (data-miniatura de la ficha); si no, la de su vídeo; si no, el logo de GTL
                 const foto = [...art.querySelectorAll("img[src]")].find((x) => /\/img\/proyectos\//.test(x.getAttribute("src")));
+                if (!foto && miniaturaGenerica(t.querySelector(".blog-miniatura"), ficha?.dataset.miniatura)) return;
                 const video = html.match(/youtube(?:-nocookie)?\.com\/(?:embed\/|watch\?v=)([\w-]{11})/);
                 const src = foto ? new URL(foto.getAttribute("src"), new URL(p.href, location.href)).href
                     : video ? `https://i.ytimg.com/vi/${video[1]}/hqdefault.jpg` : null;
@@ -224,7 +258,8 @@
         art.querySelector(".blog-titulo a").textContent = titulo;
         art.querySelector(".blog-fecha").textContent = linea;
         art.querySelector(".blog-resumen").textContent = texto;
-        if (imagen) ponerImagen(art, imagen);
+        if (imagen?.startsWith("gtl:")) miniaturaGenerica(art.querySelector(".blog-miniatura"), imagen.slice(4));
+        else if (imagen) ponerImagen(art, imagen);
         return art;
     }
 

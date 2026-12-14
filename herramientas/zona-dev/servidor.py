@@ -114,7 +114,8 @@ def clave_correcta(clave):
 # ---------- Validación de entradas ----------
 FECHA = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,79}$")
-RUTA_IMAGEN = re.compile(r"^(img/[a-z0-9._-]{1,100}|https://[^\s\"'<>]{1,500})?$")
+# Imagen de portada: una subida (img/...), un enlace https o una miniatura genérica (gtl:<tema>)
+RUTA_IMAGEN = re.compile(r"^(img/[a-z0-9._-]{1,100}|https://[^\s\"'<>]{1,500}|gtl:[a-z0-9-]{1,40})?$")
 LIMITES = {"titulo": 200, "resumen": 600, "texto": 200_000}
 
 
@@ -145,6 +146,8 @@ def validar(datos):
             raise ValueError(f"«{limpia['titulo']}» no tiene una fecha válida.")
         if not RUTA_IMAGEN.match(limpia["imagen"]):
             raise ValueError(f"La imagen de «{limpia['titulo']}» no es válida.")
+        if limpia["imagen"].startswith("gtl:") and limpia["imagen"][4:] not in TEMAS_MINIATURA:
+            raise ValueError(f"La miniatura genérica de «{limpia['titulo']}» no existe.")
         for campo, maximo in LIMITES.items():
             if len(limpia[campo]) > maximo:
                 raise ValueError(f"El campo «{campo}» de «{limpia['titulo']}» es demasiado largo.")
@@ -214,7 +217,10 @@ P_VENTANA = re.compile(r'(<div class="window article-window[^"]*">.*?<span class
 P_TAREA = re.compile(r'(<span class="task-window active">\s*<img[^>]*>\s*)(.*?)(\s*</span>)', re.S)
 P_ANTERIOR = re.compile(r'<a href="[^"]*">◄[^<]*</a>')
 P_SIGUIENTE = re.compile(r'<a href="[^"]*">[^<]*►</a>')
-CAMPOS_FICHA = ["dificultad", "complejidad", "coste", "tiempo", "estado", "areas"]
+CAMPOS_FICHA = ["dificultad", "complejidad", "coste", "tiempo", "estado", "areas", "miniatura"]
+# Miniaturas genéricas para artículos sin foto (la misma lista que TEMAS en blog.js)
+TEMAS_MINIATURA = {"electronica", "robotica", "diseno-3d", "programacion", "fabricacion",
+                   "pcb", "laser", "sensores", "cpp", "python", "pid"}
 # Lo que no se deja meter en el cuerpo de un proyecto (código que se ejecuta, formularios…)
 PROHIBIDO = re.compile(
     r"<\s*/?\s*(script|object|embed|form|base|meta|link|style|article|html|head|body|svg|math)\b"
@@ -321,6 +327,8 @@ def validar_proyecto(d):
         v = v.strip()
         if c in ("dificultad", "complejidad") and v not in ("", "1", "2", "3", "4", "5"):
             raise ValueError(f"«{c}» tiene que ser de 1 a 5.")
+        if c == "miniatura" and v not in TEMAS_MINIATURA and v != "":
+            raise ValueError("Esa miniatura genérica no existe.")
         if c == "areas":
             validas = set(areas_disponibles())
             partes = v.split()
