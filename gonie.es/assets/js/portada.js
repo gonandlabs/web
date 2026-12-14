@@ -100,7 +100,7 @@
         curriculum: ir("escritorio.html#cvWindow"),
         contacto: ir("escritorio.html#contactWindow"),
         github: ir("https://github.com/gonandlabs"),
-        ver: () => ["", "GTL-DOS [Versión 1.0]"],
+        ver: () => ["", "GTL [Versión 10.0.2026]"],
         fecha: () => [`La fecha actual es: ${new Date().toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}`],
         dir: () => (proyectos.length ? listado(proyectos.slice(0, CUANTOS), proyectos.length) : ["Leyendo el disco…"]),
         cls: () => { pantalla.querySelectorAll(":scope > :not(#salida):not(.linea-orden)").forEach((e) => e.remove()); salida.replaceChildren(); return []; },
