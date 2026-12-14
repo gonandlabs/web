@@ -261,3 +261,18 @@ body {
     .menu-cmd { font-size: 12px; gap: 2px 6px; padding: 5px 8px; }
     .pantalla { padding: 10px; font-size: 13px; }
 }
+
+/* Las 4 opciones debajo de la bienvenida, una por línea */
+.opciones {
+    display: grid;
+    justify-items: start;
+    gap: 6px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.opciones a {
+    padding: 0 3px;
+    font-weight: bold;
+}
