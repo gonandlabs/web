@@ -409,6 +409,42 @@ def crear_proyecto(slug, corto, titulo, subtitulo):
     guardar_html(INDICE, t_ind, "index")
 
 
+def ordenar_proyectos(orden):
+    """Cambia el orden de los iconos de «Mis proyectos» y rehace las flechas ◄ ►."""
+    lista = lista_proyectos()
+    actuales = [p["slug"] for p in lista]
+    if not isinstance(orden, list) or not all(isinstance(s, str) for s in orden) or sorted(orden) != sorted(actuales) or len(set(orden)) != len(orden):
+        raise ValueError("La lista de proyectos ha cambiado. Recarga la página y vuelve a probar.")
+    if orden == actuales:
+        return
+    por_slug = {p["slug"]: p for p in lista}
+    nueva = [por_slug[s] for s in orden]
+
+    # index.html: los iconos se quedan en su sitio, pero cada hueco recibe el que toca
+    t_ind = leer(INDICE)
+    marcas = list(ICONO.finditer(t_ind))
+    iconos = {m.group(2): m.group(0) for m in marcas}
+    partes, ultimo = [], 0
+    for m, slug in zip(marcas, orden):
+        partes += [t_ind[ultimo:m.start()], iconos[slug]]
+        ultimo = m.end()
+    partes.append(t_ind[ultimo:])
+
+    # Las flechas: cada proyecto apunta al de antes y al de después (en círculo)
+    paginas = []
+    for i, p in enumerate(nueva):
+        archivo = PROYECTOS / f"{p['slug']}.html"
+        t = leer(archivo)
+        ant, sig = nav(nueva[i - 1], nueva[(i + 1) % len(nueva)])
+        nuevo = P_SIGUIENTE.sub(lambda _: sig, P_ANTERIOR.sub(lambda _: ant, t, count=1), count=1)
+        if nuevo != t:
+            paginas.append((archivo, nuevo, p["slug"]))
+
+    guardar_html(INDICE, "".join(partes), "index")
+    for archivo, texto, slug in paginas:
+        guardar_html(archivo, texto, slug)
+
+
 # ---------- Servidor ----------
 class Manejador(BaseHTTPRequestHandler):
     server_version = "GTL-dev"
@@ -515,11 +551,13 @@ class Manejador(BaseHTTPRequestHandler):
                 return self.guardar_entradas()
             if r == "/dev/api/imagen":
                 return self.subir_imagen()
-            if r in ("/dev/api/proyecto", "/dev/api/proyecto-nuevo"):
+            if r in ("/dev/api/proyecto", "/dev/api/proyecto-nuevo", "/dev/api/proyectos-orden"):
                 if publicando():
                     return self.error(423, "Se está publicando la web desde el PC. Espera un minuto y vuelve a probar.")
                 if r == "/dev/api/proyecto":
                     return self.guardar_proyecto()
+                if r == "/dev/api/proyectos-orden":
+                    return self.orden_proyectos()
                 return self.nuevo_proyecto()
             self.error(404, "No existe.")
         except OverflowError:
@@ -542,6 +580,18 @@ class Manejador(BaseHTTPRequestHandler):
                 return self.error(500, "Esta página no tiene la estructura de siempre; edítala en el PC.")
             guardar_html(archivo, nuevo, slug)
         self.responder(200, {"ok": True})
+
+    def orden_proyectos(self):
+        try:
+            d = json.loads(self.cuerpo(20_000))
+            orden = d.get("orden") if isinstance(d, dict) else None
+            with cerrojo:
+                ordenar_proyectos(orden)
+        except ValueError as e:
+            return self.error(400, str(e))
+        except AttributeError:
+            return self.error(500, "Las páginas de proyecto no tienen la estructura de siempre.")
+        self.responder(200, {"ok": True, "proyectos": lista_proyectos()})
 
     def nuevo_proyecto(self):
         try:

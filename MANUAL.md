@@ -28,8 +28,8 @@ de la zona de desarrollador.
 
 1. Pulsa **Nueva entrada** y rellena:
    - **Título** — la «dirección» (`?entrada=...`) se rellena sola a partir de él.
-   - **Fecha** — sale por defecto la de hoy. Las entradas se ordenan por fecha, de
-     la más nueva a la más vieja.
+   - **Fecha** — sale por defecto la de hoy. Las entradas nuevas salen las primeras;
+     el orden lo cambias con **▲ Subir** y **▼ Bajar**.
    - **Resumen** — una o dos frases; es lo que sale en la lista.
    - **Imagen de portada** (opcional) — pulsa **Subir…** y elige una foto (JPG,
      PNG, GIF o WEBP, hasta 8 MB).
@@ -38,6 +38,8 @@ de la zona de desarrollador.
 
 ### Cambiar o borrar una entrada
 
+- **Cambiar el orden:** elige una entrada y pulsa **▲ Subir** o **▼ Bajar**. En el
+  blog salen en el orden de esta lista. Se ve en la web al pulsar **Publicar cambios**.
 - Elige la entrada en la lista de la izquierda, cámbiala y pulsa **Publicar cambios**.
 - **Borrar entrada** la quita de la lista. No se quita de la web hasta que pulsas
   **Publicar cambios**.
@@ -91,6 +93,9 @@ sirve desde el móvil) o a mano en el PC.
 
 Entra en **https://gonlabs.es/dev/** y abre la pestaña **Mis proyectos**.
 
+- **Cambiar el orden:** elige un proyecto y pulsa **▲ Subir** o **▼ Bajar**. Se
+  guarda al momento: cambia el orden de los iconos de la carpeta, de la página «Mis
+  proyectos» y de las flechas ◄ ► de los artículos.
 - **Editar uno:** elígelo en la lista de la izquierda y cambia el título, el
   subtítulo, la ficha técnica o el contenido. A la derecha ves cómo quedará.
   Pulsa **💾 Publicar cambios** y ya se ve en la web.

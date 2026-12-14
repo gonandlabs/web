@@ -48,7 +48,7 @@
         $("devEditor").hidden = false;
         try {
             entradas = (await api("entradas")).entradas || [];
-            entradas.sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+            // El orden es el del archivo: se cambia con ▲ ▼
             cambios = false;
             pintarLista();
             elegir(entradas.length ? 0 : -1);
@@ -142,6 +142,18 @@
         elegir(0);
         $("titulo").focus();
     });
+
+    // ▲ ▼: cambia el orden de las entradas (se ve en la web al publicar)
+    function moverEntrada(paso) {
+        const destino = actual + paso;
+        if (actual < 0 || destino < 0 || destino >= entradas.length) return;
+        [entradas[actual], entradas[destino]] = [entradas[destino], entradas[actual]];
+        cambios = true;
+        elegir(destino);
+        estado("Orden cambiado. Pulsa «Publicar cambios» para que se vea así en la web.");
+    }
+    $("devSubir").addEventListener("click", () => moverEntrada(-1));
+    $("devBajar").addEventListener("click", () => moverEntrada(1));
 
     $("devBorrar").addEventListener("click", () => {
         if (actual < 0) return;
@@ -331,6 +343,33 @@ ${$("proCuerpo").value}</article></div></body></html>`;
             $("proGuardar").disabled = false;
         }
     });
+
+    // ▲ ▼: cambia el orden de los proyectos (iconos y flechas ◄ ►). Se guarda al momento.
+    async function moverProyecto(paso) {
+        const i = proyectos.findIndex((p) => p.slug === proActual);
+        const j = i + paso;
+        if (i < 0 || j < 0 || j >= proyectos.length) return;
+        const orden = proyectos.map((p) => p.slug);
+        [orden[i], orden[j]] = [orden[j], orden[i]];
+        $("proSubir").disabled = $("proBajar").disabled = true;
+        estado("Guardando el orden…");
+        try {
+            const r = await api("proyectos-orden", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ orden }),
+            });
+            proyectos = r.proyectos;
+            pintarProyectos();
+            estado(`Orden guardado ✔ «${proyectos[j].corto}» es ahora el ${j + 1}.º de ${proyectos.length}.`);
+        } catch (e) {
+            estado("No se ha podido cambiar el orden: " + e.message, true);
+        } finally {
+            $("proSubir").disabled = $("proBajar").disabled = false;
+        }
+    }
+    $("proSubir").addEventListener("click", () => moverProyecto(-1));
+    $("proBajar").addEventListener("click", () => moverProyecto(1));
 
     $("proNuevo").addEventListener("click", async () => {
         if (proCambios && !confirm("Hay cambios sin publicar en este proyecto. ¿Descartarlos?")) return;

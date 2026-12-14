@@ -116,7 +116,7 @@
             avisar("No se han podido cargar las entradas. Prueba a recargar la página.");
             return;
         }
-        entradas.sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+        // Se muestran en el orden del archivo (el que eliges en la zona de desarrollador)
 
         const id = new URLSearchParams(location.search).get("entrada");
         const entrada = id && entradas.find((e) => e.id === id);
