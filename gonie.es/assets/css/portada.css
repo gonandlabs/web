@@ -167,20 +167,21 @@ body {
     margin: 2px 0 6px;
 }
 
-/* El rótulo en letras de bloque: se encoge en pantallas estrechas */
+/* El rótulo GTL en bloques: un dibujo (SVG), así se ve igual en todos los navegadores */
 .rotulo {
-    margin: 6px 0 2px;
-    color: var(--brillante);
-    font: clamp(9px, 2.6vw, 18px)/1 var(--consola);
-    white-space: pre;
-    overflow: hidden;
+    display: block;
+    width: min(260px, 60%);
+    height: auto;
+    margin: 6px 0;
+    fill: var(--brillante);
 }
 
+/* Tu nombre debajo, en mayúsculas espaciadas */
 .subrotulo {
     color: var(--texto-cmd);
-    white-space: pre;
-    font-size: clamp(8px, 1.9vw, 13px);
-    overflow: hidden;
+    font-size: clamp(11px, 2vw, 14px);
+    letter-spacing: .45em;
+    text-transform: uppercase;
 }
 
 .pantalla a {
