@@ -387,3 +387,31 @@ body {
     font-size: 11px;
     text-align: center;
 }
+
+/* Datos de la tarjeta: el valor y su botón de copiar */
+.tarjeta-datos li { grid-template-columns: 16px 70px 1fr auto; }
+
+.tarjeta-valor {
+    font-weight: normal;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+.boton-copiar {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    background: var(--gris);
+    box-shadow: var(--relieve);
+    cursor: pointer;
+}
+
+.boton-copiar:active { box-shadow: var(--hundido); }
+
+.boton-copiar img { width: 14px; height: 14px; }
+
+/* Tras copiar: una marca verde un momento */
+.boton-copiar.copiado { background: #9fdf9f; }

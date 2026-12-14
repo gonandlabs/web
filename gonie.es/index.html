@@ -20,7 +20,7 @@
     </script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="favicon.ico?v=2">
-    <link rel="stylesheet" href="assets/css/portada.css?v=2026121419126">
+    <link rel="stylesheet" href="assets/css/portada.css?v=2026121419157">
 </head>
 <body>
 
@@ -94,9 +94,9 @@ electrónica, PCBs y cualquier invento que se me ocurra.</p>
                     </div>
                 </div>
                 <ul class="tarjeta-datos">
-                    <li><img src="assets/img/icons/correo.png" alt=""><span>Email</span><a href="mailto:gonandlabs@gmail.com">gonandlabs@gmail.com</a></li>
-                    <li><img src="assets/img/icons/telefono.svg" alt=""><span>Teléfono</span><a href="tel:+34640305736">640 30 57 36</a></li>
-                    <li><img src="assets/img/icons/github.svg" alt=""><span>GitHub</span><a href="https://github.com/gonandlabs" rel="noopener">github.com/gonandlabs</a></li>
+                    <li><img src="assets/img/icons/correo.png" alt=""><span>Email</span><b class="tarjeta-valor">gonandlabs@gmail.com</b><button class="boton-copiar" type="button" title="Copiar" aria-label="Copiar"><img src="assets/img/icons/copiar.svg" alt=""></button></li>
+                    <li><img src="assets/img/icons/telefono.svg" alt=""><span>Teléfono</span><b class="tarjeta-valor" data-copiar="640305736">640 30 57 36</b><button class="boton-copiar" type="button" title="Copiar" aria-label="Copiar"><img src="assets/img/icons/copiar.svg" alt=""></button></li>
+                    <li><img src="assets/img/icons/github.svg" alt=""><span>GitHub</span><a class="tarjeta-valor" href="https://github.com/gonandlabs" rel="noopener" data-copiar="https://github.com/gonandlabs">github.com/gonandlabs</a><button class="boton-copiar" type="button" title="Copiar" aria-label="Copiar"><img src="assets/img/icons/copiar.svg" alt=""></button></li>
                 </ul>
                 <p class="tarjeta-pie">GTL — Gon Technical Laboratories · gonlabs.es</p>
             </div>
@@ -112,5 +112,19 @@ electrónica, PCBs y cualquier invento que se me ocurra.</p>
         </div>
         <span class="insignia">GTL &middot; desde C:\</span>
     </footer>
+    <script>
+        /* Tarjeta de contacto: cada botón copia su dato (data-copiar, o el texto tal cual) */
+        document.querySelectorAll(".boton-copiar").forEach((boton) => {
+            boton.addEventListener("click", async () => {
+                const valor = boton.previousElementSibling;
+                try {
+                    await navigator.clipboard.writeText(valor.dataset.copiar || valor.textContent.trim());
+                    boton.classList.add("copiado");
+                    boton.title = "¡Copiado!";
+                    setTimeout(() => { boton.classList.remove("copiado"); boton.title = "Copiar"; }, 1500);
+                } catch (e) { /* sin portapapeles: el texto se puede seleccionar a mano */ }
+            });
+        });
+    </script>
 </body>
 </html>
