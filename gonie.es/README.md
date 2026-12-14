@@ -9,7 +9,7 @@ HTML + CSS + JS puros, sin dependencias ni build: basta con abrir `index.html` (
 ## Estructura
 
 ```
-index.html              Portada (bienvenida, con portada.js)
+index.html              Portada (bienvenida)
 escritorio.html         El escritorio de Windows 95
 favicon.ico
 assets/
