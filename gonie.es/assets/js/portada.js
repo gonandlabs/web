@@ -8,7 +8,7 @@
    ========================================================= */
 
 (function () {
-    const CUANTOS = 8;
+    const CUANTOS = 4;
     const $ = (id) => document.getElementById(id);
     const salida = $("salida");
     const entrada = $("ordenTexto");
@@ -36,17 +36,13 @@
         const el = linea(`<DIR>    ${p.dos.padEnd(10)}`);
         const a = Object.assign(document.createElement("a"), { href: p.href, textContent: p.titulo });
         el.append(a);
-        if (p.estado) el.append(Object.assign(document.createElement("span"), { className: "estado", textContent: `  ${p.estado}` }));
         return el;
     }
 
     function listado(lista, total) {
         return [
-            linea(" El volumen de la unidad C es GTL", "atenuado"),
-            linea(" Directorio de C:\\GTL\\PROYECTOS", "atenuado"),
-            linea(""),
             ...lista.map(lineaDir),
-            linea(`${String(lista.length).padStart(16)} dirs${lista.length < total ? `  (de ${total}: escribe «proyectos» para verlos todos)` : ""}`),
+            ...(total > lista.length ? [linea(`  ... y ${total - lista.length} más`, "atenuado")] : []),
         ];
     }
 
