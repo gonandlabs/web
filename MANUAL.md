@@ -33,8 +33,15 @@ de la zona de desarrollador.
    - **Resumen** — una o dos frases; es lo que sale en la lista.
    - **Imagen de portada** (opcional) — pulsa **Subir…** y elige una foto (JPG,
      PNG, GIF o WEBP, hasta 8 MB).
-     Si no tienes foto, elige una **miniatura genérica** (Electrónica, Robótica,
-     Diseño 3D…: un color con el icono del tema). Sin nada, sale el logo de GTL.
+     Si no tienes foto, elige una **miniatura genérica**: un color con un icono y su
+     nombre. Hay temas técnicos (Electrónica, Robótica, Diseño 3D…) y otros 28
+     (Noticias, Idea, Tutorial, Fallos, Café, Viajes, Música, Navidad…). Sin nada,
+     sale el logo de GTL.
+
+     Para añadir más: dibuja el icono en `herramientas/dibujar-miniaturas.py` (cada
+     dibujo son 16 filas de 16 letras, una letra por color), ejecútalo con
+     `python3` y añade el tema a `TEMAS` en `assets/js/blog.js`. No hace falta
+     reiniciar el servidor: acepta cualquier tema que tenga su icono.
    - **Texto** — lo que pone la entrada. A la derecha ves cómo quedará.
 2. Pulsa **💾 Publicar cambios**. En ese momento ya se ve en gonlabs.es/blog.
 

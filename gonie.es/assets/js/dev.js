@@ -124,8 +124,13 @@
 
     // ---------- Miniaturas genéricas (blog.js: GTL_TEMAS y GTL_miniaturaGenerica) ----------
     document.querySelectorAll("select[data-genericas]").forEach((sel) => {
-        for (const [tema, [nombre]] of Object.entries(window.GTL_TEMAS || {})) {
-            sel.append(new Option(nombre, tema));
+        const grupos = { skills: "Temas técnicos", miniaturas: "Otros temas" };
+        for (const [carpeta, titulo] of Object.entries(grupos)) {
+            const grupo = Object.assign(document.createElement("optgroup"), { label: titulo });
+            for (const [tema, [nombre, , donde = "skills"]] of Object.entries(window.GTL_TEMAS || {})) {
+                if (donde === carpeta) grupo.append(new Option(nombre, tema));
+            }
+            sel.append(grupo);
         }
     });
     function muestra(el, tema) {

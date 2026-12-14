@@ -146,7 +146,7 @@ def validar(datos):
             raise ValueError(f"«{limpia['titulo']}» no tiene una fecha válida.")
         if not RUTA_IMAGEN.match(limpia["imagen"]):
             raise ValueError(f"La imagen de «{limpia['titulo']}» no es válida.")
-        if limpia["imagen"].startswith("gtl:") and limpia["imagen"][4:] not in TEMAS_MINIATURA:
+        if limpia["imagen"].startswith("gtl:") and not tema_valido(limpia["imagen"][4:]):
             raise ValueError(f"La miniatura genérica de «{limpia['titulo']}» no existe.")
         for campo, maximo in LIMITES.items():
             if len(limpia[campo]) > maximo:
@@ -218,9 +218,14 @@ P_TAREA = re.compile(r'(<span class="task-window active">\s*<img[^>]*>\s*)(.*?)(
 P_ANTERIOR = re.compile(r'<a href="[^"]*">◄[^<]*</a>')
 P_SIGUIENTE = re.compile(r'<a href="[^"]*">[^<]*►</a>')
 CAMPOS_FICHA = ["dificultad", "complejidad", "coste", "tiempo", "estado", "areas", "miniatura"]
-# Miniaturas genéricas para artículos sin foto (la misma lista que TEMAS en blog.js)
-TEMAS_MINIATURA = {"electronica", "robotica", "diseno-3d", "programacion", "fabricacion",
-                   "pcb", "laser", "sensores", "cpp", "python", "pid"}
+# Miniaturas genéricas para artículos sin foto (TEMAS en blog.js): vale cualquier
+# tema que tenga su icono en assets/img/skills/ o assets/img/miniaturas/
+TEMA = re.compile(r"^[a-z0-9][a-z0-9-]{0,39}$")
+
+
+def tema_valido(tema):
+    return bool(TEMA.match(tema)) and any(
+        (WEB / "assets" / "img" / carpeta / f"{tema}.svg").is_file() for carpeta in ("skills", "miniaturas"))
 # Lo que no se deja meter en el cuerpo de un proyecto (código que se ejecuta, formularios…)
 PROHIBIDO = re.compile(
     r"<\s*/?\s*(script|object|embed|form|base|meta|link|style|article|html|head|body|svg|math)\b"
@@ -327,7 +332,7 @@ def validar_proyecto(d):
         v = v.strip()
         if c in ("dificultad", "complejidad") and v not in ("", "1", "2", "3", "4", "5"):
             raise ValueError(f"«{c}» tiene que ser de 1 a 5.")
-        if c == "miniatura" and v not in TEMAS_MINIATURA and v != "":
+        if c == "miniatura" and v != "" and not tema_valido(v):
             raise ValueError("Esa miniatura genérica no existe.")
         if c == "areas":
             validas = set(areas_disponibles())

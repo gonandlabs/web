@@ -96,9 +96,12 @@
     window.GTL_markdown = markdown;
 
     /* ---------- Miniaturas genéricas (para artículos sin foto) ----------
-       Un color y el icono de la habilidad (assets/img/skills/<tema>.svg) con su
-       nombre. En el blog se guardan como imagen "gtl:<tema>"; en los proyectos,
-       en data-miniatura de la ficha técnica. La misma lista está en servidor.py. */
+       Un color y un icono con su nombre: [nombre, color, carpeta del icono]. Los
+       técnicos usan los de las habilidades (assets/img/skills/); los demás, los de
+       assets/img/miniaturas/ (se dibujan con herramientas/dibujar-miniaturas.py).
+       En el blog se guardan como imagen "gtl:<tema>"; en los proyectos, en
+       data-miniatura de la ficha técnica. El servidor acepta cualquier tema que
+       tenga su icono en una de esas dos carpetas. */
     const TEMAS = {
         "electronica": ["Electrónica", "#0b6e4f"],
         "robotica": ["Robótica", "#1a56db"],
@@ -111,6 +114,35 @@
         "cpp": ["C++", "#1e3a8a"],
         "python": ["Python", "#305998"],
         "pid": ["Control PID", "#4b5563"],
+        // Fuera de tema
+        "noticias": ["Noticias", "#374151", "miniaturas"],
+        "idea": ["Idea", "#a16207", "miniaturas"],
+        "tutorial": ["Tutorial", "#1d4ed8", "miniaturas"],
+        "en-marcha": ["En marcha", "#9a3412", "miniaturas"],
+        "opinion": ["Opinión", "#6d28d9", "miniaturas"],
+        "preguntas": ["Preguntas", "#0f766e", "miniaturas"],
+        "avisos": ["Avisos", "#7f1d1d", "miniaturas"],
+        "fallos": ["Fallos", "#991b1b", "miniaturas"],
+        "lanzamiento": ["Lanzamiento", "#0f172a", "miniaturas"],
+        "resenas": ["Reseñas", "#a21caf", "miniaturas"],
+        "concursos": ["Concursos", "#854d0e", "miniaturas"],
+        "taller": ["Taller", "#57534e", "miniaturas"],
+        "estudios": ["Estudios", "#4d7c0f", "miniaturas"],
+        "diario": ["Diario", "#475569", "miniaturas"],
+        "correo": ["Correo", "#1e40af", "miniaturas"],
+        "retro": ["Retro", "#008080", "miniaturas"],
+        "videojuegos": ["Videojuegos", "#4338ca", "miniaturas"],
+        "musica": ["Música", "#be185d", "miniaturas"],
+        "fotografia": ["Fotografía", "#334155", "miniaturas"],
+        "viajes": ["Viajes", "#0369a1", "miniaturas"],
+        "deporte": ["Deporte", "#ea580c", "miniaturas"],
+        "naturaleza": ["Naturaleza", "#15803d", "miniaturas"],
+        "cafe": ["Café", "#78350f", "miniaturas"],
+        "me-encanta": ["Me encanta", "#db2777", "miniaturas"],
+        "celebracion": ["Celebración", "#7e22ce", "miniaturas"],
+        "verano": ["Verano", "#0284c7", "miniaturas"],
+        "halloween": ["Halloween", "#3b0764", "miniaturas"],
+        "navidad": ["Navidad", "#166534", "miniaturas"],
     };
     function miniaturaGenerica(marco, tema, raiz = "../") {
         const t = TEMAS[tema];
@@ -121,7 +153,7 @@
         marco.dataset.texto = t[0];
         marco.style.setProperty("--color", t[1]);
         // Dirección completa: dentro de una variable CSS, url() se resolvería respecto a style.css
-        marco.style.setProperty("--icono", `url("${new URL(`${raiz}assets/img/skills/${tema}.svg`, location.href).href}")`);
+        marco.style.setProperty("--icono", `url("${new URL(`${raiz}assets/img/${t[2] || "skills"}/${tema}.svg`, location.href).href}")`);
         return true;
     }
     window.GTL_TEMAS = TEMAS;
