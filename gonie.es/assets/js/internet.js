@@ -31,7 +31,7 @@
           texto: "Todos los cacharros que he hecho, con su artículo.", claves: "proyectos robots robotica electronica cacharros" },
     ];
     const VENTANAS = [
-        { titulo: "Curriculum de Gonzalo Andrés", ventana: "cvWindow", dir: "busca.gtl/curriculum",
+        { titulo: "Curriculum de Gonzalo Andrés Gómez", ventana: "cvWindow", dir: "busca.gtl/curriculum",
           texto: "Formación, experiencia y habilidades. También se puede descargar en PDF.",
           claves: "curriculum cv quien gonzalo andres formacion estudios experiencia trabajo" },
         { titulo: "Contacto", ventana: "contactWindow", dir: "busca.gtl/contacto",
@@ -49,7 +49,7 @@
     const ELEGIDAS = [
         { q: "proyectos de robótica de Gonzalo",
           hrefs: ["robot-sumo-2026", "robot-sumo-2025", "robot-cartesiano", "roomba-teledirigida", "lidar"] },
-        { q: "quién es Gonzalo Andrés",
+        { q: "quién es Gonzalo Andrés Gómez",
           ventanas: ["cvWindow", "contactWindow", "imagesWindow"] },
         { q: "cómo hacer PCBs caseras",
           hrefs: ["pcbs-caseras", "tutoriales-electronica", "cortadora-laser"] },

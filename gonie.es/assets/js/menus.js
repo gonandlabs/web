@@ -262,7 +262,7 @@
             lineas: [
                 "GTL — Gon Technical Laboratories",
                 "Versión 1.0 · diciembre de 2026",
-                "© 2026 Gonzalo Andrés",
+                "© 2026 Gonzalo Andrés Gómez",
                 "Hecho a mano con HTML, CSS y JavaScript, sin librerías.",
                 "Clippy y los iconos de Windows son © Microsoft.",
             ],

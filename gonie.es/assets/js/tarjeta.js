@@ -57,7 +57,7 @@
         const texto = (el) => (el ? el.textContent.replace(/\s+/g, " ").trim() : "");
         const cv = document.getElementById("cvWindow");
         const datos = {
-            nombre: texto(cv && cv.querySelector("h1")) || "Gonzalo Andrés",
+            nombre: texto(cv && cv.querySelector("h1")) || "Gonzalo Andrés Gómez",
             lema: texto(cv && cv.querySelector(".cv-subtitle")),
             contactos: [],
         };
@@ -174,7 +174,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url;
-            a.download = "Tarjeta-Gonzalo-Andres.png";
+            a.download = "Tarjeta-Gonzalo-Andres-Gomez.png";
             document.body.append(a);
             a.click();
             a.remove();
@@ -188,7 +188,7 @@
     window.GTL_tarjeta = dibujar;
 })();
 
-/* Misceláneo › Tarjeta-Gonzalo-Andres.png: se dibuja al cargar y el icono
+/* Misceláneo › Tarjeta-Gonzalo-Andres-Gomez.png: se dibuja al cargar y el icono
    (data-tarjeta) la abre en el visor de imágenes como cualquier otra imagen */
 (function () {
     "use strict";

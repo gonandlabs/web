@@ -40,7 +40,7 @@
     const GRIS = [0.4, 0.4, 0.4];
     const BLANCO = [1, 1, 1];
     const NEGRO = [0, 0, 0];
-    const ARCHIVO = "Curriculum-Gonzalo-Andres.pdf";
+    const ARCHIVO = "Curriculum-Gonzalo-Andres-Gomez.pdf";
 
     // Anchos de Helvetica y Helvetica-Bold (milésimas de em), caracteres 32–126
     const ANCHOS = {
