@@ -1,14 +1,16 @@
 /* =========================================================
-   GTL — Portada (index.html): una ventana de «Símbolo del sistema»
-   de Windows 10 en el centro, con el menú arriba y el pie abajo.
+   GTL — Portada (index.html): una ventana de ventana
+   de Windows PowerShell (Windows 10) en el centro, con el menú arriba y el pie abajo.
    ========================================================= */
 
 :root {
     --fondo: #000000;
-    --consola-fondo: #0C0C0C;     /* el negro de la consola de Windows 10 */
-    --texto-cmd: #CCCCCC;         /* su gris claro */
+    --consola-fondo: #012456;     /* el azul de Windows PowerShell */
+    --texto-cmd: #EEEDF0;         /* su blanco */
+    --amarillo: #FFFF00;         /* los cmdlets, como los colorea PowerShell */
+    --rojo: #FF6B6B;             /* los errores */
     --brillante: #FFFFFF;
-    --atenuado: #767676;
+    --atenuado: #8A9BB8;
     --acento: #0078D7;            /* el azul de Windows 10 */
     --cerrar: #E81123;            /* el rojo del botón de cerrar */
     --fuente: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
@@ -66,7 +68,7 @@ body {
 .ventana {
     border: 1px solid var(--acento);
     background: var(--consola-fondo);
-    box-shadow: 0 0 0 1px rgb(0 0 0 / .4), 0 12px 40px rgb(0 120 215 / .18);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / .4), 0 12px 40px rgb(38 113 190 / .25);
 }
 
 .barra-titulo {
@@ -138,6 +140,10 @@ body {
 
 .atenuado { color: var(--atenuado); white-space: pre-wrap; }
 
+.cmdlet { color: var(--amarillo); }
+.parametro { color: var(--atenuado); }
+.error { color: var(--rojo); }
+
 .pantalla h1 {
     color: var(--brillante);
     font: bold 15px/1.4 var(--consola);
@@ -148,7 +154,7 @@ body {
     content: "";
     display: block;
     width: 16ch;
-    border-bottom: 2px solid var(--acento);
+    border-bottom: 2px solid var(--amarillo);
     margin: 2px 0 6px;
 }
 
@@ -204,7 +210,7 @@ body {
 #salida p { white-space: pre-wrap; }
 
 /* Barra de desplazamiento oscura, como la de la consola */
-.pantalla, html { scrollbar-color: #5A5A5A var(--fondo); }
+.pantalla, html { scrollbar-color: #4A6A9A var(--fondo); }
 
 /* ---------- Pie ---------- */
 .pie-cmd {
