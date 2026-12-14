@@ -1,20 +1,32 @@
 /* =========================================================
-   GTL — Portada (index.html): una ventana de ventana
-   de Windows PowerShell (Windows 10) en el centro, con el menú arriba y el pie abajo.
+   GTL — Portada (index.html): una ventana de «Símbolo del sistema»
+   de Windows 95 en el centro, con el menú arriba y el pie abajo.
    ========================================================= */
 
 :root {
-    --fondo: #000000;
-    --consola-fondo: #012456;     /* el azul de Windows PowerShell */
-    --texto-cmd: #EEEDF0;         /* su blanco */
-    --amarillo: #FFFF00;         /* los cmdlets, como los colorea PowerShell */
-    --rojo: #FF6B6B;             /* los errores */
+    --verde-azulado: #008080;     /* el fondo de escritorio por defecto de Windows 95 */
+    --gris: #C0C0C0;
+    --gris-claro: #DFDFDF;
+    --gris-oscuro: #808080;
+    --negro: #0A0A0A;
+    --azul: #000080;
+    --azul-claro: #1084D0;
+    --fuente: "MS Sans Serif", "Microsoft Sans Serif", Tahoma, "Segoe UI", Arial, sans-serif;
+    --consola: Consolas, "Lucida Console", "Courier New", monospace;
+    --texto-cmd: #C0C0C0;         /* el gris claro de la consola */
     --brillante: #FFFFFF;
-    --atenuado: #8A9BB8;
-    --acento: #0078D7;            /* el azul de Windows 10 */
-    --cerrar: #E81123;            /* el rojo del botón de cerrar */
-    --fuente: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-    --consola: Consolas, "Cascadia Mono", "Lucida Console", "Courier New", monospace;
+
+    /* Biseles 3D de Windows 95 (doble borde: exterior + interior) */
+    --relieve:
+        inset -1px -1px var(--negro),
+        inset 1px 1px white,
+        inset -2px -2px var(--gris-oscuro),
+        inset 2px 2px var(--gris-claro);
+    --hundido:
+        inset -1px -1px white,
+        inset 1px 1px var(--negro),
+        inset -2px -2px var(--gris-claro),
+        inset 2px 2px var(--gris-oscuro);
 }
 
 * { box-sizing: border-box; }
@@ -25,104 +37,101 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 22px;
+    gap: 18px;
     min-height: 100vh;
     margin: 0;
-    padding: 24px 16px 32px;
-    background: var(--fondo);
-    font: 14px/1.5 var(--fuente);
-    color: var(--texto-cmd);
+    padding: 20px 16px 28px;
+    background: black;
+    font: 12px/1.5 var(--fuente);
+    color: black;
 }
 
-/* ---------- Menú de arriba ---------- */
+/* ---------- Menú de arriba: [INICIO] [PROYECTOS]… ---------- */
 .menu-cmd {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 2px;
+    gap: 2px 10px;
+    padding: 6px 12px;
+    background: black;
+    border: 2px solid var(--gris);
+    box-shadow: 3px 3px 0 rgb(0 0 0 / .35);
+    font: bold 14px var(--consola);
 }
 
 .menu-cmd a {
-    padding: 6px 14px 4px;
-    border-bottom: 2px solid transparent;
+    padding: 0 3px;
     color: var(--texto-cmd);
-    font: 14px var(--fuente);
     text-decoration: none;
-    transition: background-color .1s;
 }
 
+/* La sección en la que estás, y al pasar el ratón: marcada como en la consola */
+.menu-cmd a[aria-current],
 .menu-cmd a:hover,
 .menu-cmd a:focus-visible {
-    background: rgb(255 255 255 / .1);
-    color: var(--brillante);
+    background: var(--texto-cmd);
+    color: black;
     outline: none;
 }
 
-/* La sección en la que estás: subrayada en azul, como en Windows 10 */
-.menu-cmd a[aria-current] {
-    border-bottom-color: var(--acento);
-    color: var(--brillante);
-}
-
-/* ---------- Ventana de Windows 10 ---------- */
+/* ---------- Ventana de Windows 95 ---------- */
 .ventana {
-    border: 1px solid var(--acento);
-    background: var(--consola-fondo);
-    box-shadow: 0 0 0 1px rgb(0 0 0 / .4), 0 12px 40px rgb(38 113 190 / .25);
+    padding: 3px;
+    background: var(--gris);
+    box-shadow: var(--relieve);
 }
 
 .barra-titulo {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 30px;
-    background: white;
-    color: black;
-    font: 12px var(--fuente);
-    user-select: none;
+    gap: 8px;
+    height: 20px;
+    padding: 0 3px 0 4px;
+    background: linear-gradient(90deg, var(--azul), var(--azul-claro));
+    color: white;
+    font-weight: bold;
 }
 
 .barra-titulo-texto {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding-left: 8px;
+    gap: 4px;
     overflow: hidden;
     white-space: nowrap;
 }
 
-.icono-cmd { width: 16px; height: 16px; flex: none; }
+.barra-titulo-texto img {
+    width: 16px;
+    height: 16px;
+    image-rendering: pixelated;
+}
 
-.barra-titulo-botones { display: flex; height: 100%; }
+.barra-titulo-botones { display: flex; }
 
 .barra-titulo-botones span {
     display: grid;
     place-items: center;
-    width: 46px;
-    height: 100%;
-    transition: background-color .1s;
+    width: 16px;
+    height: 14px;
+    background: var(--gris);
+    box-shadow: var(--relieve);
+    color: black;
+    font: bold 10px/1 Arial, sans-serif;
 }
 
-.barra-titulo-botones svg {
-    width: 10px;
-    height: 10px;
-    fill: none;
-    stroke: black;
-    stroke-width: 1;
-}
-
-.barra-titulo-botones span:hover { background: #E5E5E5; }
-.barra-titulo-botones .cerrar:hover { background: var(--cerrar); }
-.barra-titulo-botones .cerrar:hover svg { stroke: white; }
+.barra-titulo-botones span:last-child { margin-left: 2px; }
 
 /* ---------- La consola ---------- */
 .cmd { width: min(820px, 100%); }
 
 .pantalla {
-    padding: 8px 12px 16px;
-    background: var(--consola-fondo);
+    margin-top: 3px;
+    padding: 12px 16px 16px;
+    background: black;
+    box-shadow: var(--hundido);
     color: var(--texto-cmd);
-    font: 15px/1.4 var(--consola);
+    font: 15px/1.45 var(--consola);
     overflow-wrap: anywhere;
 }
 
@@ -132,21 +141,21 @@ body {
 
 /* Cada orden deja una línea en blanco antes, como en la consola de verdad */
 .pantalla > p:has(.simbolo),
-.linea-orden { margin-top: 1.4em; }
+.linea-orden { margin-top: 1.45em; }
 
 .pantalla > p + p:not(:has(.simbolo)) { margin-top: .6em; }
 
-.pantalla > p:first-child { white-space: pre-wrap; }
+.simbolo { color: var(--brillante); }
 
-.atenuado { color: var(--atenuado); white-space: pre-wrap; }
+.atenuado,
+.ayuda p,
+.dir p { white-space: pre-wrap; }
 
-.cmdlet { color: var(--amarillo); }
-.parametro { color: var(--atenuado); }
-.error { color: var(--rojo); }
+.atenuado { color: var(--gris-oscuro); }
 
 .pantalla h1 {
     color: var(--brillante);
-    font: bold 15px/1.4 var(--consola);
+    font: bold 15px/1.45 var(--consola);
     text-transform: uppercase;
 }
 
@@ -154,7 +163,7 @@ body {
     content: "";
     display: block;
     width: 16ch;
-    border-bottom: 2px solid var(--amarillo);
+    border-bottom: 2px solid var(--texto-cmd);
     margin: 2px 0 6px;
 }
 
@@ -186,7 +195,8 @@ body {
     outline: none;
 }
 
-.dir .estado { color: var(--atenuado); }
+/* «dir proyectos»: cada línea es un proyecto */
+.dir .estado { color: var(--gris-oscuro); }
 
 /* La línea para escribir, con el cursor que parpadea */
 .linea-orden {
@@ -200,17 +210,14 @@ body {
     padding: 0;
     border: 0;
     background: transparent;
-    color: var(--texto-cmd);
+    color: var(--brillante);
     font: inherit;
-    caret-color: var(--texto-cmd);
+    caret-color: var(--brillante);
     caret-shape: underscore;
     outline: none;
 }
 
 #salida p { white-space: pre-wrap; }
-
-/* Barra de desplazamiento oscura, como la de la consola */
-.pantalla, html { scrollbar-color: #4A6A9A var(--fondo); }
 
 /* ---------- Pie ---------- */
 .pie-cmd {
@@ -221,45 +228,36 @@ body {
 
 .pie-iconos {
     display: flex;
-    gap: 4px;
+    gap: 14px;
 }
 
 .pie-iconos a {
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
-    color: var(--texto-cmd);
-    transition: background-color .1s;
+    width: 40px;
+    height: 40px;
+    background: var(--gris);
+    box-shadow: var(--relieve);
 }
 
-.pie-iconos a:hover,
-.pie-iconos a:focus-visible {
-    background: rgb(255 255 255 / .1);
-    color: var(--brillante);
-    outline: none;
+.pie-iconos a:active { box-shadow: var(--hundido); }
+
+.pie-iconos img {
+    width: 24px;
+    height: 24px;
+    image-rendering: pixelated;
 }
-
-.pie-iconos a:active { background: rgb(255 255 255 / .2); }
-
-.pie-iconos svg {
-    width: 20px;
-    height: 20px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1;
-}
-
-.pie-iconos svg .relleno { fill: currentColor; stroke: none; }
 
 .insignia {
-    color: var(--atenuado);
-    font: 12px var(--fuente);
+    padding: 2px 10px;
+    background: black;
+    border: 2px solid var(--gris);
+    color: var(--texto-cmd);
+    font: 12px var(--consola);
 }
 
 @media (max-width: 600px) {
-    body { padding: 12px 8px 20px; gap: 14px; }
-    .menu-cmd a { padding: 5px 9px 3px; font-size: 13px; }
-    .barra-titulo-botones span { width: 36px; }
-    .pantalla { padding: 8px 10px 12px; font-size: 13px; }
+    body { padding: 12px 8px 20px; gap: 12px; }
+    .menu-cmd { font-size: 12px; gap: 2px 6px; padding: 5px 8px; }
+    .pantalla { padding: 10px; font-size: 13px; }
 }

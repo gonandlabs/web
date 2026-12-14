@@ -77,75 +77,60 @@
             /* Sin lista: «dir» dirá que está leyendo el disco */
         });
 
-    // ---------- Órdenes (con sus nombres de PowerShell y los alias de siempre) ----------
+    // ---------- Órdenes ----------
     const ir = (url) => () => { location.href = url; return ["Abriendo…"]; };
     const ORDENES = {
-        "get-help": () => [
-            "Name            Descripción",
-            "----            -----------",
-            "proyectos       Todos los proyectos, con su artículo",
-            "blog            Notas, ideas y avances",
-            "escritorio      Mi escritorio de Windows 95",
-            "cv              Mi curriculum",
-            "contacto        Cómo escribirme",
-            "github          Mi código en GitHub",
-            "Get-ChildItem   Los últimos proyectos (dir, ls)",
-            "Get-Date        La fecha de hoy",
-            "Write-Output    Repite lo que escribas (echo)",
-            "Clear-Host      Limpia la pantalla (cls)",
+        ayuda: () => [
+            "PROYECTOS   Todos los proyectos, con su artículo",
+            "BLOG        Notas, ideas y avances",
+            "ESCRITORIO  Mi escritorio de Windows 95",
+            "CV          Mi curriculum",
+            "CONTACTO    Cómo escribirme",
+            "GITHUB      Mi código en GitHub",
+            "DIR         Los últimos proyectos",
+            "VER         La versión de GTL-DOS",
+            "FECHA       La fecha de hoy",
+            "CLS         Limpia la pantalla",
         ],
         proyectos: ir("blog/proyectos.html"),
         blog: ir("blog/index.html"),
         escritorio: ir("escritorio.html"),
+        win: ir("escritorio.html"),
         cv: ir("escritorio.html#cvWindow"),
         curriculum: ir("escritorio.html#cvWindow"),
         contacto: ir("escritorio.html#contactWindow"),
         github: ir("https://github.com/gonandlabs"),
-        "$psversiontable": () => ["", "Name                Value", "----                -----", "PSVersion           10.0.2026", "GTLEdition          Desktop"],
-        "get-date": () => ["", new Date().toLocaleString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" }), ""],
-        "get-childitem": () => (proyectos.length
-            ? [linea(""), linea("    Directorio: C:\\GTL\\proyectos"), linea(""), linea("Mode    Name"), linea("----    ----"), ...proyectos.slice(0, CUANTOS).map((p) => {
-                const el = linea("d-----  ");
-                el.append(Object.assign(document.createElement("a"), { href: p.href, textContent: p.titulo }));
-                return el;
-            }), ...(proyectos.length > CUANTOS ? [linea(`        ... y ${proyectos.length - CUANTOS} más (escribe «proyectos»)`, "atenuado")] : [])]
-            : ["Leyendo el disco…"]),
-        "clear-host": () => { pantalla.querySelectorAll(":scope > :not(#salida):not(.linea-orden)").forEach((e) => e.remove()); salida.replaceChildren(); return []; },
+        ver: () => ["", "GTL-DOS [Versión 1.0]"],
+        fecha: () => [`La fecha actual es: ${new Date().toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}`],
+        dir: () => (proyectos.length ? listado(proyectos.slice(0, CUANTOS), proyectos.length) : ["Leyendo el disco…"]),
+        cls: () => { pantalla.querySelectorAll(":scope > :not(#salida):not(.linea-orden)").forEach((e) => e.remove()); salida.replaceChildren(); return []; },
         exit: ir("escritorio.html"),
     };
-    const ALIAS = { ayuda: "get-help", help: "get-help", man: "get-help", dir: "get-childitem", ls: "get-childitem", gci: "get-childitem",
-        fecha: "get-date", date: "get-date", cls: "clear-host", clear: "clear-host", win: "escritorio", ver: "$psversiontable" };
-    const ECO = new Set(["echo", "write-output", "write-host"]);
+    ORDENES.help = ORDENES.ayuda;
+    ORDENES.date = ORDENES.fecha;
+    ORDENES.ls = ORDENES.dir;
 
     $("orden").addEventListener("submit", (e) => {
         e.preventDefault();
         const texto = entrada.value.trim();
         entrada.value = "";
-        const [nombre = "", ...resto] = texto.split(/\s+/);
         const eco = linea("");
-        eco.append(
-            Object.assign(document.createElement("span"), { className: "simbolo", textContent: "PS C:\\GTL> " }),
-            Object.assign(document.createElement("span"), { className: "cmdlet", textContent: nombre }),
-            resto.length ? " " + resto.join(" ") : "",
-        );
-        eco.style.marginTop = "1.4em";
+        eco.append(Object.assign(document.createElement("span"), { className: "simbolo", textContent: "C:\\GTL>" }), texto);
+        eco.style.marginTop = "1.45em";
         salida.append(eco);
         if (!texto) return;
 
-        let clave = nombre.toLowerCase();
-        clave = ALIAS[clave] || clave;
+        const [nombre, ...resto] = texto.split(/\s+/);
+        const clave = nombre.toLowerCase();
         let respuesta;
-        if (ECO.has(clave)) respuesta = [resto.join(" ").replace(/^["']|["']$/g, "")];
+        if (clave === "echo") respuesta = [resto.join(" ")];
         else if (ORDENES[clave]) respuesta = ORDENES[clave]();
-        else respuesta = [
-            linea(`${nombre} : El término '${nombre}' no se reconoce como nombre de un cmdlet, función, archivo de script o programa ejecutable. Escribe Get-Help para ver las órdenes.`, "error"),
-            linea(`    + CategoryInfo          : ObjectNotFound: (${nombre}:String) [], CommandNotFoundException`, "error"),
-        ];
+        else respuesta = [`"${nombre}" no se reconoce como un comando interno o externo,`, "programa o archivo por lotes ejecutable. Escribe «ayuda»."];
         salida.append(...respuesta.map((r) => (typeof r === "string" ? linea(r) : r)));
         entrada.scrollIntoView({ block: "nearest" });
     });
 
-    // Un clic en la pantalla (fuera de un enlace) pone el cursor en la línea de órdenes
+    // Un clic en la pantalla negra (fuera de un enlace) pone el cursor en la línea de órdenes
     pantalla.addEventListener("click", (e) => {
         if (!e.target.closest("a") && !getSelection().toString()) entrada.focus({ preventScroll: true });
     });
