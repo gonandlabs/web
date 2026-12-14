@@ -184,3 +184,26 @@
     .skill-valor { grid-column: 2; }
     .progress { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* Foto junto al nombre (en la página, más grande que en el escritorio) */
+.cv-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.cv-foto {
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+    object-fit: cover;
+    object-position: 50% 20%;
+    padding: 3px;
+    background: var(--gris);
+    box-shadow: var(--relieve);
+}
+
+@media (max-width: 600px) {
+    .cv-header { gap: 12px; }
+    .cv-foto { width: 80px; height: 80px; }
+}

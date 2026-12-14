@@ -5,7 +5,7 @@
    Windows 95 y los datos que
    hay en la web: ventana Curriculum, Idiomas y Contacto.
    Así, al cambiar el Curriculum en escritorio.html, el PDF cambia
-   solo. Formación y experiencia van de la más reciente a la
+   solo. Formación, experiencia y logros van de la más reciente a la
    más antigua, como en un CV normal.
    ========================================================= */
 
@@ -283,6 +283,7 @@
             sobreMi: limpio(parrafo),
             formacion: lista("Formación"),
             experiencia: lista("Experiencia"),
+            logros: lista("Logros"),
             habilidades: barras(cv),
             idiomas: barras(document.getElementById("langWindow") || document.createElement("div")),
         };
@@ -383,6 +384,10 @@
         if (datos.formacion.length) {
             seccion("Formación");
             entradas(datos.formacion);
+        }
+        if (datos.logros.length) {
+            seccion("Logros");
+            entradas(datos.logros);
         }
         if (datos.habilidades.length) {
             seccion("Habilidades");

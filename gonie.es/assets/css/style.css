@@ -3549,3 +3549,20 @@ iframe.dev-vista { width: 100%; height: 100%; padding: 0; border: 0; }
 .dev-muestra.generica { background-size: 26px, auto, auto; background-position: 50% 30%, 0 0, 0 0; }
 .dev-muestra.generica::after { font-size: 11px; bottom: 6px; }
 .dev-con-boton select { flex: 1; }
+
+/* Curriculum: foto a la izquierda del nombre */
+.cv-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cv-foto {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    object-fit: cover;
+    object-position: 50% 20%;
+    border: 2px solid white;
+    box-shadow: 0 0 0 1px var(--gris-oscuro);
+}
