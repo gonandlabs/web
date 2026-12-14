@@ -20,7 +20,7 @@
     </script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="favicon.ico?v=2">
-    <link rel="stylesheet" href="assets/css/portada.css?v=2026121419157">
+    <link rel="stylesheet" href="assets/css/portada.css?v=2026121419168">
 </head>
 <body>
 
@@ -117,12 +117,21 @@ electrónica, PCBs y cualquier invento que se me ocurra.</p>
         document.querySelectorAll(".boton-copiar").forEach((boton) => {
             boton.addEventListener("click", async () => {
                 const valor = boton.previousElementSibling;
-                try {
-                    await navigator.clipboard.writeText(valor.dataset.copiar || valor.textContent.trim());
-                    boton.classList.add("copiado");
-                    boton.title = "¡Copiado!";
-                    setTimeout(() => { boton.classList.remove("copiado"); boton.title = "Copiar"; }, 1500);
-                } catch (e) { /* sin portapapeles: el texto se puede seleccionar a mano */ }
+                const texto = valor.dataset.copiar || valor.textContent.trim();
+                let ok = false;
+                try { await navigator.clipboard.writeText(texto); ok = true; } catch (e) {
+                    /* Sin permiso para el portapapeles: el método de siempre */
+                    const area = Object.assign(document.createElement("textarea"), { value: texto });
+                    area.style.cssText = "position:fixed;opacity:0";
+                    document.body.append(area);
+                    area.select();
+                    try { ok = document.execCommand("copy"); } catch (e2) {}
+                    area.remove();
+                }
+                if (!ok) return;
+                boton.classList.add("copiado");
+                boton.title = "¡Copiado!";
+                setTimeout(() => { boton.classList.remove("copiado"); boton.title = "Copiar"; }, 1500);
             });
         });
     </script>
