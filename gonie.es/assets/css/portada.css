@@ -280,3 +280,110 @@ body {
 /* Sin las órdenes «type», el rótulo abre la pantalla y la bienvenida va justo debajo */
 .rotulo { margin-top: 4px; }
 .subrotulo + h1 { margin-top: 1.45em; }
+
+/* ---------- Tarjeta de contacto (se abre con #contacto) ---------- */
+.tarjeta-fondo {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    place-items: center;
+    padding: 16px;
+    background: rgb(0 0 0 / .65);
+}
+
+.tarjeta-fondo:target { display: grid; }
+
+/* Clic fuera de la tarjeta: se cierra */
+.tarjeta-cerrar-fondo {
+    position: absolute;
+    inset: 0;
+}
+
+.tarjeta {
+    position: relative;
+    width: min(440px, 100%);
+}
+
+.tarjeta .barra-titulo-botones a {
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 14px;
+    background: var(--gris);
+    box-shadow: var(--relieve);
+    color: black;
+    font: bold 10px/1 Arial, sans-serif;
+    text-decoration: none;
+}
+
+.tarjeta .barra-titulo-botones a:active { box-shadow: var(--hundido); }
+
+.tarjeta-cuerpo {
+    margin-top: 3px;
+    padding: 16px 18px 12px;
+    background: white;
+    box-shadow: var(--hundido);
+}
+
+.tarjeta-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--azul);
+}
+
+.tarjeta-logo {
+    width: 56px;
+    height: 56px;
+    image-rendering: pixelated;
+}
+
+.tarjeta-nombre {
+    display: block;
+    color: var(--azul);
+    font: bold 22px/1.2 Georgia, "Times New Roman", serif;
+}
+
+.tarjeta-lema {
+    color: var(--gris-oscuro);
+    font-size: 12px;
+}
+
+.tarjeta-datos {
+    display: grid;
+    gap: 8px;
+    margin: 14px 0 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.tarjeta-datos li {
+    display: grid;
+    grid-template-columns: 16px 70px 1fr;
+    align-items: center;
+    gap: 8px;
+}
+
+.tarjeta-datos img {
+    width: 16px;
+    height: 16px;
+    image-rendering: pixelated;
+}
+
+.tarjeta-datos span { font-weight: bold; }
+
+.tarjeta-datos a {
+    color: var(--azul);
+    overflow-wrap: anywhere;
+}
+
+.tarjeta-pie {
+    margin: 0;
+    padding-top: 8px;
+    border-top: 1px solid var(--gris);
+    color: var(--gris-oscuro);
+    font-size: 11px;
+    text-align: center;
+}

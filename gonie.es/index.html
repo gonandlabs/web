@@ -20,7 +20,7 @@
     </script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="favicon.ico?v=2">
-    <link rel="stylesheet" href="assets/css/portada.css?v=2026121419095">
+    <link rel="stylesheet" href="assets/css/portada.css?v=2026121419126">
 </head>
 <body>
 
@@ -32,7 +32,7 @@
         <a href="blog/proyectos.html">[PROYECTOS]</a>
         <a href="blog/index.html">[BLOG]</a>
         <a href="escritorio.html">[ESCRITORIO]</a>
-        <a href="escritorio.html#contactWindow">[CONTACTO]</a>
+        <a href="#contacto">[CONTACTO]</a>
     </nav>
 
     <main class="ventana cmd" aria-labelledby="cmdTitulo">
@@ -66,17 +66,48 @@ electrónica, PCBs y cualquier invento que se me ocurra.</p>
 <li><a href="blog/proyectos.html">[PROYECTOS]</a></li>
 <li><a href="blog/index.html">[BLOG]</a></li>
 <li><a href="escritorio.html">[ESCRITORIO]</a></li>
-<li><a href="escritorio.html#contactWindow">[CONTACTO]</a></li>
+<li><a href="#contacto">[CONTACTO]</a></li>
 </ul>
 
         </div>
     </main>
 
+    <!-- TARJETA DE CONTACTO: se abre con los enlaces a #contacto (solo CSS, con :target) -->
+    <div class="tarjeta-fondo" id="contacto" role="dialog" aria-labelledby="tarjetaTitulo">
+        <a class="tarjeta-cerrar-fondo" href="#" aria-label="Cerrar"></a>
+        <div class="ventana tarjeta">
+            <div class="barra-titulo">
+                <span class="barra-titulo-texto" id="tarjetaTitulo">
+                    <img src="assets/img/icons/correo.png" alt="">
+                    Tarjeta de contacto
+                </span>
+                <span class="barra-titulo-botones">
+                    <a href="#" title="Cerrar" aria-label="Cerrar">×</a>
+                </span>
+            </div>
+            <div class="tarjeta-cuerpo">
+                <div class="tarjeta-cabecera">
+                    <img class="tarjeta-logo" src="favicon.svg?v=2" alt="GTL">
+                    <div>
+                        <b class="tarjeta-nombre">Gonzalo Andrés</b>
+                        <span class="tarjeta-lema">Electrónica · Robótica · Maker a tu servicio</span>
+                    </div>
+                </div>
+                <ul class="tarjeta-datos">
+                    <li><img src="assets/img/icons/correo.png" alt=""><span>Email</span><a href="mailto:gonandlabs@gmail.com">gonandlabs@gmail.com</a></li>
+                    <li><img src="assets/img/icons/telefono.svg" alt=""><span>Teléfono</span><a href="tel:+34640305736">640 30 57 36</a></li>
+                    <li><img src="assets/img/icons/github.svg" alt=""><span>GitHub</span><a href="https://github.com/gonandlabs" rel="noopener">github.com/gonandlabs</a></li>
+                </ul>
+                <p class="tarjeta-pie">GTL — Gon Technical Laboratories · gonlabs.es</p>
+            </div>
+        </div>
+    </div>
+
     <!-- Pie: enlaces e insignia -->
     <footer class="pie-cmd">
         <div class="pie-iconos">
             <a href="https://github.com/gonandlabs" rel="noopener" title="GitHub"><img src="assets/img/icons/github.svg" alt="GitHub"></a>
-            <a href="escritorio.html#contactWindow" title="Contacto"><img src="assets/img/icons/correo.png" alt="Contacto"></a>
+            <a href="#contacto" title="Contacto"><img src="assets/img/icons/correo.png" alt="Contacto"></a>
             <a href="escritorio.html" title="Mi escritorio"><img src="assets/img/icons/computer.ico" alt="Mi escritorio"></a>
         </div>
         <span class="insignia">GTL &middot; desde C:\</span>
