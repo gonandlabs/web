@@ -4,110 +4,266 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GTL — Gon Technical Laboratories</title>
-    <meta name="description" content="GTL — Gon Technical Laboratories: portafolio de Gonzalo Andrés con proyectos de robótica, electrónica, diseño e impresión 3D, en un escritorio al estilo Windows 95.">
+    <meta name="description" content="GTL — Gon Technical Laboratories: el laboratorio de Gonzalo Andrés. Robótica, electrónica, PCBs, diseño e impresión 3D, fabricación y programación.">
     <meta name="author" content="Gonzalo Andrés">
     <meta name="theme-color" content="#000080">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="GTL">
     <meta property="og:title" content="GTL — Gon Technical Laboratories">
-    <meta property="og:description" content="Proyectos de robótica, electrónica e impresión 3D de Gonzalo Andrés, en un escritorio al estilo Windows 95.">
+    <meta property="og:description" content="Robots, máquinas y electrónica, diseñados y construidos desde cero por Gonzalo Andrés.">
     <meta property="og:url" content="https://gonlabs.es/">
+    <meta property="og:image" content="https://gonlabs.es/assets/img/proyectos/robot-sumo-2026/foto-1.jpg">
     <meta property="og:locale" content="es_ES">
     <script>
-        /* Enlaces viejos (gonlabs.es/#cvWindow…) y «no mostrar la portada»: al escritorio */
+        /* Enlaces viejos (gonlabs.es/#cvWindow…): al escritorio con esa ventana */
         try {
-            if (/^#\w+Window$/.test(location.hash) ||
-                (localStorage.getItem("gtl-portada") === "no" && !/[?&]portada\b/.test(location.search)))
-                location.replace("escritorio.html" + location.hash);
+            if (/^#\w+Window$/.test(location.hash)) location.replace("escritorio.html" + location.hash);
+            localStorage.removeItem("gtl-portada");          // de la portada anterior
         } catch (e) {}
     </script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="favicon.ico?v=2">
-    <link rel="stylesheet" href="assets/css/style.css?v=2026121417502">
+    <link rel="stylesheet" href="assets/css/portada.css?v=2026121418003">
 </head>
-<body class="portada">
+<body>
 
-    <!-- PORTADA: la ventana de bienvenida, al estilo de la de Windows 95.
-         El escritorio está en escritorio.html. -->
-    <div class="window active portada-window" role="dialog" aria-labelledby="portadaTitulo">
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-        <div class="title-bar">
-            <span class="title-bar-text">
-                <img src="assets/img/icons/computer.ico" alt="">
-                Bienvenido a GTL
-            </span>
-            <div class="window-buttons">
-                <a class="btn-close" href="escritorio.html" title="Cerrar e ir al escritorio">×</a>
-            </div>
+    <!-- ===== Barra de arriba ===== -->
+    <div class="barra-sup">
+        <div class="ancho">
+            <span>Gon Technical Laboratories · Laboratorio de ingeniería</span>
+            <a href="escritorio.html">¿Prefieres Windows 95? Mira mi escritorio ▸</a>
         </div>
-
-        <main class="content portada-contenido">
-
-            <div class="portada-principal">
-                <header class="portada-cabecera">
-                    <img class="portada-logo" src="favicon.svg?v=2" alt="">
-                    <div>
-                        <h1 id="portadaTitulo">Gon Technical Laboratories</h1>
-                        <p>El laboratorio en internet de Gonzalo Andrés</p>
-                    </div>
-                </header>
-
-                <p>
-                    <strong>GTL</strong> es el sitio donde documento los cacharros que diseño y
-                    construyo, desde robots y máquinas hasta electrónica, PCBs y cualquier invento
-                    que se me ocurra. Todo vive en un escritorio al estilo Windows 95: entra y
-                    curiosea.
-                </p>
-
-                <div class="portada-consejo">
-                    <img src="assets/img/miniaturas/idea.svg" alt="">
-                    <div>
-                        <b>¿Sabías que…?</b>
-                        <p id="portadaConsejo" aria-live="polite">Haz doble clic en <b>Mis proyectos</b>, en el escritorio, para ver todos los proyectos.</p>
-                    </div>
-                </div>
-            </div>
-
-            <nav class="portada-botones" aria-label="Secciones">
-                <a class="boton-95 portada-entrar" href="escritorio.html">
-                    <img src="assets/img/icons/computer.ico" alt=""> Entrar en mi escritorio
-                </a>
-                <a class="boton-95" href="blog/proyectos.html">
-                    <img src="assets/img/icons/carpeta.ico" alt=""> Mis proyectos
-                </a>
-                <a class="boton-95" href="blog/index.html">
-                    <img src="assets/img/icons/globo.ico" alt=""> Mis blogs
-                </a>
-                <a class="boton-95" href="escritorio.html#cvWindow">
-                    <img src="assets/img/icons/w95_59.ico" alt=""> Curriculum
-                </a>
-                <a class="boton-95" href="escritorio.html#contactWindow">
-                    <img src="assets/img/icons/correo.png" alt=""> Contacto
-                </a>
-                <button type="button" class="boton-95" id="portadaOtro">Otro consejo</button>
-            </nav>
-
-            <!-- Lo último: lo rellena portada.js (si no carga, se queda oculto) -->
-            <section class="portada-ultimo" id="portadaUltimo" hidden>
-                <div class="portada-lista">
-                    <h2>Últimas entradas del blog</h2>
-                    <ul id="portadaBlog"></ul>
-                    <a href="blog/index.html">Ver todas »</a>
-                </div>
-                <div class="portada-lista">
-                    <h2>Proyectos</h2>
-                    <ul id="portadaProyectos"></ul>
-                    <a href="blog/proyectos.html">Ver todos »</a>
-                </div>
-            </section>
-
-            <label class="portada-recordar">
-                <input type="checkbox" id="portadaMostrar" checked>
-                Mostrar esta pantalla de bienvenida la próxima vez
-            </label>
-        </main>
     </div>
 
-    <script src="assets/js/portada.js?v=2026121417502"></script>
+    <!-- ===== Cabecera ===== -->
+    <header class="cabecera">
+        <div class="ancho">
+            <a class="marca" href="index.html" aria-label="GTL, inicio">
+                <img src="favicon.svg?v=2" alt="">
+                <span>
+                    <b>GTL</b>
+                    <small>Gon Technical Laboratories</small>
+                </span>
+            </a>
+            <button class="menu-movil" type="button" aria-expanded="false" aria-controls="navegacion">Menú</button>
+            <nav class="navegacion" id="navegacion" aria-label="Principal">
+                <a href="#proyectos">Proyectos</a>
+                <a href="#que-hago">Qué hago</a>
+                <a href="#noticias">Noticias</a>
+                <a href="escritorio.html#cvWindow">Sobre mí</a>
+                <a href="escritorio.html#contactWindow">Contacto</a>
+                <a class="boton boton-claro" href="#escritorio">Mira mi escritorio</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenido">
+
+        <!-- ===== Portada ===== -->
+        <section class="heroe">
+            <div class="ancho heroe-rejilla">
+                <div class="heroe-texto">
+                    <p class="antetitulo">Laboratorio de ingeniería hecha en casa</p>
+                    <h1>Robots, máquinas y electrónica, diseñados y construidos desde cero.</h1>
+                    <p class="entradilla">
+                        GTL es el laboratorio de <b>Gonzalo Andrés</b>: el sitio donde documento
+                        los cacharros que diseño y construyo, desde robots y máquinas hasta
+                        electrónica, PCBs y cualquier invento que se me ocurra.
+                    </p>
+                    <div class="botones">
+                        <a class="boton boton-principal" href="#proyectos">Ver proyectos</a>
+                        <a class="boton boton-contorno" href="#escritorio">Mira mi escritorio →</a>
+                    </div>
+                </div>
+                <figure class="heroe-foto">
+                    <img src="assets/img/proyectos/robot-sumo-2026/foto-1.jpg" alt="El robot de sumo DANA, con el logo de GTL en la pala delantera" width="900" height="1200">
+                    <figcaption>
+                        <strong><b>DANA</b>, robot de sumo autónomo</strong>
+                        <span>Subcampeón de Desafío Robot 2026</span>
+                        <a href="proyectos/robot-sumo-2026.html">Ver el proyecto →</a>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- ===== Cifras (las dos primeras las rellena portada.js) ===== -->
+        <section class="cifras" aria-label="GTL en cifras">
+            <div class="ancho">
+                <div><b id="cifraProyectos">—</b><span>proyectos documentados</span></div>
+                <div><b id="cifraEntradas">—</b><span>entradas en el blog</span></div>
+                <div><b>6</b><span>áreas de trabajo</span></div>
+                <div><b>2.º</b><span>en Desafío Robot 2026</span></div>
+            </div>
+        </section>
+
+        <!-- ===== Qué hago ===== -->
+        <section class="seccion" id="que-hago">
+            <div class="ancho">
+                <header class="seccion-cabecera">
+                    <p class="antetitulo">Qué hago</p>
+                    <h2>De la idea al cacharro que funciona</h2>
+                    <p>Cada proyecto pasa por el diseño, la electrónica, la fabricación y el código. Estas son las áreas en las que trabajo.</p>
+                </header>
+                <div class="areas">
+                    <article>
+                        <img src="assets/img/skills/robotica.svg" alt="">
+                        <h3>Robótica</h3>
+                        <p>Robots autónomos y teledirigidos: robots de sumo para competición, un robot cartesiano y una Roomba teledirigida.</p>
+                    </article>
+                    <article>
+                        <img src="assets/img/skills/electronica.svg" alt="">
+                        <h3>Electrónica</h3>
+                        <p>Circuitos, sensores y aparatos de medida, como el alcoholímetro, el contador analógico o el lidar.</p>
+                    </article>
+                    <article>
+                        <img src="assets/img/skills/pcb.svg" alt="">
+                        <h3>Diseño de PCBs</h3>
+                        <p>Placas de circuito diseñadas a medida y fabricadas en casa.</p>
+                    </article>
+                    <article>
+                        <img src="assets/img/skills/diseno-3d.svg" alt="">
+                        <h3>Diseño e impresión 3D</h3>
+                        <p>Piezas diseñadas en Fusion 360 e impresas en 3D, y plug-ins para el propio Fusion 360.</p>
+                    </article>
+                    <article>
+                        <img src="assets/img/skills/fabricacion.svg" alt="">
+                        <h3>Fabricación</h3>
+                        <p>Máquinas y herramientas de taller, como una cortadora láser o una hiladora para bobinar inductores.</p>
+                    </article>
+                    <article>
+                        <img src="assets/img/skills/programacion.svg" alt="">
+                        <h3>Programación</h3>
+                        <p>El código que hace que todo funcione: C++, Python y lo que haga falta.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Proyectos destacados (portada.js) ===== -->
+        <section class="seccion seccion-gris" id="proyectos">
+            <div class="ancho">
+                <header class="seccion-cabecera fila">
+                    <div>
+                        <p class="antetitulo">Proyectos</p>
+                        <h2>Proyectos destacados</h2>
+                    </div>
+                    <a class="enlace-flecha" href="blog/proyectos.html">Ver todos los proyectos →</a>
+                </header>
+                <div class="tarjetas" id="portadaProyectos">
+                    <p class="cargando">Cargando proyectos…</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Mira mi escritorio ===== -->
+        <section class="escritorio-promo" id="escritorio">
+            <div class="ancho escritorio-rejilla">
+                <div>
+                    <p class="antetitulo">Mira mi escritorio</p>
+                    <h2>Y ahora, la parte divertida.</h2>
+                    <p>
+                        GTL también tiene su lado retro: un escritorio de Windows 95 en el
+                        navegador, con ventanas que se arrastran, carpetas, barra de tareas,
+                        papelera… y Clippy.
+                    </p>
+                    <p>
+                        Ahí está todo: los proyectos, mi curriculum, mis fotos y algún que otro
+                        secreto. Pasa y curiosea.
+                    </p>
+                    <a class="boton boton-principal" href="escritorio.html">Entrar en mi escritorio →</a>
+                </div>
+
+                <!-- Un monitor con una miniatura del escritorio (dibujada, no es una captura) -->
+                <a class="monitor" href="escritorio.html" aria-label="Entrar en mi escritorio">
+                    <div class="monitor-pantalla">
+                        <div class="mini-escritorio" aria-hidden="true">
+                            <div class="mini-iconos">
+                                <span><img src="assets/img/icons/computer.ico" alt="">Mi PC</span>
+                                <span><img src="assets/img/icons/carpeta.ico" alt="">Mis proyectos</span>
+                                <span><img src="assets/img/icons/carpeta.ico" alt="">Mis imágenes</span>
+                                <span><img src="assets/img/icons/correo.png" alt="">Contacto</span>
+                                <span><img src="assets/img/icons/globo.ico" alt="">Internet</span>
+                                <span><img src="assets/img/icons/basura.ico" alt="">Papelera</span>
+                            </div>
+                            <div class="mini-ventana">
+                                <div class="mini-titulo">Gon Technical Laboratories <i>×</i></div>
+                                <div class="mini-contenido">
+                                    <b>¡Bienvenido a GTL!</b>
+                                    <i></i><i></i><i class="corta"></i>
+                                </div>
+                            </div>
+                            <div class="mini-tareas"><span>Start</span><em>09:41</em></div>
+                        </div>
+                    </div>
+                    <div class="monitor-pie"></div>
+                </a>
+            </div>
+        </section>
+
+        <!-- ===== Noticias: el blog (portada.js) ===== -->
+        <section class="seccion" id="noticias">
+            <div class="ancho">
+                <header class="seccion-cabecera fila">
+                    <div>
+                        <p class="antetitulo">Noticias</p>
+                        <h2>Lo último del blog</h2>
+                    </div>
+                    <a class="enlace-flecha" href="blog/index.html">Ir al blog →</a>
+                </header>
+                <div class="tarjetas" id="portadaBlog">
+                    <p class="cargando">Cargando noticias…</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Contacto ===== -->
+        <section class="contacto-banda">
+            <div class="ancho">
+                <div>
+                    <h2>¿Te interesa algún proyecto?</h2>
+                    <p>Escríbeme, échale un vistazo a mi curriculum o mira el código en GitHub.</p>
+                </div>
+                <div class="botones">
+                    <a class="boton boton-claro" href="escritorio.html#contactWindow">Contacto</a>
+                    <a class="boton boton-contorno" href="escritorio.html#cvWindow">Curriculum</a>
+                    <a class="boton boton-contorno" href="https://github.com/gonandlabs" rel="noopener">GitHub</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Pie ===== -->
+    <footer class="pie">
+        <div class="ancho pie-rejilla">
+            <div>
+                <a class="marca" href="index.html">
+                    <img src="favicon.svg?v=2" alt="">
+                    <span><b>GTL</b><small>Gon Technical Laboratories</small></span>
+                </a>
+                <p>El laboratorio en internet de Gonzalo Andrés.</p>
+            </div>
+            <nav aria-label="Secciones">
+                <h3>Secciones</h3>
+                <a href="blog/proyectos.html">Proyectos</a>
+                <a href="blog/index.html">Blog</a>
+                <a href="escritorio.html#cvWindow">Curriculum</a>
+                <a href="escritorio.html#contactWindow">Contacto</a>
+            </nav>
+            <nav aria-label="Más">
+                <h3>Más</h3>
+                <a href="escritorio.html">Mira mi escritorio</a>
+                <a href="escritorio.html#internetWindow">GTL Busca</a>
+                <a href="https://github.com/gonandlabs" rel="noopener">GitHub</a>
+            </nav>
+        </div>
+        <div class="ancho pie-legal">
+            © <span id="anio">2026</span> GTL — Gon Technical Laboratories
+        </div>
+    </footer>
+
+    <script src="assets/js/blog.js?v=2026121418003"></script>
+    <script src="assets/js/portada.js?v=2026121418003"></script>
 </body>
 </html>

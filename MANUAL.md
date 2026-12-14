@@ -8,7 +8,8 @@ Este manual explica cómo publicar dos cosas:
   mano en el PC para cambios grandes.
 
 Todo lo que se ve en la web está en la carpeta `gonie.es/`. La portada
-(gonlabs.es) es `index.html`, con `assets/js/portada.js`; el escritorio de
+(gonlabs.es, la página principal de GTL) es `index.html`, con
+`assets/css/portada.css` y `assets/js/portada.js`; el escritorio de
 Windows 95 está en `escritorio.html`. La carpeta
 `herramientas/` no se sube a la web: tiene el script para publicar y el servidor
 de la zona de desarrollador.
