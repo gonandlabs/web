@@ -20,59 +20,87 @@
     </script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="favicon.ico?v=2">
-    <link rel="stylesheet" href="assets/css/portada.css?v=2026121418144">
+    <link rel="stylesheet" href="assets/css/portada.css?v=2026121418475">
 </head>
 <body>
 
-    <!-- La portada se está haciendo paso a paso: el fondo, la ventana de bienvenida
-         y, a la derecha, la de los últimos proyectos -->
+    <!-- PORTADA: una ventana de «Símbolo del sistema» de Windows 95 -->
 
-    <main class="centro">
-    <div class="ventana bienvenida" role="dialog" aria-labelledby="bienvenidaTitulo">
+    <!-- Menú de arriba, como órdenes entre corchetes -->
+    <nav class="menu-cmd" aria-label="Secciones">
+        <a href="index.html" aria-current="page">[INICIO]</a>
+        <a href="blog/proyectos.html">[PROYECTOS]</a>
+        <a href="blog/index.html">[BLOG]</a>
+        <a href="escritorio.html">[ESCRITORIO]</a>
+        <a href="escritorio.html#contactWindow">[CONTACTO]</a>
+    </nav>
+
+    <main class="ventana cmd" aria-labelledby="cmdTitulo">
         <div class="barra-titulo">
-            <span class="barra-titulo-texto">
+            <span class="barra-titulo-texto" id="cmdTitulo">
                 <img src="assets/img/icons/computer.ico" alt="">
-                Bienvenido
+                Símbolo del sistema - GTL
             </span>
             <span class="barra-titulo-botones" aria-hidden="true">
                 <span>_</span><span>□</span><span>×</span>
             </span>
         </div>
 
-        <div class="bienvenida-cuerpo">
-            <h1 id="bienvenidaTitulo">Bienvenido a <b>GTL</b></h1>
-            <p>
-                <b>GTL (Gon Technical Laboratories)</b> es mi laboratorio en internet:
-                el sitio donde documento los cacharros que diseño y construyo, desde robots
-                y máquinas hasta electrónica, PCBs y cualquier invento que se me ocurra.
-            </p>
+        <!-- La pantalla negra. Lo escrito tras «C:\GTL>» son órdenes; debajo, lo que responden -->
+        <div class="pantalla" id="pantalla">
+<p class="atenuado">GTL-DOS [Versión 1.0]
+(C) Gon Technical Laboratories. Todos los cacharros reservados.</p>
+
+<p><span class="simbolo">C:\GTL&gt;</span>type rotulo.txt</p>
+<pre class="rotulo" aria-label="GTL">
+ ██████  ████████ ██
+██          ██    ██
+██   ███    ██    ██
+██    ██    ██    ██
+ ██████     ██    ███████</pre>
+<p class="subrotulo">G O N   T E C H N I C A L   L A B O R A T O R I E S</p>
+
+<p><span class="simbolo">C:\GTL&gt;</span>type bienvenida.txt</p>
+<h1>Bienvenido a GTL</h1>
+<p>GTL (Gon Technical Laboratories) es mi laboratorio en internet: el sitio donde
+documento los cacharros que diseño y construyo, desde robots y máquinas hasta
+electrónica, PCBs y cualquier invento que se me ocurra.</p>
+<p>¡Gracias por pasarte!</p>
+
+<p><span class="simbolo">C:\GTL&gt;</span>dir proyectos</p>
+<div class="dir" id="dirProyectos">
+<p class="atenuado"> El volumen de la unidad C es GTL</p>
+<p class="atenuado"> Directorio de C:\GTL\PROYECTOS</p>
+<p class="atenuado">Leyendo el disco…</p>
+</div>
+
+<p><span class="simbolo">C:\GTL&gt;</span>ayuda</p>
+<div class="ayuda">
+<p>Escribe una orden abajo o haz clic en ella:</p>
+<p><a href="blog/proyectos.html">[PROYECTOS]</a>  todos los proyectos, con su artículo</p>
+<p><a href="blog/index.html">[BLOG]</a>       notas, ideas y avances</p>
+<p><a href="escritorio.html">[ESCRITORIO]</a> mi escritorio de Windows 95</p>
+<p><a href="escritorio.html#cvWindow">[CV]</a>         mi curriculum</p>
+<p><a href="escritorio.html#contactWindow">[CONTACTO]</a>   cómo escribirme</p>
+</div>
+
+<div id="salida" aria-live="polite"></div>
+<form class="linea-orden" id="orden" autocomplete="off">
+<label class="simbolo" for="ordenTexto">C:\GTL&gt;</label><input id="ordenTexto" type="text" spellcheck="false" autocapitalize="off" aria-label="Escribe una orden (ayuda para ver la lista)">
+</form>
         </div>
-    </div>
     </main>
 
-    <!-- Últimos proyectos: los primeros de la carpeta «Mis proyectos» del escritorio,
-         en el orden de la zona de desarrollador (los rellena portada.js) -->
-    <aside class="ventana lateral" aria-labelledby="lateralTitulo">
-        <div class="barra-titulo">
-            <span class="barra-titulo-texto" id="lateralTitulo">
-                <img src="assets/img/icons/carpeta_abierta.ico" alt="">
-                Últimos proyectos
-            </span>
-            <span class="barra-titulo-botones" aria-hidden="true">
-                <span>_</span><span>□</span><span>×</span>
-            </span>
+    <!-- Pie: enlaces e insignia -->
+    <footer class="pie-cmd">
+        <div class="pie-iconos">
+            <a href="https://github.com/gonandlabs" rel="noopener" title="GitHub"><img src="assets/img/icons/github.svg" alt="GitHub"></a>
+            <a href="escritorio.html#contactWindow" title="Contacto"><img src="assets/img/icons/correo.png" alt="Contacto"></a>
+            <a href="escritorio.html" title="Mi escritorio"><img src="assets/img/icons/computer.ico" alt="Mi escritorio"></a>
         </div>
-        <ul class="lateral-lista" id="ultimosProyectos">
-            <li class="lateral-aviso">Cargando proyectos…</li>
-        </ul>
-        <div class="lateral-pie">
-            <span id="lateralCuenta"></span>
-            <a class="boton" href="blog/proyectos.html">Ver todos…</a>
-        </div>
-    </aside>
+        <span class="insignia">GTL &middot; desde C:\</span>
+    </footer>
 
-    <script src="assets/js/blog.js?v=2026121418144"></script>
-    <script src="assets/js/portada.js?v=2026121418144"></script>
-
+    <script src="assets/js/portada.js?v=2026121418475"></script>
 </body>
 </html>
