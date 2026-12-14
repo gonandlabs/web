@@ -10,7 +10,10 @@ Este manual explica cómo publicar dos cosas:
 Todo lo que se ve en la web está en la carpeta `gonie.es/`. La portada
 (gonlabs.es, la página principal de GTL) es `index.html`, con
 `assets/css/portada.css`; el escritorio de
-Windows 95 está en `escritorio.html`. La carpeta
+Windows 95 está en `escritorio.html`, y el curriculum tiene su propia página,
+`curriculum.html` (con `assets/css/curriculum.css` y `assets/js/curriculum.js`),
+que copia los datos de las ventanas Curriculum, Idiomas y Contacto del escritorio:
+el curriculum se cambia solo en `escritorio.html`. La carpeta
 `herramientas/` no se sube a la web: tiene el script para publicar y el servidor
 de la zona de desarrollador.
 

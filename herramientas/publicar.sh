@@ -68,8 +68,8 @@ echo "== Copia de seguridad =="
 $PI 'tar -czf ~/backup-web-$(date +%F-%H%M).tar.gz -C /var/www gonie.es && echo "Copia de seguridad: OK"'
 
 echo "== Subiendo la web =="
-git archive --format=tar HEAD gonie.es/index.html gonie.es/escritorio.html gonie.es/favicon.ico gonie.es/favicon.svg gonie.es/assets gonie.es/proyectos gonie.es/blog gonie.es/dev \
-  | $PI 'set -e; T=$(mktemp -d); K=$(mktemp -d); tar -xf - -C "$T" --strip-components=1; test -f "$T/index.html"; test -f "$T/escritorio.html"; cd /var/www/gonie.es; if [ -f blog/entradas.json ]; then cp -a blog/entradas.json "$K/"; fi; if [ -d blog/img ]; then cp -a blog/img "$K/"; fi; find . -mindepth 1 -delete; cp -a "$T"/. .; if [ -f "$K/entradas.json" ]; then cp -a "$K/entradas.json" blog/; fi; if [ -d "$K/img" ]; then mkdir -p blog/img; cp -a "$K/img/." blog/img/; fi; rm -rf "$T" "$K"; chmod -R u=rwX,go=rX .; echo "Web copiada: OK"'
+git archive --format=tar HEAD gonie.es/index.html gonie.es/escritorio.html gonie.es/curriculum.html gonie.es/favicon.ico gonie.es/favicon.svg gonie.es/assets gonie.es/proyectos gonie.es/blog gonie.es/dev \
+  | $PI 'set -e; T=$(mktemp -d); K=$(mktemp -d); tar -xf - -C "$T" --strip-components=1; test -f "$T/index.html"; test -f "$T/escritorio.html"; test -f "$T/curriculum.html"; cd /var/www/gonie.es; if [ -f blog/entradas.json ]; then cp -a blog/entradas.json "$K/"; fi; if [ -d blog/img ]; then cp -a blog/img "$K/"; fi; find . -mindepth 1 -delete; cp -a "$T"/. .; if [ -f "$K/entradas.json" ]; then cp -a "$K/entradas.json" blog/; fi; if [ -d "$K/img" ]; then mkdir -p blog/img; cp -a "$K/img/." blog/img/; fi; rm -rf "$T" "$K"; chmod -R u=rwX,go=rX .; echo "Web copiada: OK"'
 
 # Lo que hay ahora en la web es este commit: los próximos cambios de la web se mezclan desde aquí
 $PI "echo $(git rev-parse HEAD) > ~/gtl-dev/desplegado && : > ~/gtl-dev/cambios.txt"

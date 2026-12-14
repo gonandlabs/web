@@ -11,6 +11,7 @@ HTML + CSS + JS puros, sin dependencias ni build: basta con abrir `index.html` (
 ```
 index.html              Portada (bienvenida)
 escritorio.html         El escritorio de Windows 95
+curriculum.html         El curriculum (copia los datos del escritorio)
 favicon.ico
 assets/
   css/style.css         Estilos (variables de color/bordes al principio)

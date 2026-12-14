@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum de Gonzalo Andrés Gómez - GTL</title>
+    <meta name="description" content="Curriculum de Gonzalo Andrés Gómez: formación, experiencia, habilidades e idiomas. Electrónica, robótica y fabricación.">
+    <meta name="author" content="Gonzalo Andrés Gómez">
+    <meta name="theme-color" content="#000000">
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="GTL">
+    <meta property="og:title" content="Curriculum de Gonzalo Andrés Gómez">
+    <meta property="og:url" content="https://gonlabs.es/curriculum.html">
+    <meta property="og:locale" content="es_ES">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+    <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="favicon.ico?v=2">
+    <link rel="stylesheet" href="assets/css/portada.css?v=2026121419252">
+    <link rel="stylesheet" href="assets/css/curriculum.css?v=2026121419252">
+</head>
+<body>
+
+    <!-- CURRICULUM: una ventana de WordPad de Windows 95, con el mismo estilo que la portada.
+         Los datos NO se escriben aquí: curriculum.js los copia de las ventanas Curriculum,
+         Idiomas y Contacto de escritorio.html, así que se cambian en un solo sitio. -->
+
+    <nav class="menu-cmd" aria-label="Secciones">
+        <a href="index.html">[INICIO]</a>
+        <a href="curriculum.html" aria-current="page">[CURRICULUM]</a>
+        <a href="blog/proyectos.html">[PROYECTOS]</a>
+        <a href="blog/index.html">[BLOG]</a>
+        <a href="escritorio.html">[ESCRITORIO]</a>
+        <a href="index.html#contacto">[CONTACTO]</a>
+    </nav>
+
+    <main class="ventana documento" aria-labelledby="cvTitulo">
+        <div class="barra-titulo">
+            <span class="barra-titulo-texto" id="cvTitulo">
+                <img src="assets/img/icons/w95_59.ico" alt="">
+                Curriculum.doc - WordPad
+            </span>
+            <span class="barra-titulo-botones" aria-hidden="true">
+                <span>_</span><span>□</span><span>×</span>
+            </span>
+        </div>
+
+        <!-- Barra de herramientas: descargar el PDF (curriculum-pdf.js) -->
+        <div class="documento-herramientas">
+            <button class="boton-95" type="button" data-descargar-cv title="Descargar el curriculum en PDF">
+                <img src="assets/img/icons/curriculum-pdf.svg" alt="">
+                <span><u>D</u>escargar PDF</span>
+            </button>
+        </div>
+
+        <div class="documento-hoja">
+            <!-- Aquí curriculum.js pone el curriculum (con id cvWindow, como en el escritorio,
+                 para que el PDF lo encuentre) -->
+            <div id="cvWindow">
+                <p class="documento-cargando">Abriendo Curriculum.doc…</p>
+            </div>
+
+            <section class="documento-idiomas" id="langWindow" hidden>
+                <h2>Idiomas</h2>
+            </section>
+
+            <!-- Solo para el PDF: los datos de contacto -->
+            <div id="contactWindow" hidden></div>
+        </div>
+
+        <footer class="documento-estado" id="cvEstado">Curriculum de Gonzalo Andrés Gómez</footer>
+    </main>
+
+    <footer class="pie-cmd">
+        <div class="pie-iconos">
+            <a href="https://github.com/gonandlabs" rel="noopener" title="GitHub"><img src="assets/img/icons/github.svg" alt="GitHub"></a>
+            <a href="index.html#contacto" title="Contacto"><img src="assets/img/icons/correo.png" alt="Contacto"></a>
+            <a href="escritorio.html" title="Mi escritorio"><img src="assets/img/icons/computer.ico" alt="Mi escritorio"></a>
+        </div>
+        <span class="insignia">GTL &middot; Gonzalo Andrés Gómez</span>
+    </footer>
+
+    <script src="assets/js/curriculum.js?v=2026121419252"></script>
+    <script src="assets/js/curriculum-pdf.js?v=2026121419252"></script>
+</body>
+</html>
