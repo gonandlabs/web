@@ -71,10 +71,10 @@
             if (!proyectos.length) throw new Error("vacío");
             proyectos.forEach((p) => { p.dos = nombreDos(p.carpeta); });
             await Promise.all(proyectos.slice(0, CUANTOS).map(datos));
-            $("dirProyectos").replaceChildren(...listado(proyectos.slice(0, CUANTOS), proyectos.length));
+            /* La lista se guarda para la orden «dir» */
         })
         .catch(() => {
-            $("dirProyectos").replaceChildren(linea("Error al leer la unidad C. Escribe «proyectos» para ir a la lista."));
+            /* Sin lista: «dir» dirá que está leyendo el disco */
         });
 
     // ---------- Órdenes ----------
