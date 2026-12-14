@@ -427,6 +427,39 @@ ${$("proCuerpo").value}</article></div></body></html>`;
         t.dispatchEvent(new Event("input"));
         t.focus();
     }
+    // Negrita y cursiva: envuelve lo seleccionado en <b>…</b> o <i>…</i>.
+    // Si ya lo estaba, lo quita. Sin selección, mete «texto» ya seleccionado para escribir encima.
+    function envolver(etiqueta) {
+        if (!proActual) return;
+        const t = $("proCuerpo");
+        const abre = `<${etiqueta}>`, cierra = `</${etiqueta}>`;
+        let ini = t.selectionStart, fin = t.selectionEnd;
+        const sel = t.value.slice(ini, fin);
+        if (sel.startsWith(abre) && sel.endsWith(cierra) && sel.length >= abre.length + cierra.length) {
+            const dentro = sel.slice(abre.length, sel.length - cierra.length);
+            t.setRangeText(dentro, ini, fin, "select");
+        } else if (t.value.slice(ini - abre.length, ini) === abre && t.value.slice(fin, fin + cierra.length) === cierra) {
+            t.setRangeText(sel, ini - abre.length, fin + cierra.length, "select");
+        } else {
+            const texto = sel || "texto";
+            t.setRangeText(abre + texto + cierra, ini, fin, "end");
+            ini += abre.length;
+            t.setSelectionRange(ini, ini + texto.length);
+        }
+        t.dispatchEvent(new Event("input"));
+        t.focus();
+    }
+    $("proNegrita").addEventListener("click", () => envolver("b"));
+    $("proCursiva").addEventListener("click", () => envolver("i"));
+    $("proCuerpo").addEventListener("keydown", (e) => {
+        if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return;
+        const tecla = e.key.toLowerCase();
+        if (tecla === "b" || tecla === "i") {
+            e.preventDefault();
+            envolver(tecla);
+        }
+    });
+
     const TROZOS = {
         apartado: "<h2>Título del apartado</h2>\n<p>Texto del apartado.</p>\n",
         parrafo: "<p>Texto.</p>\n",

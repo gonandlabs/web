@@ -106,6 +106,9 @@ Entra en **https://gonlabs.es/dev/** y abre la pestaña **Mis proyectos**.
   genérica de un tema. Si la eliges, gana a la miniatura del vídeo de YouTube.
 - **Contenido:** es el HTML del artículo. Los botones de debajo meten trozos listos
   para rellenar donde esté el cursor:
+  - **N** (negrita) y ***C*** (cursiva), o **Ctrl+B** y **Ctrl+I**: selecciona el
+    texto y pulsa. Si ya estaba en negrita o cursiva, se la quita. Sin nada
+    seleccionado mete «texto» listo para escribir encima;
   - **+ Apartado**, **+ Párrafo** y **+ Lista**;
   - **+ Foto…** y **+ Galería…**: suben las fotos a la carpeta del proyecto y meten
     el código; cambia «Descripción de la foto» y «Pie de foto»;
