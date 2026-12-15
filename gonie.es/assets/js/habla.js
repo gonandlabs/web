@@ -236,40 +236,38 @@
             });
         }
 
-        /* Cada mensaje es un «post» de tablón: cabecera con nombre, fecha y número, la foto de
-           perfil en los de Gon y el texto. Devuelve la caja del texto, donde se escribe. */
-        let numero = 48151600 + entre(0, 90);
-        let ultimoTuyo = null;
+        /* Cada mensaje es un «post» de tablón: cabecera con el nombre y la fecha (de 1987),
+           el dibujo de Gon en los suyos y el texto. Devuelve la caja del texto, donde se escribe.
+           Gon normal lleva gon-normal.webp; la copia, perturbada, gon-perturbado.webp. */
         const dias = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
         const el = (etiqueta, clase, texto) => Object.assign(document.createElement(etiqueta), clase ? { className: clase } : {}, texto ? { textContent: texto } : {});
 
         function fechaPost() {
-            const d = new Date();
+            const hoy = new Date();
+            const d = new Date(1987, hoy.getMonth(), hoy.getDate(), hoy.getHours(), hoy.getMinutes(), hoy.getSeconds());
             const dos = (n) => String(n).padStart(2, "0");
-            return `${dos(d.getDate())}/${dos(d.getMonth() + 1)}/${String(d.getFullYear()).slice(2)}(${dias[d.getDay()]})` +
+            return `${dos(d.getDate())}/${dos(d.getMonth() + 1)}/87(${dias[d.getDay()]})` +
                    `${dos(d.getHours())}:${dos(d.getMinutes())}:${dos(d.getSeconds())}`;
         }
 
         function mensaje(quien, clase) {
             const esGon = clase.includes("habla-gon");
-            numero += entre(1, 7);
+            const perturbado = clase.includes("hc-mensaje-oscuro");
             const li = el("li", "post " + clase);
             const cab = el("div", "post-cab");
-            cab.append(el("span", "post-nombre", quien), " ", el("span", "post-fecha", fechaPost()), " ",
-                el("span", "post-num", "No." + numero));
+            cab.append(el("span", "post-nombre", quien), " ", el("span", "post-fecha", fechaPost()));
             li.append(cab);
             if (esGon) {
-                li.append(el("div", "post-archivo", "Archivo: gon.png (61 KB, 180x180)"));
-                li.append(Object.assign(el("img", "post-img"), { src: "../assets/img/fotos/gon-perfil.svg", alt: "" }));
+                const foto = perturbado ? "gon-perturbado.webp" : "gon-normal.webp";
+                const marco = el("div", "post-img" + (perturbado ? " post-img-perturbado" : ""));
+                marco.append(Object.assign(document.createElement("img"), { src: "../assets/img/fotos/" + foto, alt: "" }));
+                if (perturbado) marco.style.setProperty("--foto", `url("../assets/img/fotos/${foto}")`);
+                li.append(marco);
             }
             const texto = el("blockquote", "post-texto");
-            if (esGon && ultimoTuyo && Math.random() < 0.7) {
-                texto.append(el("span", "post-cita", ">>" + ultimoTuyo), document.createElement("br"));
-            }
             const caja = el("span");
             texto.append(caja);
             li.append(texto);
-            if (!esGon) ultimoTuyo = numero;
             chat.append(li);
             chat.scrollTop = chat.scrollHeight;
             return caja;
