@@ -6,7 +6,7 @@
     <title>Habla con Gon - GTL</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="../favicon.ico?v=2">
-    <link rel="stylesheet" href="../assets/css/style.css?v=2026121512275">
+    <link rel="stylesheet" href="../assets/css/style.css?v=2026121512316">
 </head>
 <body>
 
@@ -20,20 +20,27 @@
                     Habla con Gon
                 </span>
                 <div class="window-buttons">
-                    <a class="btn-close" href="../escritorio.html#miscWindow" title="Cerrar y volver a Misceláneo">×</a>
+                    <a class="btn-close" href="../escritorio.html#trashWindow" title="Cerrar y volver a la Papelera">×</a>
                 </div>
             </div>
 
-            <div class="content habla" data-app="gon">
-                <p class="habla-aviso">
-                    Escríbele lo que quieras a Gon. Te contestará… a su manera.
-                </p>
+            <div class="content habla tablon" data-app="gon">
+                <header class="tablon-cabecera">
+                    <h1>/gon/ - Habla con Gon</h1>
+                    <p>Un solo hilo. Escríbele lo que quieras: te contestará… a su manera.</p>
+                </header>
                 <ol class="habla-chat" id="hablaChat" aria-live="polite">
-                    <li class="habla-gon"><b>Gon:</b> <span>¡Hola! Pregúntame algo.</span></li>
+                    <li class="post post-op habla-gon">
+                        <div class="post-archivo">Archivo: gon.png (61 KB, 180x180)</div>
+                        <img class="post-img" src="../assets/img/fotos/gon-perfil.svg" alt="Foto de perfil de Gon">
+                        <div class="post-cab"><span class="post-asunto">Pregúntame algo</span> <span class="post-nombre">Gon</span> <span class="post-fecha">01/01/87(Jue)03:33:33</span> <span class="post-num">No.48151600</span></div>
+                        <blockquote class="post-texto"><span>¡Hola! Estoy aquí dentro. Pregúntame lo que quieras.</span></blockquote>
+                    </li>
                 </ol>
-                <form class="habla-form" id="hablaForm" autocomplete="off">
-                    <input id="hablaTexto" maxlength="300" placeholder="Escribe un mensaje…" aria-label="Tu mensaje" required>
-                    <button type="submit">Enviar</button>
+                <form class="habla-form tablon-form" id="hablaForm" autocomplete="off">
+                    <label for="hablaTexto">Comentario</label>
+                    <input id="hablaTexto" maxlength="300" placeholder="Escribe una respuesta… (empieza por &gt; para texto verde)" required>
+                    <button type="submit">Publicar</button>
                 </form>
             </div>
 
@@ -58,7 +65,7 @@
 
     </div>
 
-    <script src="../assets/js/articulo.js?v=2026121512275"></script>
-    <script src="../assets/js/habla.js?v=2026121512275"></script>
+    <script src="../assets/js/articulo.js?v=2026121512316"></script>
+    <script src="../assets/js/habla.js?v=2026121512316"></script>
 </body>
 </html>

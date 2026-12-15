@@ -22,7 +22,7 @@
     </script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="favicon.ico?v=2">
-    <link rel="stylesheet" href="assets/css/style.css?v=2026121512275">
+    <link rel="stylesheet" href="assets/css/style.css?v=2026121512316">
 </head>
 <body>
 
@@ -76,7 +76,7 @@
                     <span>Internet</span>
                 </button>
 
-                <button class="desktop-icon" data-window="trashWindow" data-recargar>
+                <button class="desktop-icon" data-window="trashWindow">
                     <img src="assets/img/icons/basura.ico" alt="">
                     <span>Papelera de reciclaje</span>
                 </button>
@@ -531,16 +531,13 @@
                         data-alt="Mi tarjeta de presentación">
                     <img src="favicon.svg" alt=""><span>Tarjeta-Gonzalo-Andres-Gomez.png</span>
                 </button>
-                <!-- Aplicaciones: cada una es una página de apps/ (assets/js/habla.js) -->
+                <!-- Aplicación: una página de apps/ (assets/js/habla.js). «Habla con Gon» está en la Papelera -->
                 <button class="file-icon" data-href="apps/pared.html">
                     <img src="assets/img/icons/pared.svg" alt=""><span>Habla con una pared</span>
                 </button>
-                <button class="file-icon" data-href="apps/gon.html" data-tetrico>
-                    <img src="assets/img/icons/habla-gon.svg" alt=""><span>Habla con Gon</span>
-                </button>
             </div>
 
-            <footer class="status-bar">5 objeto(s)</footer>
+            <footer class="status-bar">4 objeto(s)</footer>
         </div>
 
         <!-- VENTANA: VISOR DE FOTO (abierta al cargar, junto al Curriculum).
@@ -745,7 +742,7 @@
             <footer class="status-bar">3 contactos</footer>
         </div>
 
-        <!-- VENTANA: PAPELERA DE RECICLAJE (provisional, por diseñar) -->
+        <!-- VENTANA: PAPELERA DE RECICLAJE. Dentro solo está «Habla con Gon» (al abrirlo, la transición de tetrico.js) -->
         <div class="window" id="trashWindow" hidden
              data-task-label="Papelera de reciclaje"
              data-icon="assets/img/icons/basura.ico">
@@ -769,12 +766,13 @@
                 <span>Ay<u>u</u>da</span>
             </nav>
 
-            <div class="content">
-                <h1>Papelera de reciclaje</h1>
-                <p>Próximamente: imágenes personales.</p>
+            <div class="content folder-view">
+                <button class="file-icon" data-href="apps/gon.html" data-tetrico>
+                    <img src="assets/img/fotos/gon-perfil.svg" alt=""><span>Habla con Gon</span>
+                </button>
             </div>
 
-            <footer class="status-bar">0 objeto(s)</footer>
+            <footer class="status-bar">1 objeto(s)</footer>
         </div>
 
         <!-- BARRA DE TAREAS (los botones de las ventanas los crea el script) -->
@@ -803,14 +801,14 @@
 
     </div>
 
-    <script src="assets/js/clippy-animaciones.js?v=2026121512275"></script>
-    <script src="assets/js/script.js?v=2026121512275"></script>
-    <script src="assets/js/escritorio.js?v=2026121512275"></script>
-    <script src="assets/js/menus.js?v=2026121512275"></script>
-    <script src="assets/js/carpetas.js?v=2026121512275"></script>
-    <script src="assets/js/internet.js?v=2026121512275"></script>
-    <script src="assets/js/curriculum-pdf.js?v=2026121512275"></script>
-    <script src="assets/js/tarjeta.js?v=2026121512275"></script>
-    <script src="assets/js/tetrico.js?v=2026121512275"></script>
+    <script src="assets/js/clippy-animaciones.js?v=2026121512316"></script>
+    <script src="assets/js/script.js?v=2026121512316"></script>
+    <script src="assets/js/escritorio.js?v=2026121512316"></script>
+    <script src="assets/js/menus.js?v=2026121512316"></script>
+    <script src="assets/js/carpetas.js?v=2026121512316"></script>
+    <script src="assets/js/internet.js?v=2026121512316"></script>
+    <script src="assets/js/curriculum-pdf.js?v=2026121512316"></script>
+    <script src="assets/js/tarjeta.js?v=2026121512316"></script>
+    <script src="assets/js/tetrico.js?v=2026121512316"></script>
 </body>
 </html>

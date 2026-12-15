@@ -164,7 +164,7 @@ function hacerArrastrable(ventana, barraTitulo) {
 // Doble clic (o un toque en pantallas táctiles, o Enter) activa el icono:
 //   data-window="id"  → abre esa ventana
 //   data-href="url"   → abre esa página (p. ej. el artículo de un proyecto)
-//   data-recargar     → recarga la página (la Papelera: «vacía» la web entera)
+//   data-recargar     → recarga la página
 function activarIcono(icono) {
     if (icono.hasAttribute("data-recargar")) {
         location.reload();
@@ -477,7 +477,7 @@ const REACCIONES = {
     langWindow:     ["Explain",       "Estos son los idiomas que hablo."],
     contactWindow: ["SendMail",      "¿Quieres escribirme? Aquí tienes mis datos de contacto."],
     internetWindow: ["Searching",     "¡El Buscador GTL! Pregúntale lo que quieras… de esta web, claro."],
-    trashWindow:    ["EmptyTrash",    "La Papelera está vacía... de momento."],
+    trashWindow:    ["EmptyTrash",    "La Papelera… ahí hay algo que no tiré yo. No lo abras."],
     mainWindow:     ["Wave",          "¡Bienvenido otra vez a GTL!"],
 };
 

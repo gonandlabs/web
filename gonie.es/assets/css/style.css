@@ -3906,3 +3906,79 @@ iframe.dev-vista { width: 100%; height: 100%; padding: 0; border: 0; }
 @media (prefers-reduced-motion: reduce) {
     .tetrico .desktop, .tetrico-velo::before, .tetrico-velo::after { animation: none; }
 }
+
+/* ---------- «Habla con Gon» como tablón de imágenes (apps/gon.html) ---------- */
+.tablon {
+    background: linear-gradient(#fed6af, #ffe 220px);
+    color: #800000;
+    font: 13px/1.35 Arial, Helvetica, sans-serif;
+}
+
+.tablon-cabecera { text-align: center; border-bottom: 1px solid #d9bfb7; padding-bottom: 6px; }
+.tablon-cabecera h1 { margin: 0; color: #af0a0f; font: bold 26px Tahoma, sans-serif; letter-spacing: -1px; }
+.tablon-cabecera p { margin: 2px 0 0; font-size: 11px; color: #800000; }
+
+.tablon .habla-chat {
+    height: min(420px, calc(100vh - var(--taskbar-alto) - 270px));
+    padding: 4px 2px;
+    background: transparent;
+    box-shadow: none;
+}
+
+.tablon .habla-chat li { padding: 0; }
+
+.post {
+    display: flow-root;
+    width: fit-content;
+    max-width: calc(100% - 26px);
+    margin: 4px 0 4px 22px;
+    padding: 4px 8px 6px;
+    background: #f0e0d6;
+    border: 1px solid #d9bfb7;
+    border-left: 0;
+    border-top: 0;
+    position: relative;
+}
+
+.post::before { content: ">>"; position: absolute; left: -20px; top: 4px; color: #b7c5d9; font-size: 11px; }
+.post-op { margin-left: 0; max-width: 100%; background: none; border: 0; }
+.post-op::before { content: none; }
+
+.post-cab { font-size: 12px; }
+.post-asunto { color: #0f0c5d; font-weight: bold; }
+.post-nombre { color: #117743; font-weight: bold; }
+.post-num { color: #800000; }
+.post-archivo { font-size: 11px; margin-bottom: 2px; }
+.post-archivo::first-line { color: #800000; }
+
+.post-img {
+    float: left;
+    width: 72px;
+    height: 72px;
+    margin: 2px 12px 2px 0;
+    border: 1px solid #800000;
+}
+
+.post-op .post-img { width: 150px; height: 150px; margin-right: 16px; }
+
+.post-texto { margin: 6px 12px 4px 0; color: #000; font-size: 13px; overflow-wrap: anywhere; }
+.post-cita { color: #d00; text-decoration: underline; }
+.post-verde { color: #789922; }
+
+.tablon-form {
+    align-self: center;
+    padding: 4px;
+    background: #ea8;
+    border: 1px solid #800;
+}
+
+.tablon-form label { align-self: center; padding: 0 6px; color: #000; font-weight: bold; font-size: 12px; }
+.tablon-form input { min-width: 240px; border: 1px solid #aaa; box-shadow: none; }
+
+/* La copia, en el tablón: el hilo se apaga y su post sale en rojo sobre negro */
+.app-habla.hc-oscuro .tablon { background: #0d0000; color: #b00; }
+.app-habla.hc-oscuro .tablon .post { background: #1e0606; border-color: #400; }
+.app-habla.hc-oscuro .tablon .post-texto { color: #ccc; }
+.app-habla.hc-oscuro .tablon-cabecera h1 { color: #f00; }
+.tablon .hc-mensaje-oscuro .post-img { filter: invert(1) contrast(1.4); }
+.tablon .hc-mensaje-oscuro .post-nombre { color: #f33; }

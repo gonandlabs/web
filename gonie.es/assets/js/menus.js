@@ -39,7 +39,7 @@
         photoWindow:    "En Ver puedes acercar, alejar o volver al tamaño real de la foto.",
         visorWindow:    "En Ver puedes acercar, alejar o volver al tamaño real de la imagen.",
         internetWindow: "Pincha en la caja de búsqueda y prueba alguna de las sugerencias… Abajo tienes mis blogs y mis proyectos. Con ◄ y ► vuelves atrás y adelante.",
-        trashWindow:    "La Papelera está vacía... de momento.",
+        trashWindow:    "La Papelera… ahí hay algo que no tiré yo. No lo abras.",
     };
     const AYUDA_GENERAL = "Arrastra la ventana por su barra de título y usa _ □ × para minimizarla, maximizarla o cerrarla.";
     const AYUDA_ARTICULO = "Usa ◄ y ► en la barra de abajo para pasar de un proyecto a otro, o «Escritorio» para volver.";

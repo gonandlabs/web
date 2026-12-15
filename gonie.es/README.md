@@ -30,7 +30,7 @@ assets/
     asistente/          Hoja de fotogramas de Clippy (de github.com/pithings/clippy; gráficos de Microsoft)
     extras/             Imágenes que aún no se usan en la web
 proyectos/              Una página (artículo) por proyecto, enlazada desde «Mis proyectos»
-apps/                   Aplicaciones de Misceláneo: «Habla con una pared» y «Habla con Gon» (assets/js/habla.js)
+apps/                   «Habla con una pared» (en Misceláneo) y «Habla con Gon» (en la Papelera), con assets/js/habla.js
 docs/
   layout.md             Plan de contenidos (iconos, ventanas y proyectos)
 ```
