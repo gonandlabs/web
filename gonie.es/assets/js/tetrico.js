@@ -23,42 +23,62 @@
             const [el, atributo, antes] = cambiados.pop();
             if (antes === null) el.removeAttribute(atributo); else el.setAttribute(atributo, antes);
         }
-        document.body.classList.remove("tetrico", "tetrico-fin");
+        document.body.classList.remove("tetrico");
         document.querySelector(".tetrico-velo")?.remove();
         enMarcha = false;
+    }
+
+    // Filtro SVG que pixela lo que lo use (filter: url(#gtl-pixelado) en style.css): toma un
+    // punto de cada cuadro de 5×5 y lo agranda hasta llenarlo
+    function ponerPixelado() {
+        if (document.getElementById("gtl-pixelado")) return;
+        document.body.insertAdjacentHTML("beforeend",
+            '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="gtl-pixelado" x="0" y="0" width="100%" height="100%">' +
+            '<feFlood x="2" y="2" width="1" height="1"/><feComposite width="5" height="5"/><feTile result="t"/>' +
+            '<feComposite in="SourceGraphic" in2="t" operator="in"/><feMorphology operator="dilate" radius="2.5"/></filter></svg>');
+    }
+
+    // Fecha de la cinta, como las de las cámaras de vídeo de antes
+    function rotuloFecha() {
+        const d = new Date();
+        const dos = (n) => String(n).padStart(2, "0");
+        return `${dos(d.getHours() % 12 || 12)}:${dos(d.getMinutes())} ${d.getHours() < 12 ? "AM" : "PM"}<br>` +
+               `${["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"][d.getMonth()]}. ${dos(d.getDate())} 1987`;
     }
 
     window.transicionTetrica = async function (destino) {
         if (enMarcha) return;
         enMarcha = true;
+        ponerPixelado();
         const velo = Object.assign(document.createElement("div"), { className: "tetrico-velo" });
+        velo.innerHTML = `<span class="tetrico-rotulo arriba">▶ PLAY</span><span class="tetrico-rotulo abajo">${rotuloFecha()}</span>`;
         document.body.append(velo);
         document.body.classList.add("tetrico");
 
         // Saca el Curriculum (la foto de la sudadera solo cambia si ya estaba abierta)
-        await espera(150);
         const cv = document.getElementById("cvWindow");
         if (cv) abrir(cv);
 
         // Un instante… y cambian
-        await espera(300);
+        await espera(200);
         document.body.classList.add("tetrico-cambio");
-        document.querySelectorAll(`img[src*="${FOTO}"]`).forEach((img) => {
+        const fotos = [...document.querySelectorAll(`img[src*="${FOTO}"]`)];
+        fotos.forEach((img) => {
             cambiar(img, "src", SILUETA + "?t=" + Date.now());   // cada vez desde el principio
             cambiar(img, "alt", "Ya no soy yo");
         });
+        // Las lágrimas empiezan cuando la imagen ya está cargada: se espera a eso (como mucho 400 ms)
+        await Promise.race([Promise.all(fotos.map((img) => img.decode().catch(() => {}))), espera(400)]);
         const visor = document.querySelector("#visorWindow .visor-titulo");
         if (visor && visor.textContent.includes(FOTO)) {
             cambiados.push([visor, "data-texto", visor.textContent]);
             visor.textContent = "yo_ya_no_soy_yo.jpg - Visor de imágenes";
         }
-        await espera(150);
+        await espera(120);
         document.body.classList.remove("tetrico-cambio");
 
-        // Lo justo para ver bajar las lágrimas, y fundido a negro
-        await espera(1500);
-        document.body.classList.add("tetrico-fin");
-        await espera(450);
+        // Lo justo para ver bajar las lágrimas, y corte seco a la aplicación (sin fundido)
+        await espera(1100);
         location.href = destino;
     };
 
