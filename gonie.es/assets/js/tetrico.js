@@ -1,8 +1,8 @@
 /* =========================================================
    GTL — Transición tétrica antes de «Habla con Gon» (escritorio.html)
    El icono lleva data-tetrico: en vez de ir directo a apps/gon.html, el escritorio
-   se oscurece, se abren el Curriculum y la foto de la sudadera, las fotos de Gonzalo se
-   vuelven una silueta negra que llora blanco (assets/img/fotos/yo_tetrico.svg) y,
+   se oscurece, se abre el Curriculum, las fotos de Gonzalo (y la de la sudadera, si está abierta) se
+   vuelven una silueta negra que llora un reguero blanco (assets/img/fotos/yo_tetrico.svg) y,
    cuando ya da bastante mal rollo, se va a la aplicación.
    ========================================================= */
 
@@ -35,32 +35,30 @@
         document.body.append(velo);
         document.body.classList.add("tetrico");
 
-        // Saca las dos fotos de Gonzalo: el Curriculum y el visor con la de la sudadera
-        await espera(500);
+        // Saca el Curriculum (la foto de la sudadera solo cambia si ya estaba abierta)
+        await espera(150);
         const cv = document.getElementById("cvWindow");
         if (cv) abrir(cv);
-        const iconoFoto = document.querySelector(`.file-icon[data-imagen$="${FOTO}"]`);
-        if (iconoFoto) activarIcono(iconoFoto);
 
-        // Se quedan quietas un momento… y cambian
-        await espera(900);
+        // Un instante… y cambian
+        await espera(300);
         document.body.classList.add("tetrico-cambio");
         document.querySelectorAll(`img[src*="${FOTO}"]`).forEach((img) => {
             cambiar(img, "src", SILUETA + "?t=" + Date.now());   // cada vez desde el principio
             cambiar(img, "alt", "Ya no soy yo");
         });
         const visor = document.querySelector("#visorWindow .visor-titulo");
-        if (visor) {
+        if (visor && visor.textContent.includes(FOTO)) {
             cambiados.push([visor, "data-texto", visor.textContent]);
             visor.textContent = "yo_ya_no_soy_yo.jpg - Visor de imágenes";
         }
-        await espera(300);
+        await espera(150);
         document.body.classList.remove("tetrico-cambio");
 
-        // Que se vea cómo caen los regueros, y fundido a negro
-        await espera(4200);
+        // Lo justo para ver bajar las lágrimas, y fundido a negro
+        await espera(1500);
         document.body.classList.add("tetrico-fin");
-        await espera(1100);
+        await espera(450);
         location.href = destino;
     };
 
