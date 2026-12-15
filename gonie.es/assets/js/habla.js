@@ -78,6 +78,11 @@
         ).split(/\s+/);
         const finales = [".", ".", ".", "!", "?", "…"];
         const chat = $("hablaChat");
+        // Autoscroll: el hilo siempre se queda al final, también mientras Gon teclea letra a
+        // letra y cuando acaban de cargar las fotos (que hacen crecer los posts después)
+        const bajar = () => { chat.scrollTop = chat.scrollHeight; };
+        new MutationObserver(() => requestAnimationFrame(bajar)).observe(chat, { childList: true, subtree: true, characterData: true });
+        chat.addEventListener("load", bajar, true);
         const ventana = document.querySelector(".app-habla");
         const titulo = ventana.querySelector(".title-bar-text");
         const tituloNormal = titulo.lastChild.textContent;
@@ -236,18 +241,19 @@
             });
         }
 
-        /* Cada mensaje es un «post» de tablón: cabecera con el nombre, la fecha (de 1987) y el número,
+        /* Cada mensaje es un «post» de tablón: cabecera con el nombre, la fecha (la de Gon, de 1987) y el número,
            el dibujo de Gon en los suyos y el texto. Devuelve la caja del texto, donde se escribe.
            Gon normal lleva gon-normal.webp; la copia, perturbada, gon-perturbado.webp. */
         const dias = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
         let numero = 48151600 + entre(0, 90);
         const el = (etiqueta, clase, texto) => Object.assign(document.createElement(etiqueta), clase ? { className: clase } : {}, texto ? { textContent: texto } : {});
 
-        function fechaPost() {
+        // Gon escribe desde 1987; tú (Anónimo), desde hoy
+        function fechaPost(en1987) {
             const hoy = new Date();
-            const d = new Date(1987, hoy.getMonth(), hoy.getDate(), hoy.getHours(), hoy.getMinutes(), hoy.getSeconds());
+            const d = en1987 ? new Date(1987, hoy.getMonth(), hoy.getDate(), hoy.getHours(), hoy.getMinutes(), hoy.getSeconds()) : hoy;
             const dos = (n) => String(n).padStart(2, "0");
-            return `${dos(d.getDate())}/${dos(d.getMonth() + 1)}/87(${dias[d.getDay()]})` +
+            return `${dos(d.getDate())}/${dos(d.getMonth() + 1)}/${String(d.getFullYear()).slice(2)}(${dias[d.getDay()]})` +
                    `${dos(d.getHours())}:${dos(d.getMinutes())}:${dos(d.getSeconds())}`;
         }
 
@@ -257,7 +263,7 @@
             const li = el("li", "post " + clase);
             const cab = el("div", "post-cab");
             numero += entre(1, 7);
-            cab.append(el("span", "post-nombre", quien), " ", el("span", "post-fecha", fechaPost()), " ",
+            cab.append(el("span", "post-nombre", quien), " ", el("span", "post-fecha", fechaPost(esGon)), " ",
                 el("span", "post-num", "No." + numero));
             li.append(cab);
             if (esGon) {
@@ -272,7 +278,7 @@
             texto.append(caja);
             li.append(texto);
             chat.append(li);
-            chat.scrollTop = chat.scrollHeight;
+            bajar();
             return caja;
         }
 
@@ -280,7 +286,7 @@
         async function teclear(caja, texto, ms = 45) {
             for (const letra of texto) {
                 caja.textContent += letra;
-                chat.scrollTop = chat.scrollHeight;
+                bajar();
                 await espera(sinMovimiento ? 0 : ms + Math.random() * ms);
             }
         }
