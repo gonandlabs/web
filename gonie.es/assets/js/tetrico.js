@@ -107,27 +107,43 @@
     });
 })();
 
-/* «Gon» en el icono de la Papelera: de vez en cuando se le va la imagen un instante
-   (cambia de letras y tiembla) y vuelve a ponerse normal como si nada */
+/* «Gon» en el icono de la Papelera: se le va la imagen a menudo (cambia de letras y tiembla) y
+   vuelve a ponerse normal como si nada. Al abrir la Papelera glitchea seguido 2–3 segundos */
 (function () {
     const gon = document.querySelector(".gon-glitch");
     if (!gon || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const variantes = ["G0n", "GON", "Gøn", "N0G", "g̷o̷n̷", "G̶o̶n̶", "▒on", "Go▓", "Gon̸", "noG", "G n", "GGGon"];
+    const papelera = gon.closest(".window");
+    const variantes = ["G0n", "GON", "Gøn", "N0G", "g̷o̷n̷", "G̶o̶n̶", "▒on", "Go▓", "Gon̸", "noG", "G n", "GGGon", "ȜƟИ", "Ǥon"];
     const azar = (l) => l[Math.floor(Math.random() * l.length)];
+    let hasta = 0, cambio = null, siguiente = null;
 
-    function glitch() {
+    // Glitchea durante «ms» milisegundos, cambiando de letras cada 60–110 ms
+    function glitch(ms) {
+        hasta = Math.max(hasta, performance.now() + ms);
+        if (cambio) return;
         gon.classList.add("glitcheando");
-        let veces = 2 + Math.floor(Math.random() * 3);
         const paso = () => {
-            gon.textContent = azar(variantes);
-            if (--veces > 0) setTimeout(paso, 70);
-            else setTimeout(() => {
+            if (performance.now() < hasta) {
+                gon.textContent = azar(variantes);
+                cambio = setTimeout(paso, 60 + Math.random() * 50);
+            } else {
                 gon.textContent = gon.dataset.texto;
                 gon.classList.remove("glitcheando");
-            }, 90);
+                cambio = null;
+            }
         };
         paso();
-        setTimeout(glitch, 2500 + Math.random() * 6000);
     }
-    setTimeout(glitch, 1500 + Math.random() * 3000);
+
+    // Fuera de eso, cada 0,8–2,8 s un glitch corto
+    function programar() {
+        clearTimeout(siguiente);
+        siguiente = setTimeout(() => { glitch(150 + Math.random() * 300); programar(); }, 800 + Math.random() * 2000);
+    }
+    programar();
+
+    // Al abrir la Papelera (deja de estar oculta), 2–3 segundos seguidos
+    const alAbrir = () => { if (papelera && !papelera.hidden) glitch(2000 + Math.random() * 1000); };
+    if (papelera) new MutationObserver(alAbrir).observe(papelera, { attributes: true, attributeFilter: ["hidden"] });
+    alAbrir();
 })();
