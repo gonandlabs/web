@@ -1,11 +1,19 @@
 {
     "entradas": [
         {
+            "id": "idea-para-modificacion-de-3ds",
+            "titulo": "Idea para modificación de 3DS",
+            "fecha": "2026-12-15",
+            "resumen": "Usos extra para una 3DS (ya casi vintage)",
+            "imagen": "gtl:idea",
+            "texto": "Un amigo de la Universidad me ha puesto la 3DS pirata y me ha abierto un mundo.\n\nSe me ocurren un montón de ideas inicialmente.\n- Usar la 3DS como display para aparatos.\n- Aprovechar la pantalla táctil de la 3DS para dibujar y pasar el dibujo a un ordenador\n- Usar la DS como mando para robots (quizás requiere alguna modificación)\n\nTengo muchas ganas de empezar a aprender sobre esto!!!!!"
+        },
+        {
             "id": "primer-articulo-del-blog-oficial-de-gtl",
             "titulo": "Primer articulo del blog oficial de GTL",
             "fecha": "2026-12-13",
             "resumen": "",
-            "imagen": "gtl:pid",
+            "imagen": "gtl:noticias",
             "texto": "Hoy he añadido una zona de desarrollo y tengo muchas ganas de ver como se ve en el programa, dentro de poco tengo exámenes así que estaré ocupado y no podré trabajar en la cortadora laser.\n\n*Tengo un proyecto nuevo en mente*\n\n¡¡Tengo muchísimas ganas de seguir trabajando!! :))))))\n\nG.Andrés "
         }
     ]
