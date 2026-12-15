@@ -3745,3 +3745,46 @@ iframe.dev-vista { width: 100%; height: 100%; padding: 0; border: 0; }
 @media (prefers-reduced-motion: reduce) {
     .habla-sale { animation: none; }
 }
+
+/* ---------- «Habla con Gon»: efectos de las palabras y el modo oscuro ---------- */
+.hc-palabra { display: inline-block; white-space: pre; }
+.hc-tiembla { animation: hc-tiembla .15s steps(2) infinite; }
+.hc-parpadea { animation: hc-parpadea 1s steps(1) infinite; }
+.hc-al-reves { transform: rotate(180deg); }
+.hc-espejo { transform: scaleX(-1); }
+.hc-borrosa { filter: blur(1.5px); }
+.hc-tachada { text-decoration: line-through; }
+.hc-arcoiris { color: #f00; animation: hc-arcoiris 2s linear infinite; }
+.hc-gira { animation: hc-gira 3s linear infinite; }
+.hc-ola i { display: inline-block; font-style: normal; animation: hc-ola .9s ease-in-out infinite; }
+
+@keyframes hc-tiembla {
+    0% { transform: translate(1px, -1px); }
+    50% { transform: translate(-1px, 1px); }
+}
+@keyframes hc-parpadea { 50% { visibility: hidden; } }
+@keyframes hc-arcoiris { to { filter: hue-rotate(360deg); } }
+@keyframes hc-gira { to { transform: rotate(360deg); } }
+@keyframes hc-ola { 50% { transform: translateY(-4px); } }
+
+/* Cuando habla «la copia»: la ventana se apaga y el mensaje sale en rojo */
+.app-habla .habla-chat { transition: background .6s, color .6s; }
+.app-habla.hc-oscuro .habla-chat { background: #120000; color: #d0d0d0; }
+.app-habla.hc-oscuro .title-bar { background: #400000; }
+.app-habla.hc-oscuro .habla-gon b { color: #ff3030; }
+.hc-mensaje-oscuro span { color: #ff5050; font-family: "Courier New", monospace; font-weight: bold; }
+.hc-borrado { color: #888; }
+.hc-glitch { animation: hc-glitch .6s steps(6); }
+
+@keyframes hc-glitch {
+    0% { transform: translate(0); filter: none; }
+    20% { transform: translate(-6px, 2px) skewX(4deg); filter: invert(1); }
+    40% { transform: translate(5px, -3px); filter: hue-rotate(90deg) contrast(2); }
+    60% { transform: translate(-3px, 0) skewX(-6deg); filter: invert(1); }
+    80% { transform: translate(2px, 2px); filter: none; }
+    100% { transform: translate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hc-tiembla, .hc-parpadea, .hc-arcoiris, .hc-gira, .hc-ola i, .hc-glitch { animation: none; }
+}

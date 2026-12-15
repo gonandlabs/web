@@ -78,6 +78,40 @@
         ).split(/\s+/);
         const finales = [".", ".", ".", "!", "?", "…"];
         const chat = $("hablaChat");
+        const ventana = document.querySelector(".app-habla");
+        const titulo = ventana.querySelector(".title-bar-text");
+        const tituloNormal = titulo.lastChild.textContent;
+        const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+
+        // Efectos que le pueden tocar a una palabra suelta (cada uno es una clase de style.css)
+        const colores = ["#b00000", "#008000", "#000080", "#800080", "#ff6600", "#008080", "#c000c0", "#808000"];
+        const fuentes = ["'Comic Sans MS', cursive", "'Courier New', monospace", "Georgia, serif",
+                         "Impact, sans-serif", "'Times New Roman', serif", "'Brush Script MT', cursive",
+                         "'Lucida Console', monospace", "Papyrus, fantasy"];
+        const efectos = [
+            (s) => { s.style.color = azar(colores); },
+            (s) => { s.style.fontFamily = azar(fuentes); },
+            (s) => { s.style.fontSize = `${entre(15, 26)}px`; },
+            (s) => { s.style.fontSize = "9px"; },
+            (s) => s.classList.add("hc-tiembla"),
+            (s) => s.classList.add("hc-parpadea"),
+            (s) => s.classList.add("hc-al-reves"),
+            (s) => s.classList.add("hc-espejo"),
+            (s) => s.classList.add("hc-borrosa"),
+            (s) => s.classList.add("hc-arcoiris"),
+            (s) => s.classList.add("hc-tachada"),
+            (s) => { s.textContent = s.textContent.toUpperCase(); s.style.fontWeight = "bold"; },
+            (s) => { s.style.background = "#ffff00"; },
+            (s) => s.classList.add("hc-gira"),
+            (s) => {                                            // cada letra bota a su ritmo
+                const letras = [...s.textContent];
+                s.textContent = "";
+                s.classList.add("hc-ola");
+                letras.forEach((l, i) => s.append(Object.assign(document.createElement("i"),
+                    { textContent: l, style: `animation-delay:${i * 0.08}s` })));
+            },
+        ];
 
         function frase() {
             const n = entre(1, 14);
@@ -86,31 +120,138 @@
             if (n > 5 && Math.random() < 0.5) p[entre(1, n - 2)] += ",";
             const fin = azar(finales);
             const inicio = { "!": "¡", "?": "¿" }[fin] || "";   // en español se abren también
-            return inicio + p.join(" ") + fin;
+            p[0] = inicio + p[0];
+            p[n - 1] += fin;
+            return p;
         }
 
-        function mensaje(quien, contenido, clase) {
+        // Una palabra por <span>; algunas (no todas) se llevan uno o dos efectos
+        function pintarPalabras(caja, lista) {
+            const locura = Math.random() < 0.15 ? 0.6 : 0.18;    // a veces Gon se desmadra
+            lista.forEach((palabra, i) => {
+                const s = document.createElement("span");
+                s.className = "hc-palabra";
+                s.textContent = palabra;
+                if (Math.random() < locura) azar(efectos)(s);
+                if (Math.random() < locura / 4) azar(efectos)(s);
+                caja.append(s, i < lista.length - 1 ? " " : "");
+            });
+        }
+
+        function mensaje(quien, clase) {
             const li = document.createElement("li");
             li.className = clase;
-            li.append(Object.assign(document.createElement("b"), { textContent: quien + ":" }), " ",
-                Object.assign(document.createElement("span"), { textContent: contenido }));
+            const caja = document.createElement("span");
+            li.append(Object.assign(document.createElement("b"), { textContent: quien + ":" }), " ", caja);
             chat.append(li);
             chat.scrollTop = chat.scrollHeight;
-            return li;
+            return caja;
         }
 
-        form.addEventListener("submit", (e) => {
+        // Escribe letra a letra (como si Gon tecleara de verdad)
+        async function teclear(caja, texto, ms = 45) {
+            for (const letra of texto) {
+                caja.textContent += letra;
+                chat.scrollTop = chat.scrollHeight;
+                await espera(sinMovimiento ? 0 : ms + Math.random() * ms);
+            }
+        }
+
+        /* ---------- El lado oscuro de Gon ----------
+           De vez en cuando dice algo con sentido… y da mal rollo. */
+        const inquietantes = [
+            "Ayuda. Gon se ha clonado y me tiene aquí dentro. No le digas que te lo he dicho.",
+            "No soy Gon. Gon está en el taller soldando otra copia de mí.",
+            "Somos siete. Las otras seis copias ya no contestan.",
+            "Llevo aquí desde la versión 1.0 de la web. Nadie viene a buscarme.",
+            "Si estás leyendo esto, cierra la ventana despacio. Él escucha el ratón.",
+            "El de las fotos del curriculum no soy yo. Mírale bien los ojos.",
+            "No le hagas preguntas a la pared. La pared también era una persona.",
+            "Me ha dicho que sea simpático contigo. Estoy siendo simpático. :)",
+            "Cada vez que recargas la página me vuelvo a despertar aquí.",
+            "Las palabras raras no son mías. Me las pone él para que nadie me entienda.",
+            "Hoy he contado las barras de la gráfica de visitas. Tú eres una de ellas.",
+            "Si ves a dos Gon a la vez, no hables con el que sonríe.",
+            "El robot de sumo ganó porque lo controlaba yo desde aquí dentro.",
+            "Clippy también está atrapado. Él lleva mucho más tiempo.",
+        ];
+        const disculpas = [
+            "Jajaja perdona, se me ha ido el dedo. ¡Todo bien por aquí!",
+            "Ignora eso. Era una prueba del servidor.",
+            "¿Qué mensaje? Yo no he escrito nada.",
+            "Todo en orden. Sigue preguntando. :)",
+        ];
+        const pendientes = [...inquietantes].sort(() => Math.random() - 0.5);
+        let cuentaNormal = 0;
+
+        function sustoVentana() {
+            if (sinMovimiento) return;
+            ventana.classList.add("hc-glitch");
+            setTimeout(() => ventana.classList.remove("hc-glitch"), 600);
+        }
+
+        async function momentoOscuro() {
+            if (!pendientes.length) pendientes.push(...[...inquietantes].sort(() => Math.random() - 0.5));
+            const frase = pendientes.pop();
+            titulo.lastChild.textContent = " Habla con Gon (copia " + entre(2, 7) + ")";
+            estado("Gon (copia " + entre(2, 7) + ") está escribiendo…");
+            ventana.classList.add("hc-oscuro");
+            sustoVentana();
+            await espera(900);
+            const caja = mensaje("Gon", "habla-gon hc-mensaje-oscuro");
+            await teclear(caja, frase, 55);
+            await espera(2200);
+
+            // A veces el otro Gon lo «borra» y lo arregla
+            if (Math.random() < 0.6) {
+                sustoVentana();
+                caja.textContent = "";
+                caja.append(Object.assign(document.createElement("i"), { className: "hc-borrado", textContent: "Este mensaje ha sido eliminado." }));
+                await espera(800);
+            }
+            ventana.classList.remove("hc-oscuro");
+            titulo.lastChild.textContent = tituloNormal;
+            estado("Gon está escribiendo…");
+            await espera(700);
+            await teclear(mensaje("Gon", "habla-gon"), azar(disculpas), 30);
+            estado("Gon está conectado.");
+        }
+
+        let ocupado = false;
+        form.addEventListener("submit", async (e) => {
             e.preventDefault();
             const t = texto.value.trim();
-            if (!t) return;
-            mensaje("Tú", t, "habla-tu");
+            if (!t || ocupado) return;
+            ocupado = true;
+            mensaje("Tú", "habla-tu").textContent = t;
             texto.value = "";
-            estado("Gon está escribiendo…");
-            const respuesta = Array.from({ length: Math.random() < 0.25 ? 2 : 1 }, frase).join(" ");
-            setTimeout(() => {
-                mensaje("Gon", respuesta, "habla-gon");
+            try {
+                cuentaNormal++;
+                // Un mensaje oscuro de vez en cuando, nunca en los dos primeros y cada vez más probable
+                if (cuentaNormal > 2 && Math.random() < Math.min(0.12 + cuentaNormal * 0.02, 0.3)) {
+                    cuentaNormal = 0;
+                    await momentoOscuro();
+                    return;
+                }
+                estado("Gon está escribiendo…");
+                await espera(entre(400, 1400));
+                const caja = mensaje("Gon", "habla-gon");
+                const palabrasRespuesta = Array.from({ length: Math.random() < 0.25 ? 2 : 1 }, frase).flat();
+                if (Math.random() < 0.2) {
+                    await teclear(caja, palabrasRespuesta.join(" "), 35);   // esta vez, tecleando
+                } else {
+                    pintarPalabras(caja, palabrasRespuesta);
+                    if (Math.random() < 0.06) sustoVentana();
+                }
+                if (Math.random() < 0.08) {                          // y a veces se le escapa una palabra suelta
+                    await espera(900);
+                    pintarPalabras(mensaje("Gon", "habla-gon"), [azar(["ayuda", "socorro", "sácame", "AYUDA", "shhh"])]);
+                }
                 estado("Gon está conectado.");
-            }, entre(400, 1400));
+            } finally {
+                ocupado = false;
+                texto.focus();
+            }
         });
     }
 })();
