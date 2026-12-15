@@ -338,6 +338,9 @@
             estado("Gon está conectado.");
         }
 
+        // Gon abre el hilo saludando
+        mensaje("Gon", "habla-gon").textContent = "¡Hola!";
+
         let ocupado = false;
         form.addEventListener("submit", async (e) => {
             e.preventDefault();
