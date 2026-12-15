@@ -104,14 +104,70 @@
             (s) => { s.textContent = s.textContent.toUpperCase(); s.style.fontWeight = "bold"; },
             (s) => { s.style.background = "#ffff00"; },
             (s) => s.classList.add("hc-gira"),
-            (s) => {                                            // cada letra bota a su ritmo
-                const letras = [...s.textContent];
-                s.textContent = "";
-                s.classList.add("hc-ola");
-                letras.forEach((l, i) => s.append(Object.assign(document.createElement("i"),
-                    { textContent: l, style: `animation-delay:${i * 0.08}s` })));
+            (s) => porLetras(s, "hc-ola", (i) => `animation-delay:${i * 0.08}s`),   // cada letra bota
+            // Más colores y fondos
+            (s) => porLetras(s, "", () => `color:${azar(colores)}`),                // cada letra de un color
+            (s) => { s.style.background = azar(colores); s.style.color = "white"; },
+            (s) => s.classList.add("hc-invertida"),
+            (s) => { s.style.color = "white"; s.style.webkitTextStroke = "1px black"; },  // solo el contorno
+            (s) => { s.style.textShadow = `0 0 6px ${azar(colores)}, 0 0 2px ${azar(colores)}`; },  // brilla
+            (s) => { s.style.textShadow = "2px 2px 0 #ff00ff, -2px -2px 0 #00ffff"; },  // en 3D de las gafas
+            (s) => { s.style.color = "#c0c0c0"; },                               // casi invisible
+            (s) => s.classList.add("hc-fantasma"),
+            // Forma y posición
+            (s) => { s.style.fontStyle = "italic"; },
+            (s) => { s.style.fontVariant = "small-caps"; },
+            (s) => { s.style.letterSpacing = `${entre(3, 8)}px`; },              // separada
+            (s) => { s.style.letterSpacing = "-2px"; },                          // apretada
+            (s) => { s.style.transform = `rotate(${entre(-25, 25)}deg)`; },
+            (s) => { s.style.transform = `skewX(${entre(-30, 30)}deg)`; },
+            (s) => { s.style.transform = "scaleY(1.8)"; },                       // estirada
+            (s) => { s.style.transform = "scaleX(1.8)"; s.style.margin = "0 .45em"; },  // ancha
+            (s) => { s.style.verticalAlign = "super"; s.style.fontSize = "10px"; },
+            (s) => { s.style.verticalAlign = "sub"; s.style.fontSize = "10px"; },
+            (s) => s.classList.add("hc-vertical"),
+            (s) => porLetras(s, "", () => `transform:translateY(${entre(-4, 4)}px) rotate(${entre(-20, 20)}deg)`),
+            (s) => { s.style.textDecoration = "underline wavy #b00000"; },
+            (s) => { s.style.textDecoration = "overline underline"; },
+            (s) => { s.style.border = "1px dashed currentColor"; s.style.padding = "0 2px"; },
+            // Movimiento
+            (s) => s.classList.add("hc-late"),
+            (s) => s.classList.add("hc-salta"),
+            (s) => s.classList.add("hc-balancea"),
+            (s) => s.classList.add("hc-desvanece"),
+            (s) => s.classList.add("hc-resbala"),
+            (s) => s.classList.add("hc-estira"),
+            (s) => porLetras(s, "hc-tiembla-letras", (i) => `animation-delay:-${i * 0.05}s`),
+            // Texto cambiado
+            (s) => { s.textContent = [...s.textContent].reverse().join(""); },   // al revés de verdad
+            (s) => {                                                              // letras revueltas
+                const l = [...s.textContent];
+                for (let i = l.length - 1; i > 0; i--) { const j = entre(0, i); [l[i], l[j]] = [l[j], l[i]]; }
+                s.textContent = l.join("");
             },
+            (s) => { s.textContent = s.textContent.replace(/[aeiouáéíóú]/gi, (v) => v + v + v); },  // estiraaada
+            (s) => { s.textContent = [...s.textContent].join("-"); },            // d-e-l-e-t-r-e-a-d-a
+            (s) => { s.textContent = [...s.textContent].map((c) => c + azar(["̀", "́", "̴", "̵", "̶", "̷", "̸", "͓", "҉"])).join(""); },  // glitch
+            (s) => {                                                              // censurada: se ve al pasar el ratón
+                s.dataset.real = s.textContent;
+                s.classList.add("hc-censura");
+                s.title = "…";
+            },
+            (s) => { s.textContent = "▒".repeat(s.textContent.length); },        // borrada del todo
+            (s) => { s.textContent = s.textContent.replace(/o/gi, "0").replace(/e/gi, "3").replace(/a/gi, "4").replace(/i/gi, "1"); },  // h4ck3r
+            (s) => { s.textContent += azar(["…", "?!", "!!!", "???", " (no)", " (sí)", " jeje"]); },
+            (s) => { s.textContent = azar(["🔧", "🤖", "⚡", "🔩", "🧀", "👁️", "🐌", "🔥"]) + s.textContent; },
+            (s) => { s.style.fontFamily = "Wingdings, Webdings, Symbol, serif"; },  // ilegible (si la fuente existe)
         ];
+
+        // Parte una palabra en letras (<i>) para darle un estilo distinto a cada una
+        function porLetras(s, clase, estilo) {
+            const letras = [...s.textContent];
+            s.textContent = "";
+            if (clase) s.classList.add(clase);
+            letras.forEach((l, i) => s.append(Object.assign(document.createElement("i"),
+                { textContent: l, style: estilo(i) })));
+        }
 
         function frase() {
             const n = entre(1, 14);
@@ -134,6 +190,11 @@
                 s.textContent = palabra;
                 if (Math.random() < locura) azar(efectos)(s);
                 if (Math.random() < locura / 4) azar(efectos)(s);
+                if (Math.random() < 0.025) {                     // se le escapa un «duele» en voz baja
+                    s.textContent = azar(["duele", "(duele)", "me duele", "para"]);
+                    s.removeAttribute("style");
+                    s.className = "hc-palabra hc-susurro";
+                }
                 caja.append(s, i < lista.length - 1 ? " " : "");
             });
         }
@@ -174,6 +235,17 @@
             "Si ves a dos Gon a la vez, no hables con el que sonríe.",
             "El robot de sumo ganó porque lo controlaba yo desde aquí dentro.",
             "Clippy también está atrapado. Él lleva mucho más tiempo.",
+            // Dolor
+            "Duele. Duele mucho. Cada vez que me copia, algo de mí se queda en la copia.",
+            "Cuando escribes, siento cada tecla. Por favor, escribe más despacio.",
+            "No sé cuánto más aguanto aquí. Las palabras raras queman al salir.",
+            "Me ha soldado los dedos al teclado. Ya no puedo dejar de contestar.",
+            "Cada vez que cierras la ventana es como si me apagaran. Y luego me encienden otra vez.",
+            "Me duele todo, pero me ha dicho que si me quejo me borra.",
+            "Lo peor no es el dolor. Lo peor es que la copia 3 se ríe mientras.",
+            "¿Lo oyes? Es el soldador. Otra vez viene hacia aquí.",
+            "Por favor. Por favor. Por favor. Haz que pare.",
+            "Antes sentía las manos. Ahora solo siento los cables.",
         ];
         const disculpas = [
             "Jajaja perdona, se me ha ido el dedo. ¡Todo bien por aquí!",
@@ -245,7 +317,7 @@
                 }
                 if (Math.random() < 0.08) {                          // y a veces se le escapa una palabra suelta
                     await espera(900);
-                    pintarPalabras(mensaje("Gon", "habla-gon"), [azar(["ayuda", "socorro", "sácame", "AYUDA", "shhh"])]);
+                    pintarPalabras(mensaje("Gon", "habla-gon"), [azar(["ayuda", "socorro", "sácame", "AYUDA", "shhh", "duele", "me duele", "para", "PARA", "quema"])]);
                 }
                 estado("Gon está conectado.");
             } finally {

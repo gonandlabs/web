@@ -3788,3 +3788,30 @@ iframe.dev-vista { width: 100%; height: 100%; padding: 0; border: 0; }
 @media (prefers-reduced-motion: reduce) {
     .hc-tiembla, .hc-parpadea, .hc-arcoiris, .hc-gira, .hc-ola i, .hc-glitch { animation: none; }
 }
+
+/* Más efectos de palabras de «Habla con Gon» */
+.hc-palabra i { display: inline-block; font-style: normal; }
+.hc-invertida { background: black; color: white; padding: 0 2px; }
+.hc-fantasma { color: transparent; text-shadow: 0 0 4px rgba(0, 0, 0, .6); }
+.hc-vertical { writing-mode: vertical-rl; font-size: 10px; line-height: 1; }
+.hc-susurro { color: #900000; font-size: 9px; font-style: italic; opacity: .75; }
+.hc-censura { position: relative; color: transparent; background: black; cursor: help; }
+.hc-censura:hover { color: #b00000; background: transparent; }
+.hc-late { animation: hc-late 1.1s ease-in-out infinite; }
+.hc-salta { animation: hc-salta .7s ease-in-out infinite; }
+.hc-balancea { animation: hc-balancea 1.4s ease-in-out infinite; transform-origin: top center; }
+.hc-desvanece { animation: hc-desvanece 3s ease-in-out infinite; }
+.hc-resbala { animation: hc-resbala 2.5s ease-in-out infinite; }
+.hc-estira { animation: hc-estira 1.8s ease-in-out infinite; }
+.hc-tiembla-letras i { animation: hc-tiembla .12s steps(2) infinite; }
+
+@keyframes hc-late { 15%, 45% { transform: scale(1.35); } 30% { transform: scale(1.1); } }
+@keyframes hc-salta { 50% { transform: translateY(-8px); } }
+@keyframes hc-balancea { 25% { transform: rotate(12deg); } 75% { transform: rotate(-12deg); } }
+@keyframes hc-desvanece { 50% { opacity: .05; } }
+@keyframes hc-resbala { 50% { transform: translateX(10px); } }
+@keyframes hc-estira { 50% { letter-spacing: 6px; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .hc-late, .hc-salta, .hc-balancea, .hc-desvanece, .hc-resbala, .hc-estira, .hc-tiembla-letras i { animation: none; }
+}
