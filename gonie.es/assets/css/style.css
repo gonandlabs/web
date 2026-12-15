@@ -3816,3 +3816,50 @@ iframe.dev-vista { width: 100%; height: 100%; padding: 0; border: 0; }
     .hc-late, .hc-salta, .hc-balancea, .hc-desvanece, .hc-resbala, .hc-estira, .hc-tiembla-letras i { animation: none; }
 }
 .hc-wingdings { cursor: help; }
+
+/* ---------- Transición tétrica antes de «Habla con Gon» (assets/js/tetrico.js) ---------- */
+.tetrico .desktop {
+    background-color: #000;
+    background-image: none;
+    animation: tetrico-tiembla 4s steps(1) infinite;
+}
+
+/* Todo se apaga menos las dos ventanas con la foto (así el fondo de la silueta sigue blanco) */
+.tetrico .desktop > :not(#visorWindow):not(#cvWindow) {
+    filter: grayscale(1) contrast(1.25) brightness(.45);
+    transition: filter 1.2s;
+}
+
+.tetrico #visorWindow,
+.tetrico #cvWindow { filter: grayscale(1) contrast(1.2); }
+
+.tetrico .window { pointer-events: none; }
+
+.tetrico-velo {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    pointer-events: none;
+    background:
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, .18) 0 1px, transparent 1px 3px),
+        radial-gradient(ellipse at center, transparent 35%, rgba(40, 0, 0, .55) 75%, #000 100%);
+    animation: tetrico-parpadeo 2.3s steps(1) infinite, tetrico-entra 1.2s ease-in;
+    transition: background-color 1s;
+}
+
+.tetrico-cambio .desktop > * { filter: invert(1) contrast(2) !important; }
+.tetrico-fin .tetrico-velo { background-color: #000; animation: none; }
+
+@keyframes tetrico-entra { from { opacity: 0; } }
+@keyframes tetrico-parpadeo { 0% { opacity: 1; } 47% { opacity: .55; } 50% { opacity: 1; } 83% { opacity: .8; } }
+@keyframes tetrico-tiembla {
+    0%, 30%, 100% { transform: none; }
+    31% { transform: translate(3px, -2px); }
+    33% { transform: translate(-4px, 1px); }
+    70% { transform: none; }
+    71% { transform: translate(-2px, 3px) skewX(1deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tetrico .desktop, .tetrico-velo { animation: none; }
+}

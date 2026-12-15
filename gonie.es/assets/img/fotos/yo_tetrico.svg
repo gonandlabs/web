@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480">
+  <!-- Versión «tétrica» de yo_con_mi_sudadera_favorita.jpg (mismo tamaño y encuadre):
+       fondo blanco, la silueta en negro y regueros blancos que caen de los ojos.
+       La usa assets/js/tetrico.js al abrir «Habla con Gon». -->
+  <defs>
+    <filter id="borde" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="6"/>
+    </filter>
+    <filter id="brillo"><feGaussianBlur stdDeviation="2.2"/></filter>
+  </defs>
+
+  <rect width="360" height="480" fill="#fff"/>
+
+  <!-- La silueta (el contorno sigue al de la foto: pelo, capucha, hombros y la sudadera) -->
+  <path filter="url(#borde)" fill="#000" d="
+    M128,150 C130,120 150,96 182,88 C205,82 232,88 252,106 C268,122 274,148 272,172
+    C271,190 266,204 262,214 C270,222 277,234 280,248 C290,268 299,290 302,318
+    C305,360 306,410 300,448 L292,480 L0,480 L0,264
+    C18,250 42,238 68,230 C92,222 114,212 130,200 C124,186 124,166 128,150 Z"/>
+
+  <!-- Los ojos: dos huecos blancos que se encienden -->
+  <g fill="#fff">
+    <ellipse cx="178" cy="174" rx="7" ry="5" filter="url(#brillo)">
+      <animate attributeName="rx" values="0;7;6;7" dur="1.6s" fill="freeze"/>
+    </ellipse>
+    <ellipse cx="219" cy="176" rx="7" ry="5" filter="url(#brillo)">
+      <animate attributeName="rx" values="0;7;6;7" dur="1.6s" fill="freeze"/>
+    </ellipse>
+    <ellipse cx="178" cy="174" rx="3.5" ry="3"/>
+    <ellipse cx="219" cy="176" rx="3.5" ry="3"/>
+  </g>
+
+  <!-- Los regueros: se van alargando hacia abajo (pathLength=1 para animar de 0 a 1) -->
+  <g fill="none" stroke="#fff" stroke-linecap="round">
+    <path pathLength="1" stroke-width="5" stroke-dasharray="1" stroke-dashoffset="1"
+          d="M177,178 C175,205 181,230 176,262 C171,300 180,330 175,370 C171,410 178,445 174,480">
+      <animate attributeName="stroke-dashoffset" from="1" to="0" begin="0.6s" dur="3.2s" fill="freeze"/>
+    </path>
+    <path pathLength="1" stroke-width="3" stroke-dasharray="1" stroke-dashoffset="1"
+          d="M173,177 C166,200 168,226 160,250 C153,276 158,300 150,330">
+      <animate attributeName="stroke-dashoffset" from="1" to="0" begin="1.1s" dur="2.4s" fill="freeze"/>
+    </path>
+    <path pathLength="1" stroke-width="2" stroke-dasharray="1" stroke-dashoffset="1"
+          d="M182,178 C186,196 184,214 190,236 C194,254 190,270 193,290">
+      <animate attributeName="stroke-dashoffset" from="1" to="0" begin="1.6s" dur="2s" fill="freeze"/>
+    </path>
+    <path pathLength="1" stroke-width="5" stroke-dasharray="1" stroke-dashoffset="1"
+          d="M219,180 C222,210 215,236 220,268 C225,304 216,336 222,376 C227,414 219,448 224,480">
+      <animate attributeName="stroke-dashoffset" from="1" to="0" begin="0.8s" dur="3.4s" fill="freeze"/>
+    </path>
+    <path pathLength="1" stroke-width="3" stroke-dasharray="1" stroke-dashoffset="1"
+          d="M224,179 C232,200 230,222 238,246 C244,266 240,292 246,320">
+      <animate attributeName="stroke-dashoffset" from="1" to="0" begin="1.3s" dur="2.6s" fill="freeze"/>
+    </path>
+  </g>
+
+  <!-- Gotas que caen sin parar -->
+  <g fill="#fff">
+    <circle cx="176" r="3.5"><animate attributeName="cy" values="180;480" dur="1.8s" begin="1s" repeatCount="indefinite"/></circle>
+    <circle cx="221" r="3.5"><animate attributeName="cy" values="182;480" dur="2.1s" begin="1.4s" repeatCount="indefinite"/></circle>
+    <circle cx="160" r="2.5"><animate attributeName="cy" values="250;480" dur="1.5s" begin="2.2s" repeatCount="indefinite"/></circle>
+    <circle cx="240" r="2.5"><animate attributeName="cy" values="250;480" dur="1.7s" begin="2.6s" repeatCount="indefinite"/></circle>
+  </g>
+</svg>

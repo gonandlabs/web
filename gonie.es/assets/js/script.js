@@ -170,6 +170,10 @@ function activarIcono(icono) {
         location.reload();
         return;
     }
+    if (icono.hasAttribute("data-tetrico") && window.transicionTetrica) {   // «Habla con Gon» (tetrico.js)
+        window.transicionTetrica(icono.dataset.href);
+        return;
+    }
     if (icono.dataset.href) {
         window.location.href = icono.dataset.href;
         return;
