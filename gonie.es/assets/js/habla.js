@@ -85,7 +85,7 @@
         const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
         // Efectos que le pueden tocar a una palabra suelta (cada uno es una clase de style.css)
-        const colores = ["#ff4d4d", "#7cfc00", "#6fa8ff", "#d78bff", "#ff9a3c", "#3fe0d0", "#ff5fd2", "#e8e05a"];   // se leen sobre el tablón oscuro
+        const colores = ["#b00000", "#008000", "#000080", "#800080", "#ff6600", "#008080", "#c000c0", "#808000"];
         const fuentes = ["'Comic Sans MS', cursive", "'Courier New', monospace", "Georgia, serif",
                          "Impact, sans-serif", "'Times New Roman', serif", "'Brush Script MT', cursive",
                          "'Lucida Console', monospace", "Papyrus, fantasy"];
@@ -102,7 +102,7 @@
             (s) => s.classList.add("hc-arcoiris"),
             (s) => s.classList.add("hc-tachada"),
             (s) => { s.textContent = s.textContent.toUpperCase(); s.style.fontWeight = "bold"; },
-            (s) => { s.style.background = "#ffff00"; s.style.color = "#000"; },
+            (s) => { s.style.background = "#ffff00"; },
             (s) => s.classList.add("hc-gira"),
             (s) => porLetras(s, "hc-ola", (i) => `animation-delay:${i * 0.08}s`),   // cada letra bota
             // Más colores y fondos
@@ -112,7 +112,7 @@
             (s) => { s.style.color = "white"; s.style.webkitTextStroke = "1px black"; },  // solo el contorno
             (s) => { s.style.textShadow = `0 0 6px ${azar(colores)}, 0 0 2px ${azar(colores)}`; },  // brilla
             (s) => { s.style.textShadow = "2px 2px 0 #ff00ff, -2px -2px 0 #00ffff"; },  // en 3D de las gafas
-            (s) => { s.style.color = "#3a4637"; },                               // casi invisible
+            (s) => { s.style.color = "#c0c0c0"; },                               // casi invisible
             (s) => s.classList.add("hc-fantasma"),
             // Forma y posición
             (s) => { s.style.fontStyle = "italic"; },
