@@ -88,6 +88,23 @@
         if (visor) { visor[0].textContent = visor[2]; cambiados.splice(cambiados.indexOf(visor), 1); }
         if (enMarcha) volverANormal();
     });
+    /* Clic en una foto de la sudadera (Curriculum o visor): esa foto, y solo esa, se vuelve la
+       silueta que llora, pixelada y temblando, durante un par de segundos, y vuelve a ser la foto */
+    document.addEventListener("click", async (e) => {
+        const img = e.target.closest(`img.cv-foto, img.photo`);
+        if (!img || enMarcha || img.dataset.llorando || !(img.getAttribute("src") || "").includes(FOTO)) return;
+        img.dataset.llorando = "1";
+        ponerPixelado();
+        const antes = [img.getAttribute("src"), img.getAttribute("alt")];
+        img.classList.add("foto-llorando");
+        img.src = SILUETA + "?t=" + Date.now();
+        img.alt = "Ya no soy yo";
+        await espera(2200);
+        img.classList.remove("foto-llorando");
+        img.setAttribute("src", antes[0]);
+        img.setAttribute("alt", antes[1]);
+        delete img.dataset.llorando;
+    });
 })();
 
 /* «Gon» en el icono de la Papelera: de vez en cuando se le va la imagen un instante

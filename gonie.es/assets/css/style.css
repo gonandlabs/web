@@ -4060,3 +4060,15 @@ iframe.dev-vista { width: 100%; height: 100%; padding: 0; border: 0; }
     0% { transform: translate(1px, -1px) skewX(12deg); }
     50% { transform: translate(-2px, 1px) skewX(-8deg); }
 }
+
+/* Foto de la sudadera tras hacerle clic (tetrico.js): silueta pixelada que tiembla y llora */
+img.cv-foto, img.photo[src*="sudadera_favorita"] { cursor: pointer; }
+.foto-llorando {
+    filter: url(#gtl-pixelado) grayscale(1) contrast(1.2);
+    animation: foto-llorando .12s steps(2) infinite;
+}
+@keyframes foto-llorando {
+    0% { transform: translate(1px, 0); }
+    50% { transform: translate(-1px, 1px); }
+}
+@media (prefers-reduced-motion: reduce) { .foto-llorando { animation: none; } }
