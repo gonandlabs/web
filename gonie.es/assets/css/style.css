@@ -3815,3 +3815,4 @@ iframe.dev-vista { width: 100%; height: 100%; padding: 0; border: 0; }
 @media (prefers-reduced-motion: reduce) {
     .hc-late, .hc-salta, .hc-balancea, .hc-desvanece, .hc-resbala, .hc-estira, .hc-tiembla-letras i { animation: none; }
 }
+.hc-wingdings { cursor: help; }

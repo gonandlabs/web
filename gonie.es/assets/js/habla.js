@@ -157,8 +157,45 @@
             (s) => { s.textContent = s.textContent.replace(/o/gi, "0").replace(/e/gi, "3").replace(/a/gi, "4").replace(/i/gi, "1"); },  // h4ck3r
             (s) => { s.textContent += azar(["…", "?!", "!!!", "???", " (no)", " (sí)", " jeje"]); },
             (s) => { s.textContent = azar(["🔧", "🤖", "⚡", "🔩", "🧀", "👁️", "🐌", "🔥"]) + s.textContent; },
-            (s) => { s.style.fontFamily = "Wingdings, Webdings, Symbol, serif"; },  // ilegible (si la fuente existe)
+            (s) => enWingdings(s),
         ];
+
+        /* ---------- Wingdings ----------
+           En Windows (y en Mac con Office) existe la fuente de verdad. Si no está, se cambia
+           cada letra por el símbolo que tiene en Wingdings, así se ve igual en cualquier sitio. */
+        const hayWingdings = (() => {
+            const c = document.createElement("canvas").getContext("2d");
+            const medir = (fuente) => { c.font = `20px ${fuente}`; return c.measureText("abcdefghijklmnñ").width; };
+            return medir("Wingdings, monospace") !== medir("monospace") || medir("Wingdings, serif") !== medir("serif");
+        })();
+        const simbolos = {
+            a: "♋", b: "♌", c: "♍", d: "♎", e: "♏", f: "♐", g: "♑", h: "♒", i: "♓", j: "🙰", k: "🙵",
+            l: "●", m: "❍", n: "■", o: "□", p: "◻", q: "❑", r: "❒", s: "⬧", t: "⧫", u: "◆", v: "❖",
+            w: "⬥", x: "⌧", y: "⍓", z: "⌘", A: "✌", B: "👌", C: "👍", D: "👎", E: "☜", F: "☞",
+            G: "☝", H: "☟", I: "✋", J: "☺", K: "😐", L: "☹", M: "💣", N: "☠", O: "⚐", P: "🏱",
+            Q: "✈", R: "☼", S: "💧", T: "❄", U: "🕆", V: "✞", W: "🕈", X: "✠", Y: "✡", Z: "☪",
+            "á": "♋", "é": "♏", "í": "♓", "ó": "□", "ú": "◆", "ñ": "■", "Á": "✌", "É": "☜", "Í": "✋", "Ó": "⚐", "Ú": "🕆",
+            "¿": "✍", "?": "✍", "¡": "🕯", "!": "✏", ".": "⬧", ",": "📪", "…": "⬧⬧⬧", ":": "🖳", ")": "🗁", "(": "🗀",
+        };
+        const aWingdings = (t) => [...t].map((l) => simbolos[l] || l).join("");
+
+        function enWingdings(s) {
+            s.classList.add("hc-wingdings");
+            s.title = s.textContent;                         // pasando el ratón se lee lo que era
+            if (hayWingdings) s.style.fontFamily = "Wingdings";
+            else s.textContent = aWingdings(s.textContent);
+        }
+
+        // Teclea palabra a palabra; alguna, sin avisar, sale en Wingdings
+        async function teclearPalabras(caja, lista, ms = 45) {
+            for (const [i, palabra] of lista.entries()) {
+                const s = Object.assign(document.createElement("span"), { className: "hc-palabra" });
+                caja.append(s, i < lista.length - 1 ? " " : "");
+                const wing = Math.random() < 0.22;
+                if (wing) { s.classList.add("hc-wingdings"); s.title = palabra; if (hayWingdings) s.style.fontFamily = "Wingdings"; }
+                await teclear(s, wing && !hayWingdings ? aWingdings(palabra) : palabra, ms);
+            }
+        }
 
         // Parte una palabra en letras (<i>) para darle un estilo distinto a cada una
         function porLetras(s, clase, estilo) {
@@ -247,12 +284,6 @@
             "Por favor. Por favor. Por favor. Haz que pare.",
             "Antes sentía las manos. Ahora solo siento los cables.",
         ];
-        const disculpas = [
-            "Jajaja perdona, se me ha ido el dedo. ¡Todo bien por aquí!",
-            "Ignora eso. Era una prueba del servidor.",
-            "¿Qué mensaje? Yo no he escrito nada.",
-            "Todo en orden. Sigue preguntando. :)",
-        ];
         const pendientes = [...inquietantes].sort(() => Math.random() - 0.5);
         let cuentaNormal = 0;
 
@@ -262,6 +293,7 @@
             setTimeout(() => ventana.classList.remove("hc-glitch"), 600);
         }
 
+        // La copia habla, y se queda dicho: Gon no lo borra ni lo niega
         async function momentoOscuro() {
             if (!pendientes.length) pendientes.push(...[...inquietantes].sort(() => Math.random() - 0.5));
             const frase = pendientes.pop();
@@ -270,22 +302,10 @@
             ventana.classList.add("hc-oscuro");
             sustoVentana();
             await espera(900);
-            const caja = mensaje("Gon", "habla-gon hc-mensaje-oscuro");
-            await teclear(caja, frase, 55);
-            await espera(2200);
-
-            // A veces el otro Gon lo «borra» y lo arregla
-            if (Math.random() < 0.6) {
-                sustoVentana();
-                caja.textContent = "";
-                caja.append(Object.assign(document.createElement("i"), { className: "hc-borrado", textContent: "Este mensaje ha sido eliminado." }));
-                await espera(800);
-            }
+            await teclearPalabras(mensaje("Gon", "habla-gon hc-mensaje-oscuro"), frase.split(" "), 55);
+            await espera(2500);
             ventana.classList.remove("hc-oscuro");
             titulo.lastChild.textContent = tituloNormal;
-            estado("Gon está escribiendo…");
-            await espera(700);
-            await teclear(mensaje("Gon", "habla-gon"), azar(disculpas), 30);
             estado("Gon está conectado.");
         }
 
@@ -310,7 +330,7 @@
                 const caja = mensaje("Gon", "habla-gon");
                 const palabrasRespuesta = Array.from({ length: Math.random() < 0.25 ? 2 : 1 }, frase).flat();
                 if (Math.random() < 0.2) {
-                    await teclear(caja, palabrasRespuesta.join(" "), 35);   // esta vez, tecleando
+                    await teclearPalabras(caja, palabrasRespuesta, 35);   // esta vez, tecleando
                 } else {
                     pintarPalabras(caja, palabrasRespuesta);
                     if (Math.random() < 0.06) sustoVentana();
