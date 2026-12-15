@@ -3677,3 +3677,71 @@ iframe.dev-vista { width: 100%; height: 100%; padding: 0; border: 0; }
     .vis-cifras { grid-template-columns: repeat(2, 1fr); }
     .vis-listas { grid-template-columns: 1fr; }
 }
+
+/* ---------- Misceláneo: «Habla con una pared» y «Habla con Gon» (apps/) ---------- */
+.app-habla .habla {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+}
+
+.habla-pared {
+    width: 128px;
+    align-self: center;
+    image-rendering: pixelated;
+}
+
+.habla-aviso { margin: 0; line-height: 1.4; }
+
+.habla-form { display: flex; gap: 6px; }
+
+.habla-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 6px;
+    font: inherit;
+    border: 0;
+    box-shadow: var(--campo);
+}
+
+.habla-form button { padding: 4px 14px; font: inherit; }
+
+.habla-respuesta {
+    min-height: 2.4em;
+    margin: 0;
+    padding: 12px;
+    background: black;
+    color: #7CFC00;
+    font: bold 20px/1.3 "Courier New", monospace;
+    text-align: center;
+    box-shadow: var(--campo);
+}
+
+.habla-respuesta:empty { visibility: hidden; }
+.habla-respuesta.habla-error { color: #ffcc00; font-size: 15px; }
+.habla-sale { animation: habla-aparece .5s ease-out; }
+
+@keyframes habla-aparece {
+    from { opacity: 0; transform: scale(.85); }
+    to { opacity: 1; transform: none; }
+}
+
+.habla-chat {
+    height: min(360px, calc(100vh - var(--taskbar-alto) - 230px));
+    min-height: 160px;
+    margin: 0;
+    padding: 8px;
+    overflow-y: auto;
+    list-style: none;
+    background: white;
+    box-shadow: var(--campo);
+}
+
+.habla-chat li { padding: 3px 0; line-height: 1.4; }
+.habla-chat .habla-tu b { color: #b00000; }
+.habla-chat .habla-gon b { color: var(--azul); }
+
+@media (prefers-reduced-motion: reduce) {
+    .habla-sale { animation: none; }
+}
