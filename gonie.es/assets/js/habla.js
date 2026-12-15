@@ -236,10 +236,11 @@
             });
         }
 
-        /* Cada mensaje es un «post» de tablón: cabecera con el nombre y la fecha (de 1987),
+        /* Cada mensaje es un «post» de tablón: cabecera con el nombre, la fecha (de 1987) y el número,
            el dibujo de Gon en los suyos y el texto. Devuelve la caja del texto, donde se escribe.
            Gon normal lleva gon-normal.webp; la copia, perturbada, gon-perturbado.webp. */
         const dias = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+        let numero = 48151600 + entre(0, 90);
         const el = (etiqueta, clase, texto) => Object.assign(document.createElement(etiqueta), clase ? { className: clase } : {}, texto ? { textContent: texto } : {});
 
         function fechaPost() {
@@ -255,7 +256,9 @@
             const perturbado = clase.includes("hc-mensaje-oscuro");
             const li = el("li", "post " + clase);
             const cab = el("div", "post-cab");
-            cab.append(el("span", "post-nombre", quien), " ", el("span", "post-fecha", fechaPost()));
+            numero += entre(1, 7);
+            cab.append(el("span", "post-nombre", quien), " ", el("span", "post-fecha", fechaPost()), " ",
+                el("span", "post-num", "No." + numero));
             li.append(cab);
             if (esGon) {
                 const foto = perturbado ? "gon-perturbado.webp" : "gon-normal.webp";
