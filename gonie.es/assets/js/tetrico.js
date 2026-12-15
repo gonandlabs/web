@@ -88,11 +88,15 @@
         if (visor) { visor[0].textContent = visor[2]; cambiados.splice(cambiados.indexOf(visor), 1); }
         if (enMarcha) volverANormal();
     });
-    /* Clic en una foto de la sudadera (Curriculum o visor): esa foto, y solo esa, se vuelve la
+    /* Cinco clics en una foto de la sudadera (Curriculum o visor): esa foto, y solo esa, se vuelve la
        silueta que llora, pixelada y temblando, durante un par de segundos, y vuelve a ser la foto */
     document.addEventListener("click", async (e) => {
         const img = e.target.closest(`img.cv-foto, img.photo`);
         if (!img || enMarcha || img.dataset.llorando || !(img.getAttribute("src") || "").includes(FOTO)) return;
+        // Hacen falta 5 clics; con cada uno se cuenta y, al quinto, llora (y vuelve a contar)
+        img.dataset.clics = (Number(img.dataset.clics) || 0) + 1;
+        if (img.dataset.clics < 5) return;
+        img.dataset.clics = 0;
         img.dataset.llorando = "1";
         ponerPixelado();
         const antes = [img.getAttribute("src"), img.getAttribute("alt")];
