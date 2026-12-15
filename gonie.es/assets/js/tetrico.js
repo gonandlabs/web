@@ -89,3 +89,28 @@
         if (enMarcha) volverANormal();
     });
 })();
+
+/* «Gon» en el icono de la Papelera: de vez en cuando se le va la imagen un instante
+   (cambia de letras y tiembla) y vuelve a ponerse normal como si nada */
+(function () {
+    const gon = document.querySelector(".gon-glitch");
+    if (!gon || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const variantes = ["G0n", "GON", "Gøn", "N0G", "g̷o̷n̷", "G̶o̶n̶", "▒on", "Go▓", "Gon̸", "noG", "G n", "GGGon"];
+    const azar = (l) => l[Math.floor(Math.random() * l.length)];
+
+    function glitch() {
+        gon.classList.add("glitcheando");
+        let veces = 2 + Math.floor(Math.random() * 3);
+        const paso = () => {
+            gon.textContent = azar(variantes);
+            if (--veces > 0) setTimeout(paso, 70);
+            else setTimeout(() => {
+                gon.textContent = gon.dataset.texto;
+                gon.classList.remove("glitcheando");
+            }, 90);
+        };
+        paso();
+        setTimeout(glitch, 2500 + Math.random() * 6000);
+    }
+    setTimeout(glitch, 1500 + Math.random() * 3000);
+})();

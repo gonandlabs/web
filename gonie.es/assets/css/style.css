@@ -4034,3 +4034,29 @@ iframe.dev-vista { width: 100%; height: 100%; padding: 0; border: 0; }
 @media (prefers-reduced-motion: reduce) {
     .post-img-perturbado, .post-img-perturbado img, .post-img-perturbado::before, .post-img-perturbado::after { animation: none; }
 }
+
+/* El instante en que una palabra se «censura» a Wingdings: fogonazo negro y temblor */
+.hc-censurando { animation: hc-censurando .32s steps(4); }
+
+@keyframes hc-censurando {
+    0% { background: #000; color: #fff; transform: translateX(2px); }
+    25% { background: transparent; filter: blur(1.5px); transform: translateX(-3px) skewX(10deg); }
+    50% { background: #000; color: #f00; transform: translateX(1px); }
+    75% { filter: blur(1px); transform: none; }
+    100% { background: transparent; filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) { .hc-censurando { animation: none; } }
+
+/* «Gon» glitcheando en el icono de la Papelera (tetrico.js) */
+.gon-glitch { font-weight: inherit; display: inline-block; }
+.gon-glitch.glitcheando {
+    color: #f00;
+    text-shadow: 2px 0 #00e0ff, -2px 0 #ff0040;
+    animation: gon-glitch .08s steps(2) infinite;
+}
+
+@keyframes gon-glitch {
+    0% { transform: translate(1px, -1px) skewX(12deg); }
+    50% { transform: translate(-2px, 1px) skewX(-8deg); }
+}

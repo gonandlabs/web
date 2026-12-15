@@ -184,21 +184,27 @@
         };
         const aWingdings = (t) => [...t].map((l) => simbolos[l] || l).join("");
 
-        function enWingdings(s) {
-            s.classList.add("hc-wingdings");
-            s.title = s.textContent;                         // pasando el ratón se lee lo que era
-            if (hayWingdings) s.style.fontFamily = "Wingdings";
-            else s.textContent = aWingdings(s.textContent);
+        // La palabra se ve un momento tal cual y luego se «censura»: parpadea y pasa a Wingdings
+        function enWingdings(s, pausa = entre(350, 900)) {
+            const original = s.textContent;
+            s.title = original;                              // pasando el ratón se lee lo que era
+            setTimeout(() => {
+                s.classList.add("hc-wingdings", "hc-censurando");
+                setTimeout(() => {
+                    if (hayWingdings) s.style.fontFamily = "Wingdings";
+                    else s.textContent = aWingdings(original);
+                }, 120);
+                setTimeout(() => s.classList.remove("hc-censurando"), 320);
+            }, sinMovimiento ? 0 : pausa);
         }
 
-        // Teclea palabra a palabra; alguna, sin avisar, sale en Wingdings
+        // Teclea palabra a palabra; alguna, cuando ya está escrita, se censura a Wingdings
         async function teclearPalabras(caja, lista, ms = 45) {
             for (const [i, palabra] of lista.entries()) {
                 const s = Object.assign(document.createElement("span"), { className: "hc-palabra" });
                 caja.append(s, i < lista.length - 1 ? " " : "");
-                const wing = Math.random() < 0.22;
-                if (wing) { s.classList.add("hc-wingdings"); s.title = palabra; if (hayWingdings) s.style.fontFamily = "Wingdings"; }
-                await teclear(s, wing && !hayWingdings ? aWingdings(palabra) : palabra, ms);
+                await teclear(s, palabra, ms);
+                if (Math.random() < 0.22) enWingdings(s);
             }
         }
 
