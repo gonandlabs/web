@@ -24,6 +24,7 @@ Seguridad:
 """
 
 import getpass
+import gzip
 import hashlib
 import hmac
 import html as html_mod
@@ -59,6 +60,9 @@ CAMBIOS = Path(os.environ.get("GTL_DEV_CAMBIOS", AQUI / "cambios.txt"))
 CANDADO = Path(os.environ.get("GTL_DEV_CANDADO", AQUI / "publicando"))
 ORIGENES = set(os.environ.get("GTL_DEV_ORIGENES", "https://gonlabs.es,https://www.gonlabs.es").split(","))
 PUERTO = int(os.environ.get("GTL_DEV_PUERTO", "8787"))
+# Registro de páginas vistas que escribe nginx (ver nginx-visitas.conf) y el resumen guardado
+LOG_VISITAS = Path(os.environ.get("GTL_DEV_LOG_VISITAS", "/var/log/nginx/visitas.log"))
+VISITAS = Path(os.environ.get("GTL_DEV_VISITAS", AQUI / "visitas.json"))
 COOKIE_SEGURA = os.environ.get("GTL_DEV_COOKIE_INSEGURA") != "1"     # solo para probar en http local
 
 VUELTAS = 600_000
@@ -458,6 +462,137 @@ def ordenar_proyectos(orden):
         guardar_html(archivo, texto, slug)
 
 
+# ---------- Visitas ----------
+# nginx apunta cada página vista en visitas.log (una línea JSON por petición, ver
+# nginx-visitas.conf). Aquí se resume: personas distintas por día, páginas más vistas
+# y de qué webs llegan. No se guarda ninguna IP: solo un resumen por día y, para no
+# contarte a ti, un hash (con sal) de las IPs desde las que entras en la zona de desarrollador.
+
+BOT = re.compile(r"bot|crawl|spider|slurp|curl|wget|python|httpclient|java/|go-http|okhttp|"
+                 r"headless|lighthouse|preview|facebookexternalhit|whatsapp|telegram|discord|"
+                 r"monitor|uptime|scan|feed|fetch|axios|node|ahrefs|semrush|petal|bytespider|gpt", re.I)
+DIAS_HISTORIAL = 400
+cache_visitas = {"hora": 0, "datos": None}
+
+
+def leer_visitas_guardadas():
+    try:
+        datos = json.loads(VISITAS.read_text(encoding="utf-8"))
+        if isinstance(datos, dict):
+            datos.setdefault("dias", {})
+            datos.setdefault("propias", {})
+            if datos.get("sal"):
+                return datos
+    except (FileNotFoundError, ValueError):
+        pass
+    return {"sal": secrets.token_hex(16), "dias": {}, "propias": {}}
+
+
+def guardar_visitas(datos):
+    escribir_atomico(VISITAS, (json.dumps(datos, ensure_ascii=False, indent=1) + "\n").encode("utf-8"))
+    os.chmod(VISITAS, 0o600)
+
+
+def huella(sal, *partes):
+    return hashlib.sha256("|".join((sal,) + partes).encode()).hexdigest()[:20]
+
+
+def apuntar_ip_propia(ip):
+    """Al entrar en la zona de desarrollador: esa IP no cuenta como visita."""
+    with cerrojo:
+        datos = leer_visitas_guardadas()
+        datos["propias"][huella(datos["sal"], "propia", ip)] = time.strftime("%Y-%m-%d")
+        # Las de hace más de 60 días ya no hacen falta (las IPs de casa cambian)
+        limite = time.strftime("%Y-%m-%d", time.localtime(time.time() - 60 * 86400))
+        datos["propias"] = {h: f for h, f in datos["propias"].items() if f >= limite}
+        guardar_visitas(datos)
+        cache_visitas["hora"] = 0
+
+
+def lineas_de_visitas():
+    for archivo in sorted(LOG_VISITAS.parent.glob(LOG_VISITAS.name + "*")):
+        abrir = gzip.open if archivo.suffix == ".gz" else open
+        try:
+            with abrir(archivo, "rt", encoding="utf-8", errors="replace") as f:
+                yield from f
+        except OSError:
+            continue
+
+
+def nombre_pagina(ruta):
+    ruta = urlparse(ruta).path or "/"
+    if ruta in ("/", "/index.html"):
+        return "Portada"
+    return ruta.lstrip("/")
+
+
+def resumen_visitas():
+    with cerrojo:
+        if cache_visitas["datos"] and time.time() - cache_visitas["hora"] < 60:
+            return cache_visitas["datos"]
+        guardado = leer_visitas_guardadas()
+    sal, propias = guardado["sal"], set(guardado["propias"])
+    personas = {}            # día → set de huellas (IP + navegador)
+    paginas_dia = {}         # día → páginas vistas
+    paginas, origenes = {}, {}
+    hay_registro = False
+    for linea in lineas_de_visitas():
+        hay_registro = True
+        try:
+            v = json.loads(linea)
+        except ValueError:
+            continue
+        dia = (v.get("t") or "")[:10]
+        if not FECHA.match(dia):
+            continue
+        personas.setdefault(dia, set())              # el día está en el registro (aunque quede a 0)
+        paginas_dia.setdefault(dia, 0)
+        ip, agente, destino = v.get("ip") or "", v.get("a") or "", v.get("d") or ""
+        if v.get("m") != "GET" or v.get("s") not in (200, 304) or not ip:
+            continue
+        if destino not in ("document", "") or BOT.search(agente) or not agente:
+            continue                                  # la web pidiendo páginas por dentro, o un robot
+        if huella(sal, "propia", ip) in propias:
+            continue                                  # tú
+        personas[dia].add(huella(sal, ip, agente))
+        paginas_dia[dia] = paginas_dia.get(dia, 0) + 1
+        pagina = nombre_pagina(v.get("u") or "/")
+        paginas[pagina] = paginas.get(pagina, 0) + 1
+        host = urlparse(v.get("r") or "").hostname or ""
+        if host and not host.endswith("gonlabs.es"):
+            host = host.removeprefix("www.")
+            origenes[host] = origenes.get(host, 0) + 1
+
+    # Los días que siguen en el registro se recalculan; los más viejos salen del resumen guardado
+    with cerrojo:
+        guardado = leer_visitas_guardadas()
+        for dia, gente in personas.items():
+            guardado["dias"][dia] = {"personas": len(gente), "paginas": paginas_dia[dia]}
+        for dia in sorted(guardado["dias"])[:-DIAS_HISTORIAL]:
+            del guardado["dias"][dia]
+        if personas:
+            guardar_visitas(guardado)
+        dias = guardado["dias"]
+        hoy = time.strftime("%Y-%m-%d")
+        hace = lambda n: time.strftime("%Y-%m-%d", time.localtime(time.time() - n * 86400))
+        suma = lambda desde: sum(d["personas"] for f, d in dias.items() if f >= desde)
+        orden = lambda d: sorted(d.items(), key=lambda x: -x[1])[:10]
+        datos = {
+            "activo": hay_registro,
+            "hoy": dias.get(hoy, {}).get("personas", 0),
+            "semana": suma(hace(6)),
+            "mes": suma(hace(29)),
+            "total": sum(d["personas"] for d in dias.values()),
+            "desde": min(dias) if dias else None,
+            "dias": [{"fecha": f, **dias.get(f, {"personas": 0, "paginas": 0})}
+                     for f in (hace(n) for n in range(29, -1, -1))],
+            "paginas": [{"pagina": p, "vistas": n} for p, n in orden(paginas)],
+            "origenes": [{"web": w, "visitas": n} for w, n in orden(origenes)],
+        }
+        cache_visitas.update(hora=time.time(), datos=datos)
+        return datos
+
+
 # ---------- Servidor ----------
 class Manejador(BaseHTTPRequestHandler):
     server_version = "GTL-dev"
@@ -532,6 +667,13 @@ class Manejador(BaseHTTPRequestHandler):
             except FileNotFoundError:
                 datos = {"entradas": []}
             return self.responder(200, datos)
+        if r == "/dev/api/visitas":
+            if not self.con_sesion():
+                return self.error(401, "Tienes que iniciar sesión.")
+            try:
+                return self.responder(200, resumen_visitas())
+            except OSError:
+                return self.error(500, "No se ha podido leer el registro de visitas.")
         if r in ("/dev/api/proyectos", "/dev/api/proyecto"):
             if not self.con_sesion():
                 return self.error(401, "Tienes que iniciar sesión.")
@@ -644,6 +786,10 @@ class Manejador(BaseHTTPRequestHandler):
                     sesiones.pop(t)
                 token = secrets.token_urlsafe(32)
                 sesiones[token] = ahora + DURACION_SESION
+            try:
+                apuntar_ip_propia(ip)                   # tus visitas no cuentan en «Visitas»
+            except OSError:
+                pass
             return self.responder(200, {"ok": True}, cookie=self.cookie(token, DURACION_SESION))
         time.sleep(1)                                   # frena los intentos a ciegas
         with cerrojo:

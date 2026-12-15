@@ -26,8 +26,12 @@ i = texto.rstrip().rfind("}")
 open(sitio, "w").write(texto[:i] + "\n" + bloque + "}\n")
 PY
 fi
+# Registro de páginas vistas para la pestaña «Visitas» (bloque http, en conf.d)
+VISITAS=/etc/nginx/conf.d/gtl-visitas.conf
+sudo cp nginx-visitas.conf "$VISITAS"
 if ! sudo nginx -t; then
     echo "La configuración de nginx tiene un error: dejo la de antes."
+    sudo rm -f "$VISITAS"
     [ -f "$SITIO.antes-zona-dev" ] && sudo cp "$SITIO.antes-zona-dev" "$SITIO"
     exit 1
 fi

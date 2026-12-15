@@ -3566,3 +3566,114 @@ iframe.dev-vista { width: 100%; height: 100%; padding: 0; border: 0; }
     border: 2px solid white;
     box-shadow: 0 0 0 1px var(--gris-oscuro);
 }
+
+/* ---------- Zona de desarrollador: pestaña «Visitas» ---------- */
+.vis-cuerpo {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: 4px 6px 8px;
+    overflow: auto;
+}
+
+.vis-cifras {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+
+.vis-cifra {
+    display: grid;
+    justify-items: center;
+    padding: 8px 4px;
+    background: white;
+    box-shadow: var(--campo);
+}
+
+.vis-cifra b {
+    color: var(--azul);
+    font: bold 26px/1.1 Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+
+.vis-cifra span { font-size: 11px; color: #333; }
+
+.vis-grafica {
+    margin: 0;
+    padding: 8px 10px 6px;
+    background: white;
+    box-shadow: var(--campo);
+}
+
+.vis-grafica figcaption { margin-bottom: 6px; font-weight: bold; }
+
+/* Una barra por día, ancladas abajo, con 2px de hueco entre ellas */
+.vis-barras {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 140px;
+    border-bottom: 1px solid var(--gris-oscuro);
+}
+
+.vis-barra {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    cursor: default;
+}
+
+.vis-barra::before {
+    content: "";
+    width: 100%;
+    height: max(var(--alto), 1px);
+    background: var(--azul);
+    border-radius: 2px 2px 0 0;
+}
+
+.vis-barra:hover::before { background: #1084D0; }
+
+.vis-eje {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2px;
+    color: #333;
+    font-size: 11px;
+}
+
+.vis-dato { margin: 4px 0 0; min-height: 1.4em; font-size: 12px; }
+
+.vis-listas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.vis-listas section {
+    padding: 6px 10px 8px;
+    background: white;
+    box-shadow: var(--campo);
+}
+
+.vis-listas h3 { margin: 0 0 6px; font-size: 12px; }
+.vis-listas small { font-weight: normal; color: #555; }
+
+.vis-lista {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.vis-lista li { padding: 1px 0; }
+
+.vis-lista li b {
+    float: right;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 700px) {
+    .vis-cifras { grid-template-columns: repeat(2, 1fr); }
+    .vis-listas { grid-template-columns: 1fr; }
+}

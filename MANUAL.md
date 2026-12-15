@@ -285,6 +285,12 @@ git push
     comprueba la contraseña y escribe en la web (blog, proyectos, fotos y `escritorio.html`). Apunta en `~/gtl-dev/cambios.txt` qué archivos ha cambiado, para que `publicar.cmd` se los traiga. Funciona como servicio
     (`gtl-dev`), solo escucha dentro de la Raspberry, y nginx le pasa las
     peticiones de `/dev/api/`.
+  - **Visitas:** la pestaña «Visitas» lee `/var/log/nginx/visitas.log`, un registro
+    solo de páginas vistas que escribe nginx (`nginx-visitas.conf`, instalado en
+    `/etc/nginx/conf.d/gtl-visitas.conf`). Cuenta personas distintas por día y quita los
+    robots, las páginas que la web carga por dentro y tus visitas (las IPs desde las que
+    entras en la zona de desarrollador). El resumen por día se guarda en
+    `~/gtl-dev/visitas.json`, sin IPs, así que el historial dura más que los 14 días del registro.
   - **Copia del código:** los archivos originales están en `herramientas/zona-dev/`.
 - **Instalarlo (una sola vez):** en la Raspberry
   ```

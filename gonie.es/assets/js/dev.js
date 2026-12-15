@@ -266,8 +266,59 @@
                 $(t.dataset.panel).hidden = t !== tab;
             });
             if (tab.dataset.panel === "panelProyectos" && !proyectos.length) cargarProyectos();
+            if (tab.dataset.panel === "panelVisitas") cargarVisitas();
         });
     });
+
+    // ---------- Visitas ----------
+    const fechaCorta = (f) => new Date(f + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "short" });
+
+    function lista(id, filas, vacio) {
+        const ol = $(id);
+        ol.replaceChildren(...(filas.length ? filas : [vacio]).map(([nombre, n]) => {
+            const li = document.createElement("li");
+            li.append(Object.assign(document.createElement("span"), { textContent: nombre }));
+            if (n !== undefined) li.append(Object.assign(document.createElement("b"), { textContent: n }));
+            return li;
+        }));
+    }
+
+    async function cargarVisitas() {
+        $("visActualizar").disabled = true;
+        try {
+            const v = await api("visitas");
+            $("visHoy").textContent = v.hoy;
+            $("visSemana").textContent = v.semana;
+            $("visMes").textContent = v.mes;
+            $("visTotal").textContent = v.total;
+            $("visDesde").textContent = v.activo
+                ? (v.desde ? `Contando desde el ${new Date(v.desde + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" })}.` : "Aún no ha llegado ninguna visita.")
+                : "El registro de visitas aún no está activado en nginx (mira el MANUAL).";
+
+            // Gráfica: una barra por día, la altura es el número de visitas
+            const max = Math.max(1, ...v.dias.map((d) => d.personas));
+            $("visBarras").replaceChildren(...v.dias.map((d) => {
+                const barra = document.createElement("div");
+                barra.className = "vis-barra";
+                barra.style.setProperty("--alto", `${(d.personas / max) * 100}%`);
+                const texto = `${fechaCorta(d.fecha)}: ${d.personas} visita${d.personas === 1 ? "" : "s"}, ${d.paginas} página${d.paginas === 1 ? "" : "s"} vista${d.paginas === 1 ? "" : "s"}`;
+                barra.title = texto;
+                barra.addEventListener("mouseenter", () => { $("visDato").textContent = texto; });
+                return barra;
+            }));
+            $("visEjeIni").textContent = fechaCorta(v.dias[0].fecha);
+
+            lista("visPaginas", v.paginas.map((p) => [p.pagina, p.vistas]), ["Todavía nada"]);
+            lista("visOrigenes", v.origenes.map((o) => [o.web, o.visitas]), ["Nadie ha llegado desde otra web todavía"]);
+            estado("Visitas actualizadas.");
+        } catch (e) {
+            estado("No se han podido cargar las visitas: " + e.message, true);
+        } finally {
+            $("visActualizar").disabled = false;
+        }
+    }
+
+    $("visActualizar").addEventListener("click", cargarVisitas);
 
     // ---------- Proyectos ----------
     let proyectos = [];

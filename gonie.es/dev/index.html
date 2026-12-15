@@ -7,7 +7,7 @@
     <title>Zona de desarrollador - GTL</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="../favicon.ico?v=2">
-    <link rel="stylesheet" href="../assets/css/style.css?v=2026121419395">
+    <link rel="stylesheet" href="../assets/css/style.css?v=2026121511406">
 </head>
 <body class="zona-dev">
 
@@ -54,6 +54,7 @@
             <div class="dev-pestanas" role="tablist">
                 <button role="tab" data-panel="panelBlog" aria-selected="true">Mis blogs</button>
                 <button role="tab" data-panel="panelProyectos" aria-selected="false">Mis proyectos</button>
+                <button role="tab" data-panel="panelVisitas" aria-selected="false">Visitas</button>
                 <button id="devSalir" class="dev-salir">Cerrar sesión</button>
             </div>
 
@@ -193,6 +194,47 @@
             </div>
             </section>
 
+            <!-- PESTAÑA «VISITAS»: el resumen lo hace servidor.py con el registro de nginx -->
+            <section class="dev-panel" id="panelVisitas" hidden>
+            <div class="dev-barra">
+                <button id="visActualizar">↻ Actualizar</button>
+                <span class="dev-ayuda" id="visDesde"></span>
+            </div>
+
+            <div class="vis-cuerpo" id="visCuerpo">
+                <div class="vis-cifras">
+                    <div class="vis-cifra"><b id="visHoy">–</b><span>hoy</span></div>
+                    <div class="vis-cifra"><b id="visSemana">–</b><span>últimos 7 días</span></div>
+                    <div class="vis-cifra"><b id="visMes">–</b><span>últimos 30 días</span></div>
+                    <div class="vis-cifra"><b id="visTotal">–</b><span>en total</span></div>
+                </div>
+
+                <figure class="vis-grafica">
+                    <figcaption>Visitas por día, últimos 30 días</figcaption>
+                    <div class="vis-barras" id="visBarras" role="img" aria-label="Visitas por día"></div>
+                    <div class="vis-eje"><span id="visEjeIni"></span><span id="visEjeFin">hoy</span></div>
+                    <p class="vis-dato" id="visDato">Pasa el ratón por una barra para ver el día.</p>
+                </figure>
+
+                <div class="vis-listas">
+                    <section>
+                        <h3>Páginas más vistas <small>(14 días)</small></h3>
+                        <ol class="vis-lista" id="visPaginas"></ol>
+                    </section>
+                    <section>
+                        <h3>De dónde llegan <small>(14 días)</small></h3>
+                        <ol class="vis-lista" id="visOrigenes"></ol>
+                    </section>
+                </div>
+
+                <p class="dev-ayuda">
+                    Una visita es una persona distinta en un día (misma conexión y mismo navegador).
+                    No cuentan los robots, la propia web cargando páginas por dentro ni tus visitas
+                    desde donde entras en la zona de desarrollador. No se guarda ninguna IP.
+                </p>
+            </div>
+            </section>
+
             <footer class="status-bar" id="devEstado">Cargando…</footer>
         </div>
 
@@ -211,8 +253,8 @@
 
     </div>
 
-    <script src="../assets/js/articulo.js?v=2026121419395"></script>
-    <script src="../assets/js/blog.js?v=2026121419395"></script>
-    <script src="../assets/js/dev.js?v=2026121419395"></script>
+    <script src="../assets/js/articulo.js?v=2026121511406"></script>
+    <script src="../assets/js/blog.js?v=2026121511406"></script>
+    <script src="../assets/js/dev.js?v=2026121511406"></script>
 </body>
 </html>
